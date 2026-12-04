@@ -123,7 +123,7 @@ Textes libres : 280 caractères maximum.
 - Composants de base : `Button`, `Card` (pastille numérotée, un seul niveau : pas de Card dans une Card),
   `Header` (en-tête clair, titre bleu sur 2 lignes ; sans `title` = en-tête d'accueil avec liseré bleu et
   logo ; `end` s'affiche en gris, ne pas lui donner de couleur), `Gauge`, `Notice` (alerte sécurité en
-  rouge), `LanguagePicker` (7 langues : nom + code gris, sans drapeau), `Screen` (colonne 480 px max, fond
+  rouge), `LanguagePicker` (7 langues : nom + code gris, sans drapeau), `Screen` (colonne 480 px max, 960 px à partir de md avec `wide` ; fond
   crème autour sur ordinateur), `TabBar` (onglets du bas Mon kit / Dépannage / Écogestes, à passer en
   `footer` de `Screen`). Pas de bandeau bleu plein en haut des écrans : la règle « bandeau bleu » de la
   charte vaut pour l'imprimé (revue design du 4 déc.).
