@@ -1,6 +1,6 @@
 // Accessibilité : axe (WCAG 2.1 A et AA) sur chaque écran, en français et en arabe,
 // plus les règles de la charte que axe ne vérifie pas (cibles tactiles de 48 px, texte de 16 px minimum).
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import { avecLangue, verifierAccessibilite } from './outils'
 
 const ECRANS_PUBLICS = ['/', '/kit', '/kit/coupe-veille', '/aide', '/ecogestes', '/q']

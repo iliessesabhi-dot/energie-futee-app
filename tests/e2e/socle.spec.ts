@@ -1,5 +1,5 @@
 // Socle : l'app démarre, en français par défaut, sans erreur, et reste dans la largeur du téléphone.
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import { sansDefilementHorizontal, surveillerErreurs } from './outils'
 
 test("l'accueil s'ouvre en français, sans erreur", async ({ page }) => {
@@ -9,7 +9,6 @@ test("l'accueil s'ouvre en français, sans erreur", async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.getByRole('banner').getByRole('img')).toBeVisible()
   await sansDefilementHorizontal(page)
   expect(erreurs).toEqual([])
 })

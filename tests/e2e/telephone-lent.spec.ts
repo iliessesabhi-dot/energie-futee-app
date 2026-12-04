@@ -1,7 +1,7 @@
 // Téléphone lent : vieux Android (processeur 4 fois plus lent) sur une 3G faible.
 // Le bénéficiaire doit voir l'accueil en moins de 8 secondes à la première visite.
 import { gzipSync } from 'node:zlib'
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 const BUDGET_PREMIERE_VISITE_MS = 8_000
 /** Poids maximal du JavaScript téléchargé pour l'accueil (compressé). */
