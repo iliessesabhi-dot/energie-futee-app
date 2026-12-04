@@ -1,5 +1,5 @@
 // Les 7 langues et l'arabe de droite à gauche.
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import { avecLangue, LANGS, lireStockage, sansDefilementHorizontal, type Lang } from './outils'
 
 const NOMS: Record<(typeof LANGS)[number], string> = {
@@ -17,7 +17,8 @@ test('la grille propose les 7 langues, chacune écrite dans sa langue', async ({
   for (const lang of LANGS) {
     const bouton = page.getByRole('button', { name: NOMS[lang] })
     await expect(bouton).toBeVisible()
-    await expect(bouton).toHaveAttribute('lang', lang)
+    // Le nom est balisé dans sa langue (bonne prononciation au lecteur d'écran)
+    await expect(bouton.locator(`[lang="${lang}"]`)).toHaveText(NOMS[lang])
   }
 })
 
@@ -39,7 +40,7 @@ for (const lang of LANGS) {
 }
 
 /** Langues dont les fichiers sont encore vides : le lot F les traduit. Retirer une langue dès qu'elle est livrée. */
-const EN_ATTENTE_DE_TRADUCTION = ['sq', 'de', 'ro']
+const EN_ATTENTE_DE_TRADUCTION: string[] = []
 
 for (const lang of LANGS.filter((l: Lang) => l !== 'fr')) {
   test(`l’accueil est traduit en ${NOMS[lang]}`, async ({ page }) => {
@@ -56,13 +57,19 @@ test.describe('arabe, de droite à gauche', () => {
     await avecLangue(page, 'ar')
   })
 
-  test('le document passe en RTL et le bandeau est inversé', async ({ page }) => {
-    await page.goto('/')
+  test('le document passe en RTL et l’en-tête est inversé', async ({ page }) => {
+    await page.goto('/kit/robinet')
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
-    // Le logo est en début de ligne, donc à droite en arabe
-    const logo = await page.getByRole('banner').getByRole('img').boundingBox()
-    const largeur = page.viewportSize()!.width
-    expect(logo!.x + logo!.width / 2).toBeGreaterThan(largeur / 2)
+    // Le bouton retour est en début de ligne, donc à droite en arabe, et sa flèche est retournée
+    const retour = page.getByRole('banner').getByRole('button')
+    const boite = await retour.boundingBox()
+    expect(boite!.x + boite!.width / 2).toBeGreaterThan(page.viewportSize()!.width / 2)
+    // Tailwind 4 retourne avec la propriété CSS scale (« -1 1 »), les versions précédentes avec transform
+    const miroir = await retour.locator('svg').evaluate((el) => {
+      const style = getComputedStyle(el)
+      return style.scale.startsWith('-1') || style.transform.startsWith('matrix(-1,')
+    })
+    expect(miroir, 'Flèche retour retournée en arabe').toBe(true)
   })
 
   test('le texte s’aligne à droite et rien ne déborde', async ({ page }) => {

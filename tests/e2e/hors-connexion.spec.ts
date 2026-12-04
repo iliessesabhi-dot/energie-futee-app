@@ -1,6 +1,7 @@
 // Hors connexion : une fois l'app ouverte une fois, les fiches restent lisibles sans réseau
 // (cave, compteur, forfait épuisé). Le service worker n'existe que dans la version construite.
-import { expect, test, type Page } from '@playwright/test'
+import type { Page } from '@playwright/test'
+import { expect, test } from './fixtures'
 import { avecLangue } from './outils'
 
 /** Attend que le service worker contrôle la page (2e chargement si besoin). */
@@ -24,15 +25,15 @@ test.describe('sans réseau', () => {
     }
   })
 
-  test('le logo et les polices viennent du cache', async ({ page, context }) => {
+  test('les photos des fiches et les polices viennent du cache', async ({ page, context }) => {
     await avecLangue(page, 'ar')
     await installerHorsConnexion(page)
     await context.setOffline(true)
-    await page.reload()
+    await page.goto('/kit/robinet')
 
-    const logo = page.getByRole('banner').getByRole('img')
-    await expect(logo).toBeVisible()
-    expect(await logo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)
+    const photo = page.getByRole('main').getByRole('img').first()
+    await expect(photo).toBeVisible()
+    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true)
     await page.evaluate(() => document.fonts.ready)
     expect(await page.evaluate(() => document.fonts.check('16px "Noto Sans Arabic"', 'ع'))).toBe(true)
   })

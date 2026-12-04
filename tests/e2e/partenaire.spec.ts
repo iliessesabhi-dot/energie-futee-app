@@ -1,5 +1,5 @@
 // QR codes : /b/<partenaire> (kit) et /q/<partenaire> (questionnaire) retiennent le partenaire sur le téléphone.
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import { lireStockage } from './outils'
 
 test('le QR du kit retient le partenaire et ouvre l’accueil', async ({ page }) => {

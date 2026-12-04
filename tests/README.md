@@ -29,11 +29,17 @@ Téléphone simulé : Pixel 7 (Chromium).
 | `langues.spec.ts` | 7 langues : choix, `lang`/`dir`, mémorisé ; arabe RTL, police, pas de débordement |
 | `rtl-classes.spec.ts` | aucune classe `ml-`, `mr-`, `left-`, `text-left`… dans `src/` (propriétés logiques) |
 | `accessibilite.spec.ts` | axe WCAG 2.1 AA en français et en arabe, boutons ≥ 48 px, texte ≥ 16 px |
-| `hors-connexion.spec.ts` | après une visite, l'app, le logo et les polices marchent sans réseau |
+| `hors-connexion.spec.ts` | après une visite, l'app, les photos des fiches et les polices marchent sans réseau |
 | `telephone-lent.spec.ts` | accueil < 8 s en 3G sur processeur ×4, JS < 250 Ko compressé, back-office non chargé |
-| `parcours.spec.ts` | parcours complets par lot, en `test.fixme` jusqu'à la fusion du lot |
+| `parcours.spec.ts` | parcours kit, dépannage, écogestes, questionnaire, back-office sans connexion |
+
+## Base simulée
+
+`e2e/fixtures.ts` intercepte tout appel à `*.supabase.co` : **aucun test n'écrit dans la base de production**.
+Les tests importent `test` et `expect` depuis `./fixtures`. La fixture `base` enregistre les appels
+(`base.appelsDe('submit_response')`) et permet de changer une réponse (`base.reponse('get_published_questionnaire', …)`).
 
 ## Quand un lot est fusionné
 
-Remplacez son `test.fixme` dans `parcours.spec.ts` par le vrai parcours. Quand le lot F livre une langue,
-retirez-la de `EN_ATTENTE_DE_TRADUCTION` dans `langues.spec.ts`.
+Restent en `test.fixme` les écrans du back-office connecté (tableau partenaire, export Excel, éditeur) :
+ils attendent le SMTP Brevo et un compte de test.
