@@ -1,14 +1,19 @@
 {
   "title": "Écogestes",
   "energyLabel": {
-    "title": "Lire l'étiquette énergie"
+    "title": "Lire l'étiquette énergie",
+    "scale": "A consomme le moins. G consomme le plus."
   },
   "top": {
     "title": "Ce qui consomme le plus"
+  },
+  "tips": {
+    "title": "Les bons gestes"
   },
   "aids": {
     "title": "Besoin d'aide ?",
     "open": "Ouvrir le site",
     "call": "Appeler"
-  }
+  },
+  "depannage": "Un équipement ne marche pas ? Voir le dépannage"
 }
