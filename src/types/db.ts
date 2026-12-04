@@ -8,7 +8,7 @@ type Lang = 'fr' | 'en' | 'ar' | 'tr' | 'sq' | 'de' | 'ro'
 type HousingSize = 't1' | 't2_t3' | 't4_plus'
 type QuestionType = 'single' | 'multiple' | 'faces3' | 'text'
 type QuestionnaireStatus = 'draft' | 'published' | 'closed'
-type StaffRole = 'association' | 'ccas'
+type StaffRole = 'association' | 'partner'
 
 export interface Database {
   public: {
@@ -20,9 +20,24 @@ export interface Database {
         Relationships: []
       }
       staff: {
-        Row: { user_id: string; role: StaffRole; partner_id: string | null; display_name: string | null; created_at: string }
-        Insert: { user_id: string; role: StaffRole; partner_id?: string | null; display_name?: string | null; created_at?: string }
-        Update: { user_id?: string; role?: StaffRole; partner_id?: string | null; display_name?: string | null; created_at?: string }
+        Row: {
+          user_id: string; email: string; role: StaffRole; partner_id: string | null
+          is_superadmin: boolean; display_name: string | null; created_at: string
+        }
+        Insert: never
+        Update: { role?: StaffRole; partner_id?: string | null; is_superadmin?: boolean; display_name?: string | null }
+        Relationships: []
+      }
+      staff_invites: {
+        Row: {
+          email: string; role: StaffRole; partner_id: string | null; is_superadmin: boolean
+          display_name: string | null; invited_by: string | null; created_at: string; accepted_at: string | null
+        }
+        Insert: {
+          email: string; role: StaffRole; partner_id?: string | null; is_superadmin?: boolean
+          display_name?: string | null; invited_by?: string | null
+        }
+        Update: { role?: StaffRole; partner_id?: string | null; is_superadmin?: boolean; display_name?: string | null }
         Relationships: []
       }
       questionnaires: {
@@ -90,7 +105,8 @@ export interface Database {
       partner_stats: { Args: { p_partner_id?: string | null; p_from?: string | null; p_to?: string | null }; Returns: Json }
       keepalive_ping: { Args: Record<string, never>; Returns: string }
       is_association: { Args: Record<string, never>; Returns: boolean }
-      my_ccas_partner: { Args: Record<string, never>; Returns: string | null }
+      my_partner_id: { Args: Record<string, never>; Returns: string | null }
+      is_superadmin: { Args: Record<string, never>; Returns: boolean }
     }
     Enums: {
       staff_role: StaffRole

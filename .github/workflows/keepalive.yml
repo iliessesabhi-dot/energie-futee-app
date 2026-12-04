@@ -12,10 +12,10 @@ jobs:
     steps:
       - name: Ping Supabase
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          # Valeurs publiques (voir src/config.ts). Une variable de dépôt les remplace si besoin.
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://pmuxikiihdxrbpxyvhcw.supabase.co' }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_unEDoEUzgtU9rtK1Y_SDtw_pdLYr1pV' }}
         run: |
-          if [ -z "$SUPABASE_URL" ]; then echo "Secrets SUPABASE_URL / SUPABASE_ANON_KEY non configurés, rien à faire."; exit 0; fi
           curl --fail --silent --show-error -X POST "$SUPABASE_URL/rest/v1/rpc/keepalive_ping" \
             -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
             -H "Content-Type: application/json" -d '{}'

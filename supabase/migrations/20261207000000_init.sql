@@ -10,7 +10,8 @@ create extension if not exists pgcrypto;
 -- ---------------------------------------------------------------------
 -- Types
 -- ---------------------------------------------------------------------
-create type public.staff_role as enum ('association', 'ccas');
+-- association : admin de l'association ; partner : structure partenaire (CCAS…), accès limité
+create type public.staff_role as enum ('association', 'partner');
 create type public.questionnaire_status as enum ('draft', 'published', 'closed');
 -- single : choix unique ; multiple : choix multiples ;
 -- faces3 : échelle à 3 visages (valeurs bad / neutral / good) ; text : texte libre
@@ -46,14 +47,33 @@ create table public.partners (
   created_at  timestamptz not null default now()
 );
 
--- Comptes du back-office (association, CCAS). Les bénéficiaires n'ont pas de compte.
+-- Comptes du back-office. Les bénéficiaires n'ont pas de compte.
+-- is_superadmin : le compte du responsable technique, seul à gérer les autres admins association.
 create table public.staff (
-  user_id      uuid primary key references auth.users (id) on delete cascade,
-  role         public.staff_role not null,
-  partner_id   uuid references public.partners (id) on delete restrict,
-  display_name text,
-  created_at   timestamptz not null default now(),
-  constraint ccas_has_partner check (role <> 'ccas' or partner_id is not null)
+  user_id       uuid primary key references auth.users (id) on delete cascade,
+  email         text not null,
+  role          public.staff_role not null,
+  partner_id    uuid references public.partners (id) on delete restrict,
+  is_superadmin boolean not null default false,
+  display_name  text,
+  created_at    timestamptz not null default now(),
+  constraint partner_has_partner check (role <> 'partner' or partner_id is not null),
+  constraint superadmin_is_association check (not is_superadmin or role = 'association')
+);
+
+-- Comptes créés depuis l'écran « Créer un compte » : la ligne staff est créée
+-- automatiquement à la première connexion de la personne (lien e-mail).
+create table public.staff_invites (
+  email         text primary key check (email = lower(email) and email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
+  role          public.staff_role not null,
+  partner_id    uuid references public.partners (id) on delete cascade,
+  is_superadmin boolean not null default false,
+  display_name  text,
+  invited_by    uuid references auth.users (id) on delete set null,
+  created_at    timestamptz not null default now(),
+  accepted_at   timestamptz,
+  constraint invite_partner_has_partner check (role <> 'partner' or partner_id is not null),
+  constraint invite_superadmin_is_association check (not is_superadmin or role = 'association')
 );
 
 -- Questionnaires. partner_id null = valable pour tous les partenaires.
@@ -195,17 +215,67 @@ returns boolean language sql stable security definer set search_path = '' as $$
   );
 $$;
 
-create or replace function public.my_ccas_partner()
+create or replace function public.is_superadmin()
+returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (
+    select 1 from public.staff s
+    where s.user_id = auth.uid() and s.is_superadmin
+  );
+$$;
+
+-- Structure du compte partenaire connecté (null pour un compte association)
+create or replace function public.my_partner_id()
 returns uuid language sql stable security definer set search_path = '' as $$
   select s.partner_id from public.staff s
-  where s.user_id = auth.uid() and s.role = 'ccas';
+  where s.user_id = auth.uid() and s.role = 'partner';
 $$;
+
+-- Première connexion : transforme l'invitation en compte back-office.
+create or replace function public.accept_staff_invite()
+returns trigger language plpgsql security definer set search_path = '' as $$
+declare
+  inv public.staff_invites;
+begin
+  select * into inv from public.staff_invites
+  where email = lower(new.email) and accepted_at is null;
+  if found then
+    insert into public.staff (user_id, email, role, partner_id, is_superadmin, display_name)
+    values (new.id, lower(new.email), inv.role, inv.partner_id, inv.is_superadmin, inv.display_name)
+    on conflict (user_id) do nothing;
+    update public.staff_invites set accepted_at = now() where email = inv.email;
+  end if;
+  return new;
+end $$;
+
+create trigger on_auth_user_created after insert on auth.users
+  for each row execute function public.accept_staff_invite();
+
+-- Invitation d'une personne qui a déjà un compte : rattachement immédiat.
+create or replace function public.apply_invite_to_existing_user()
+returns trigger language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid;
+begin
+  select id into uid from auth.users where lower(email) = new.email;
+  if uid is not null then
+    insert into public.staff (user_id, email, role, partner_id, is_superadmin, display_name)
+    values (uid, new.email, new.role, new.partner_id, new.is_superadmin, new.display_name)
+    on conflict (user_id) do update set role = excluded.role, partner_id = excluded.partner_id,
+      is_superadmin = excluded.is_superadmin, display_name = excluded.display_name;
+    new.accepted_at := now();
+  end if;
+  return new;
+end $$;
+
+create trigger staff_invites_apply before insert on public.staff_invites
+  for each row execute function public.apply_invite_to_existing_user();
 
 -- ---------------------------------------------------------------------
 -- RLS : activée partout. Par défaut tout est fermé.
 -- ---------------------------------------------------------------------
 alter table public.partners       enable row level security;
 alter table public.staff          enable row level security;
+alter table public.staff_invites  enable row level security;
 alter table public.questionnaires enable row level security;
 alter table public.questions      enable row level security;
 alter table public.responses      enable row level security;
@@ -215,7 +285,15 @@ alter table public.keepalive      enable row level security;
 
 -- Association : tout.
 create policy association_all on public.partners       for all to authenticated using (public.is_association()) with check (public.is_association());
-create policy association_all on public.staff          for all to authenticated using (public.is_association()) with check (public.is_association());
+-- Comptes : un admin association gère les comptes partenaires ; seul le super-admin gère les admins association.
+create policy association_read on public.staff for select to authenticated using (public.is_association());
+create policy staff_manage on public.staff for all to authenticated
+  using (public.is_association() and (role = 'partner' or public.is_superadmin()))
+  with check (public.is_association() and ((role = 'partner' and not is_superadmin) or public.is_superadmin()));
+create policy invites_read on public.staff_invites for select to authenticated using (public.is_association());
+create policy invites_manage on public.staff_invites for all to authenticated
+  using (public.is_association() and (role = 'partner' or public.is_superadmin()))
+  with check (public.is_association() and ((role = 'partner' and not is_superadmin) or public.is_superadmin()));
 create policy association_all on public.questionnaires for all to authenticated using (public.is_association()) with check (public.is_association());
 create policy association_all on public.questions      for all to authenticated using (public.is_association()) with check (public.is_association());
 create policy association_read on public.responses     for select to authenticated using (public.is_association());
@@ -226,8 +304,8 @@ create policy association_read on public.faq_views     for select to authenticat
 -- Chaque compte lit sa propre ligne staff (pour connaître son rôle).
 create policy staff_self_read on public.staff for select to authenticated using (user_id = auth.uid());
 
--- CCAS : lit le nom de sa structure. Les chiffres passent par partner_stats() (agrégés, seuil 5).
-create policy ccas_own_partner on public.partners for select to authenticated using (id = public.my_ccas_partner());
+-- Partenaire (CCAS) : lit le nom de sa structure. Les chiffres passent par partner_stats() (agrégés, seuil 5).
+create policy partner_own_partner on public.partners for select to authenticated using (id = public.my_partner_id());
 
 -- Public (anon) : lit les questionnaires publiés et leurs questions actives.
 -- L'écriture publique passe uniquement par submit_response() et log_faq_view().
@@ -241,7 +319,7 @@ create policy public_read_active on public.questions for select to anon, authent
 -- Droits de table (RLS filtre ensuite les lignes)
 revoke all on all tables in schema public from anon, authenticated;
 grant select on public.questionnaires, public.questions to anon;
-grant select, insert, update, delete on public.partners, public.staff, public.questionnaires, public.questions to authenticated;
+grant select, insert, update, delete on public.partners, public.staff, public.staff_invites, public.questionnaires, public.questions to authenticated;
 grant select, delete on public.responses to authenticated;
 grant select on public.answers, public.faq_views to authenticated;
 
@@ -382,7 +460,7 @@ end $$;
 -- ---------------------------------------------------------------------
 -- Statistiques agrégées (tableau de bord, bilan CCAS)
 -- Association : n'importe quel partenaire (ou tous si p_partner_id est null).
--- CCAS : uniquement le sien, et rien en dessous de 5 réponses.
+-- Partenaire (CCAS) : uniquement le sien, et rien en dessous de 5 réponses.
 -- Les textes libres ne sont jamais renvoyés ici.
 -- ---------------------------------------------------------------------
 create or replace function public.partner_stats(
@@ -397,7 +475,7 @@ declare
   v_is_assoc boolean := public.is_association();
 begin
   if not v_is_assoc then
-    v_partner := public.my_ccas_partner();
+    v_partner := public.my_partner_id();
     if v_partner is null then
       raise exception 'forbidden' using errcode = '42501';
     end if;
@@ -471,5 +549,6 @@ grant execute on function public.log_faq_view(text, text, text) to anon, authent
 grant execute on function public.keepalive_ping() to anon, authenticated;
 grant execute on function public.partner_stats(uuid, date, date) to authenticated;
 grant execute on function public.is_association() to authenticated;
-grant execute on function public.my_ccas_partner() to authenticated;
+grant execute on function public.my_partner_id() to authenticated;
+grant execute on function public.is_superadmin() to authenticated;
 grant execute on function public.is_i18n_text(jsonb) to anon, authenticated;

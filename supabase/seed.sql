@@ -72,7 +72,9 @@ insert into public.faq_views (faq_node_id, lang, partner_id, viewed_on) values
   ('bas-de-porte.decolle', 'fr', '00000000-0000-4000-a000-000000000001', current_date),
   ('ampoule.recyclage', 'tr', null, current_date);
 
--- Comptes du back-office : créer l'utilisateur dans Supabase Studio (Authentication > Add user),
--- puis lui donner un rôle, par exemple :
---   insert into public.staff (user_id, role) values ('<uuid>', 'association');
---   insert into public.staff (user_id, role, partner_id) values ('<uuid>', 'ccas', '00000000-0000-4000-a000-000000000001');
+-- Comptes du back-office : une invitation, puis la personne se connecte par lien e-mail
+-- (Supabase Studio local : http://127.0.0.1:54324 pour lire les e-mails). Exemple :
+insert into public.staff_invites (email, role, is_superadmin, display_name) values
+  ('admin@local.test', 'association', true, 'Super-admin (local)');
+insert into public.staff_invites (email, role, partner_id, display_name) values
+  ('ccas@local.test', 'partner', '00000000-0000-4000-a000-000000000001', 'CCAS de Mulhouse (local)');

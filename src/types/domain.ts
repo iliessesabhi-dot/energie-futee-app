@@ -160,7 +160,8 @@ export type SubmitError =
   | 'invalid_option'
 
 // ---------------------------------------------------------------- Back-office
-export type StaffRole = 'association' | 'ccas'
+/** association : admin de l'association ; partner : structure partenaire (CCAS), accès limité */
+export type StaffRole = 'association' | 'partner'
 
 export interface Partner {
   id: string
@@ -171,12 +172,29 @@ export interface Partner {
 
 export interface StaffMember {
   user_id: string
+  email: string
   role: StaffRole
   partner_id: string | null
+  /** Seul le super-admin crée ou modifie des comptes admin association */
+  is_superadmin: boolean
   display_name: string | null
 }
 
-/** Seuil d'affichage des chiffres pour le CCAS */
+/**
+ * Compte créé depuis l'écran « Créer un compte » (lot E) : insert dans staff_invites.
+ * La personne reçoit le lien de connexion ; à sa première connexion, la base crée sa ligne staff.
+ * Admin association : crée des comptes partenaires. Super-admin : crée aussi des admins association.
+ */
+export interface StaffInvite {
+  email: string
+  role: StaffRole
+  partner_id: string | null
+  is_superadmin: boolean
+  display_name: string | null
+  accepted_at: string | null
+}
+
+/** Seuil d'affichage des chiffres pour un compte partenaire (CCAS) */
 export const CCAS_MIN_RESPONSES = 5
 
 /** Forme renvoyée par la RPC partner_stats */

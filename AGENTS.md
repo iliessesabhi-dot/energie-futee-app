@@ -9,7 +9,8 @@ par plusieurs agents en parallèle : ces règles évitent qu'ils se marchent des
 - Bénéficiaire **sans compte** : accueil (langue, logement), mon kit (7 équipements), fiches de pose,
   dépannage par boutons, écogestes et aides, questionnaire anonyme à 3 mois.
 - Back-office : association (tout, export Excel, éditeur de questionnaire, partenaires, QR codes) et
-  CCAS (lecture seule des chiffres agrégés de sa structure, à partir de 5 réponses, bilan PDF).
+  partenaire, ex. CCAS (lecture seule des chiffres agrégés de sa structure, à partir de 5 réponses, bilan PDF).
+  Un super-admin (responsable technique) gère les admins association.
 - 7 langues : `fr` (défaut), `en`, `ar` (droite à gauche), `tr`, `sq`, `de`, `ro`.
 - Gratuit : Vercel Hobby + Supabase Free. Pas de Google Sheets, pas de chatbot IA, pas de traceur.
 
@@ -38,7 +39,7 @@ Un lot = un dossier = une branche = des petites PR. **Ne modifiez pas les dossie
 | B. Dépannage, écogestes | arbre FAQ, étiquette énergie, aides, compteur FAQ | `src/features/aide/` | `lot-b/*` |
 | C. Questionnaire public | une question par écran, envoi anonyme, une réponse par téléphone | `src/features/questionnaire/` | `lot-c/*` |
 | D. Tableau de bord | connexion par lien e-mail, rôles, indicateurs, filtres, export Excel, bilan PDF | `src/features/admin/tableau/` | `lot-d/*` |
-| E. Éditeur, partenaires | questions (modifier, ajouter, désactiver, réordonner), aperçu, publication, partenaires, QR, comptes | `src/features/admin/editeur/` | `lot-e/*` |
+| E. Éditeur, partenaires | questions (modifier, ajouter, désactiver, réordonner), aperçu, publication, partenaires, QR, écran « Créer un compte » | `src/features/admin/editeur/` | `lot-e/*` |
 | F. Contenus | textes des fiches, FAQ, écogestes, chiffres fictifs, traductions, images | `content/`, `locales/` (sauf `common.json`), `public/img/` | `lot-f/*` |
 | G. Qualité | Playwright, accessibilité, hors connexion, téléphone lent | `tests/` | `lot-g/*` |
 
@@ -62,7 +63,8 @@ sur ses URL (voir `src/routes.ts`). Il gère ses sous-routes avec `<Routes>` de 
 | `responses` | questionnaire, partenaire, langue, logement, **jour** d'envoi | RPC `submit_response` | association |
 | `answers` | valeur d'une réponse | RPC `submit_response` | association |
 | `faq_views` | nœud FAQ vu, langue, partenaire, jour | RPC `log_faq_view` | association |
-| `staff` | compte back-office, rôle `association/ccas`, partenaire | association | chacun sa ligne |
+| `staff` | compte back-office, rôle `association` / `partner`, partenaire, `is_superadmin` | base (à la 1re connexion) ; admin | chacun sa ligne ; association |
+| `staff_invites` | comptes créés depuis l'écran « Créer un compte » (e-mail, rôle, partenaire) | admin association | association |
 
 RPC (appel : `supabase.rpc('nom', {...})`) :
 
@@ -70,9 +72,15 @@ RPC (appel : `supabase.rpc('nom', {...})`) :
 - `submit_response(p_questionnaire_id, p_partner_code, p_lang, p_housing, p_answers)` → id (public).
   Erreurs : voir `SubmitError` dans `src/types/domain.ts`.
 - `log_faq_view(p_node_id, p_lang, p_partner_code)` (public)
-- `partner_stats(p_partner_id, p_from, p_to)` → `PartnerStats` (back-office ; CCAS : sa structure seulement,
+- `partner_stats(p_partner_id, p_from, p_to)` → `PartnerStats` (back-office ; partenaire : sa structure seulement,
   `below_threshold` sous 5 réponses ; jamais de texte libre)
 - `keepalive_ping()` : anti-pause, appelé par le cron.
+
+Comptes du back-office : l'écran « Créer un compte » (lot E) insère une ligne dans `staff_invites`
+(profil **admin association** ou **partenaire** + structure), puis envoie le lien de connexion
+(`supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } })`). À la première connexion,
+un trigger crée la ligne `staff`. Un compte sans invitation n'a accès à rien. Un admin association crée des
+comptes partenaires ; seul le **super-admin** crée ou modifie des admins association.
 
 Règles de l'éditeur imposées par la base : une question qui a des réponses ne change ni de type ni de
 questionnaire, on ne retire pas une option déjà choisie, on ne la supprime pas (on la désactive, ou on crée

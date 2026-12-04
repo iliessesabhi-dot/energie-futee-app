@@ -2,14 +2,26 @@
 -- Chaque bloc échoue (RAISE) si une règle ne tient pas.
 \set ON_ERROR_STOP 1
 
-insert into auth.users values
-  ('11111111-1111-4111-8111-111111111111'),
-  ('22222222-2222-4222-8222-222222222222'),
-  ('33333333-3333-4333-8333-333333333333');
-insert into public.staff values
-  ('11111111-1111-4111-8111-111111111111', 'association', null, 'Asso'),
-  ('22222222-2222-4222-8222-222222222222', 'ccas', '00000000-0000-4000-a000-000000000001', 'CCAS Mulhouse'),
-  ('33333333-3333-4333-8333-333333333333', 'ccas', '00000000-0000-4000-a000-000000000002', 'CCAS démo');
+-- Comptes créés comme en vrai : invitation, puis première connexion (insert dans auth.users)
+insert into public.staff_invites (email, role, is_superadmin, display_name) values
+  ('super@exemple.org', 'association', true, 'Super-admin'),
+  ('asso@exemple.org', 'association', false, 'Admin association');
+insert into public.staff_invites (email, role, partner_id, display_name) values
+  ('ccas@exemple.org', 'partner', '00000000-0000-4000-a000-000000000001', 'CCAS Mulhouse'),
+  ('demo@exemple.org', 'partner', '00000000-0000-4000-a000-000000000002', 'CCAS démo');
+insert into auth.users (id, email) values
+  ('11111111-1111-4111-8111-111111111111', 'Super@exemple.org'),
+  ('22222222-2222-4222-8222-222222222222', 'ccas@exemple.org'),
+  ('33333333-3333-4333-8333-333333333333', 'demo@exemple.org'),
+  ('44444444-4444-4444-8444-444444444444', 'inconnu@exemple.org'),
+  ('55555555-5555-4555-8555-555555555555', 'asso@exemple.org');
+do $$
+begin
+  assert (select count(*) from public.staff) = 4, 'invitations transformées en comptes';
+  assert (select is_superadmin from public.staff where user_id = '11111111-1111-4111-8111-111111111111'), 'super-admin';
+  assert not exists (select 1 from public.staff where user_id = '44444444-4444-4444-8444-444444444444'), 'pas de compte sans invitation';
+  raise notice 'ok  invitations : comptes créés à la première connexion, rien sans invitation';
+end $$;
 
 create or replace function pg_temp.must_fail(sql text, label text) returns void language plpgsql as $$
 begin
@@ -41,11 +53,23 @@ begin
 end $$;
 select pg_temp.must_fail($$select public.submit_response('00000000-0000-4000-b000-000000000001','mulhouse','fr',null,'[{"question_id":"00000000-0000-4000-c000-000000000001","value":["piscine"]},{"question_id":"00000000-0000-4000-c000-000000000002","value":"good"},{"question_id":"00000000-0000-4000-c000-000000000003","value":"oui"}]')$$, 'anon : option inconnue');
 select pg_temp.must_fail($$select public.submit_response('00000000-0000-4000-b000-000000000001','mulhouse','fr',null,'[]')$$, 'anon : question obligatoire manquante');
-select pg_temp.must_fail($$select public.submit_response('00000000-0000-4000-b000-000000000001','mulhouse','fr',null,'[{"question_id":"00000000-0000-4000-c000-000000000001","value":["ampoule"]},{"question_id":"00000000-0000-4000-c000-000000000002","value":"good"},{"question_id":"00000000-0000-4000-c000-000000000003","value":"oui"},{"question_id":"00000000-0000-4000-c000-000000000004","value":"' || repeat('x', 281) || '"}]')$$, 'anon : texte > 280 caractères');
+select pg_temp.must_fail($$select public.submit_response('00000000-0000-4000-b000-000000000001','mulhouse','fr',null,('[{"question_id":"00000000-0000-4000-c000-000000000001","value":["ampoule"]},{"question_id":"00000000-0000-4000-c000-000000000002","value":"good"},{"question_id":"00000000-0000-4000-c000-000000000003","value":"oui"},{"question_id":"00000000-0000-4000-c000-000000000004","value":"' || repeat('x', 281) || '"}]')::jsonb)$$, 'anon : texte > 280 caractères');
 select pg_temp.must_fail($$select count(*) from public.responses$$, 'anon : lecture des réponses');
 select pg_temp.must_fail($$select count(*) from public.partners$$, 'anon : lecture des partenaires');
 select pg_temp.must_fail($$insert into public.responses (questionnaire_id) values ('00000000-0000-4000-b000-000000000001')$$, 'anon : écriture directe');
 select pg_temp.must_fail($$select public.partner_stats()$$, 'anon : statistiques');
+reset role;
+
+-- ---------- Connecté sans invitation ----------
+set role authenticated;
+set request.jwt.claim.sub = '44444444-4444-4444-8444-444444444444';
+do $$
+begin
+  assert (select count(*) from public.questionnaires where status = 'draft') = 0, 'inconnu : pas de brouillon';
+  assert (select count(*) from public.staff) = 0, 'inconnu : aucun compte visible';
+  raise notice 'ok  compte sans invitation : aucun accès';
+end $$;
+select pg_temp.must_fail($$select public.partner_stats()$$, 'inconnu : statistiques');
 reset role;
 
 -- ---------- CCAS Mulhouse ----------
@@ -91,6 +115,28 @@ select pg_temp.must_fail($$update public.questions set type = 'single' where id 
 select pg_temp.must_fail($$update public.questions set options = options - 0 where id = '00000000-0000-4000-c000-000000000001'$$, 'asso : retirer une option utilisée');
 select pg_temp.must_fail($$delete from public.questions where id = '00000000-0000-4000-c000-000000000002'$$, 'asso : supprimer une question répondue');
 select pg_temp.must_fail($$insert into public.questions (questionnaire_id, type, label) values ('00000000-0000-4000-b000-000000000001', 'text', '{"en":"no french"}')$$, 'asso : question sans français');
+reset role;
+
+-- Super-admin : crée un admin association
+set role authenticated;
+set request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';
+insert into public.staff_invites (email, role) values ('admin2@exemple.org', 'association');
+reset role;
+
+-- Admin association (pas super-admin) : crée des comptes partenaires seulement
+set role authenticated;
+set request.jwt.claim.sub = '55555555-5555-4555-8555-555555555555';
+insert into public.staff_invites (email, role, partner_id) values ('nouveau-ccas@exemple.org', 'partner', '00000000-0000-4000-a000-000000000001');
+do $$
+begin
+  assert (select count(*) from public.staff_invites) = 8, 'asso : voit toutes les invitations';
+  raise notice 'ok  comptes : super-admin crée un admin, admin crée un partenaire';
+end $$;
+select pg_temp.must_fail($$insert into public.staff_invites (email, role) values ('admin3@exemple.org', 'association')$$, 'asso simple : créer un admin association');
+select pg_temp.must_fail($$insert into public.staff_invites (email, role, partner_id, is_superadmin) values ('x@exemple.org', 'partner', '00000000-0000-4000-a000-000000000001', true)$$, 'asso simple : partenaire super-admin');
+update public.staff set is_superadmin = true where user_id = '11111111-1111-4111-8111-111111111111';
+do $$ begin assert not found, 'asso simple : ne touche pas au super-admin'; end $$;
+select pg_temp.must_fail($$update public.staff set role = 'association' where user_id = '22222222-2222-4222-8222-222222222222'$$, 'asso simple : promouvoir un partenaire en admin');
 reset role;
 
 set role anon;

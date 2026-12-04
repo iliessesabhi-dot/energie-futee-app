@@ -19,9 +19,13 @@ Règles pour contribuer, contrats partagés et répartition des lots : **[AGENTS
 
 ## Mise en ligne
 
-- Vercel : relier le dépôt, variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_URL`,
-  `SUPABASE_ANON_KEY`, `CRON_SECRET`. Le cron quotidien `/api/keepalive` évite la pause de Supabase Free.
-- Supabase : région Europe, `supabase db push` pour appliquer `supabase/migrations/`. Inscriptions
-  publiques désactivées : comptes du back-office créés par invitation, puis une ligne dans `staff`.
-- GitHub : secrets `SUPABASE_URL` et `SUPABASE_ANON_KEY` pour l'action de secours `keepalive.yml`.
+- Supabase : projet `energie-futee` (Paris, offre gratuite). URL et clé publique dans `src/config.ts`
+  (publiques par nature, la sécurité est dans les règles RLS). Migrations : `supabase db push`.
+- Vercel : projet `energie-futee-app`, relié à `main`. Réglages dans `vercel.json` (Vite, `dist`,
+  redirections, cron quotidien `/api/keepalive` contre la pause de Supabase Free). `CRON_SECRET` facultatif.
+- GitHub : l'action `keepalive.yml` refait le même appel chaque jour, en secours.
+- Back-office : le super-admin se connecte sur `/admin` avec son e-mail ; les autres comptes sont créés
+  depuis l'écran « Créer un compte » (profil admin association ou partenaire).
+- E-mails de connexion : le service intégré de Supabase n'écrit qu'aux membres de l'équipe Supabase.
+  Pour les partenaires, brancher un SMTP gratuit (Brevo) dans Authentication > SMTP.
 - Sauvegarde : export SQL régulier (l'offre gratuite n'a pas de restauration à un instant donné).
