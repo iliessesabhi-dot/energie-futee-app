@@ -27,10 +27,10 @@ export default function MonKit() {
           end={
             <Link
               to={ROUTES.accueil}
-              aria-label={t('settings')}
               className="flex min-h-touch items-center gap-1 rounded-md border border-ligne bg-blanc px-3 text-bleu! hover:border-bleu"
             >
               <UiIcon name="gear" className="size-5" />
+              <span className="sr-only">{t('settings')} : </span>
               <span>
                 {housing ? `${t(`accueil:housing.${housing}`)} · ` : ''}
                 {LANGUAGE_INFO[lang]?.short ?? 'FR'}

@@ -62,7 +62,7 @@ describe('changer ou recommencer', () => {
   it('depuis mon kit, on revient changer la langue et le logement', () => {
     storage.set('housing', 't1')
     renderAt('/kit')
-    fireEvent.click(screen.getByRole('link', { name: 'Changer la langue et le logement' }))
+    fireEvent.click(screen.getByRole('link', { name: /Changer la langue et le logement/ }))
     expect(screen.getByRole('button', { name: /Studio \/ T1/ }).getAttribute('aria-pressed')).toBe('true')
     fireEvent.click(screen.getByRole('button', { name: /T4 et plus/ }))
     expect(storage.get('housing')).toBe('t4_plus')

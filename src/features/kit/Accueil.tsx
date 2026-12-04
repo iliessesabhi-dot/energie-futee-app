@@ -35,8 +35,9 @@ export default function Accueil() {
   }
 
   return (
-    <Screen header={<Header kicker={t('common:slogan')} title={t('common:appName')} />}>
+    <Screen header={<Header />}>
       <div>
+        <h1 className="sr-only">{t('common:appName')}</h1>
         <h2 className="text-xl leading-tight font-bold text-bleu">{t('welcome')}</h2>
         <p className="mt-1 text-gris">{t('subtitle')}</p>
       </div>
