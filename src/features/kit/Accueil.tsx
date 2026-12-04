@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router'
 import { storage } from '../../lib/storage'
 import { ROUTES } from '../../routes'
 import { HOUSING_SIZES, type HousingSize } from '../../types/domain'
-import { Button, LanguagePicker, Screen } from '../../ui'
+import { Button, Header, LanguagePicker, Screen } from '../../ui'
 import { UiIcon } from './components/icons'
 import { readHousing } from './progress'
 import { usePartnerName } from './usePartnerName'
@@ -25,14 +25,9 @@ export default function Accueil() {
   }
 
   return (
-    <Screen>
-      <div className="flex items-center gap-2">
-        <img src="/img/logo.webp" alt="" className="h-10 w-auto" />
-        <span className="text-xl font-bold text-bleu">{t('common:appName')}</span>
-      </div>
-
+    <Screen header={<Header kicker={t('common:slogan')} title={t('common:appName')} />}>
       <div>
-        <h1 className="text-xl leading-tight font-bold text-bleu">{t('welcome')}</h1>
+        <h2 className="text-xl leading-tight font-bold text-bleu">{t('welcome')}</h2>
         <p className="mt-1 text-gris">{t('subtitle')}</p>
       </div>
 

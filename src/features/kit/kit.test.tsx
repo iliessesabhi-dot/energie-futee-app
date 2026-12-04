@@ -66,7 +66,7 @@ describe('mon kit', () => {
     expect(screen.getByText(/Posez un premier équipement/)).toBeTruthy()
     expect(screen.queryByTestId('savings-amount')).toBeNull()
     expect(screen.queryByText(/Jusqu'à/)).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Bloc 4 prises coupe-veille' }))
+    fireEvent.click(screen.getByRole('button', { name: /Bloc 4 prises coupe-veille/ }))
     expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('1')
     expect(screen.getByTestId('savings-amount').textContent).toBe('28 € par an')
     expect(screen.getAllByText('Exemple').length).toBeGreaterThan(0)

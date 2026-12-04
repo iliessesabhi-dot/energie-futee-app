@@ -29,28 +29,20 @@ export default function MonKit() {
       footer={<TabBar />}
     >
       <section className="space-y-3 rounded-lg bg-creme p-4">
-        <div className="grid grid-cols-7 gap-1.5">
+        {/* Les 7 cases de la boîte (décor) : on coche depuis la liste, aux cibles tactiles de 48 px */}
+        <div aria-hidden className="grid grid-cols-7 gap-1.5">
           {equipements.map((e) => {
             const on = isInstalled(e.id)
             return (
-              <button
+              <span
                 key={e.id}
-                type="button"
-                aria-pressed={on}
-                aria-label={tr(e.title, lang)}
-                onClick={() => toggle(e.id)}
-                className={`relative grid aspect-[3/4] min-h-touch place-items-center rounded-sm border-2 ${
+                className={`relative grid aspect-[3/4] place-items-center rounded-sm border-2 ${
                   on ? 'border-bleu bg-bleu text-blanc' : 'border-ligne bg-blanc text-bleu'
                 }`}
               >
                 <EquipmentIcon id={e.id} />
-                {on && (
-                  <span
-                    aria-hidden
-                    className="absolute -top-1 -end-1 size-3 rounded-pill border-2 border-creme bg-orange"
-                  />
-                )}
-              </button>
+                {on && <span className="absolute -end-1 -top-1 size-3 rounded-pill border-2 border-creme bg-orange" />}
+              </span>
             )
           })}
         </div>
