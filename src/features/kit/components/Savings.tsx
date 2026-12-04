@@ -5,11 +5,7 @@ import { type EquipmentId, type HousingSize } from '../../../types/domain'
 
 export function ExampleBadge() {
   const { t } = useTranslation('common')
-  return (
-    <span className="rounded-pill border border-orange-fonce bg-blanc px-2 py-0.5 text-xs font-bold text-orange-fonce uppercase">
-      {t('example')}
-    </span>
-  )
+  return <span className="rounded-sm bg-surface px-2 py-0.5 text-xs text-gris">{t('example')}</span>
 }
 
 export function Savings({ installed, housing }: { installed: EquipmentId[]; housing: HousingSize }) {
@@ -24,7 +20,7 @@ export function Savings({ installed, housing }: { installed: EquipmentId[]; hous
       {installed.length === 0 ? (
         <p className="text-lg font-semibold text-bleu">{t('savings.empty')}</p>
       ) : (
-        <p className="text-2xl font-bold text-bleu" data-testid="savings-amount">
+        <p className="text-2xl font-semibold tabular-nums text-bleu" data-testid="savings-amount">
           {t('savings.amount', { amount })}
         </p>
       )}

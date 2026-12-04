@@ -40,7 +40,7 @@ export default function Accueil() {
         <div className="space-y-4">
           <div>
             <h1 className="sr-only">{t('common:appName')}</h1>
-            <h2 className="text-xl leading-tight font-bold text-bleu">{t('welcome')}</h2>
+            <h2 className="text-xl leading-tight font-semibold text-bleu">{t('welcome')}</h2>
             <p className="mt-1 text-gris">{t('subtitle')}</p>
           </div>
 
@@ -56,7 +56,7 @@ export default function Accueil() {
 
         <div className="space-y-4">
           <fieldset>
-            <legend className="mb-2 text-lg font-bold text-bleu">{t('housing.title')}</legend>
+            <legend className="mb-2 text-lg font-semibold text-bleu">{t('housing.title')}</legend>
             <div className="grid gap-2">
               {HOUSING_SIZES.map((h) => {
                 const active = housing === h
@@ -66,8 +66,8 @@ export default function Accueil() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => pick(h)}
-                    className={`flex min-h-touch items-center gap-3 rounded-md border-2 px-3 py-2 text-start ${
-                      active ? 'border-orange bg-creme' : 'border-ligne bg-blanc'
+                    className={`flex min-h-touch items-center gap-3 rounded-md border px-3 py-2 text-start ${
+                      active ? 'border-bleu bg-surface' : 'border-ligne bg-blanc'
                     }`}
                   >
                     <span className="flex-1">
@@ -93,7 +93,7 @@ export default function Accueil() {
             <div
               role="group"
               aria-label={t('reset.action')}
-              className="space-y-2 rounded-md border-2 border-alerte bg-alerte-fond p-3"
+              className="space-y-2 rounded-md border border-alerte/30 bg-alerte-fond p-3"
             >
               <p className="font-semibold text-alerte">{t('reset.question')}</p>
               <div className="grid grid-cols-2 gap-2">

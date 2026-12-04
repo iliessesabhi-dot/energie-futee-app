@@ -49,11 +49,11 @@ export function Header({
       )}
       {home && <img src="/img/logo.webp" alt="" className="h-10 w-auto" />}
       <div className="min-w-0 flex-1">
-        {kicker && <p className="text-sm font-semibold text-orange-fonce">{kicker}</p>}
+        {kicker && <p className="text-sm text-gris">{kicker}</p>}
         {home ? (
-          <p className="text-lg font-bold text-bleu">{t('appName')}</p>
+          <p className="text-lg font-semibold text-bleu">{t('appName')}</p>
         ) : (
-          <h1 className="line-clamp-2 text-xl leading-tight font-bold text-bleu">{title}</h1>
+          <h1 className="line-clamp-2 text-xl leading-tight font-semibold text-bleu">{title}</h1>
         )}
       </div>
       {/* Les lots passaient du texte clair pour l'ancien bandeau bleu : on force le gris. */}

@@ -80,7 +80,7 @@ export default function Fiche() {
               <li key={i} className="flex items-start gap-3">
                 <span
                   aria-hidden
-                  className="grid size-8 shrink-0 place-items-center rounded-pill bg-bleu font-bold text-blanc"
+                  className="grid size-8 shrink-0 place-items-center rounded-pill bg-bleu font-semibold text-blanc"
                 >
                   {i + 1}
                 </span>
@@ -97,7 +97,7 @@ export default function Fiche() {
               type="button"
               aria-pressed={!on}
               onClick={() => set(equipment.id, false)}
-              className="min-h-touch rounded-md border-2 border-bleu bg-blanc px-2 font-semibold text-bleu"
+              className="min-h-touch rounded-md border border-bleu bg-blanc px-2 font-semibold text-bleu"
             >
               {t('sheet.markNotInstalled')}
             </button>
@@ -105,7 +105,7 @@ export default function Fiche() {
               type="button"
               aria-pressed={on}
               onClick={() => set(equipment.id, true)}
-              className="inline-flex min-h-touch items-center justify-center gap-1 rounded-md border-2 border-ok bg-ok px-2 font-semibold text-blanc hover:brightness-110"
+              className="inline-flex min-h-touch items-center justify-center gap-1 rounded-md border border-ok bg-ok px-2 font-semibold text-blanc hover:brightness-110"
             >
               {on && <UiIcon name="check" className="size-5" />}
               {t('sheet.markInstalled')}

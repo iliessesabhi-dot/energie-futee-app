@@ -31,7 +31,7 @@ export function EnergyLabel({ content, lang }: { content: EcoContent['energyLabe
         {ENERGY_CLASSES.map((c, i) => (
           <li
             key={c}
-            className={`flex h-7 items-center rounded-e-pill ps-2 text-lg font-bold ${BAR[c]}`}
+            className={`flex h-7 items-center rounded-e-sm ps-2 text-lg font-semibold ${BAR[c]}`}
             style={{ width: `${46 + i * 9}%` }}
           >
             {c}
