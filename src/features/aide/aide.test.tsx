@@ -90,7 +90,8 @@ describe('Dépannage', () => {
 describe('Écogestes', () => {
   it('affiche l’étiquette A à G, les postes et les aides avec un lien sûr', () => {
     renderAt('/ecogestes')
-    for (const c of ['A', 'B', 'C', 'D', 'E', 'F', 'G']) expect(screen.getByText(c)).toBeTruthy()
+    const bars = screen.getAllByRole('listitem').filter((li) => /^[A-G]( :|$)/.test(li.textContent ?? ''))
+    expect(bars.map((li) => li.textContent![0])).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'G'])
     expect(screen.getByText('Chauffage électrique')).toBeTruthy()
     const links = screen.getAllByRole('link', { name: /Ouvrir le site/ })
     expect(links.length).toBeGreaterThan(0)

@@ -1,6 +1,6 @@
 // Écran Dépannage : choix de l'équipement, puis arbre de questions par boutons (pas de chatbot).
 // L'étape en cours est dans l'URL (/aide/<entrée>?n=<nœud>) : le bouton retour du téléphone remonte d'un cran.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { faq } from '../../lib/content'
@@ -121,6 +121,11 @@ export function DepannageEntree() {
 /** Puces des autres équipements, pour changer de sujet sans revenir en arrière. */
 function TopicChips({ current, lang }: { current: string; lang: Lang }) {
   const { t } = useTranslation('aide')
+  const activeRef = useRef<HTMLAnchorElement>(null)
+  // La pastille active est toujours visible dans la rangée (sinon « Rob… » coupé au bord)
+  useEffect(() => {
+    activeRef.current?.scrollIntoView?.({ inline: 'center', block: 'nearest' })
+  }, [current])
   return (
     <nav aria-label={t('otherTopic')} className="-mx-4 overflow-x-auto px-4">
       <ul className="flex gap-2">
@@ -130,6 +135,7 @@ function TopicChips({ current, lang }: { current: string; lang: Lang }) {
             <li key={e.id} className="shrink-0">
               <Link
                 to={aideUrl(e.id)}
+                ref={active ? activeRef : undefined}
                 aria-current={active ? 'page' : undefined}
                 className={`inline-flex min-h-touch items-center gap-2 rounded-md border-2 px-3 font-semibold ${
                   active ? 'border-bleu bg-bleu text-blanc' : 'border-ligne bg-blanc text-bleu'
