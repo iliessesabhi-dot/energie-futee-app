@@ -15,7 +15,7 @@
   /* Couleurs principales */
   --color-bleu: #123c5a; /* Bleu Énergie : bandeaux, titres, pied de page. Blanc dessus : 11,5:1 */
   --color-orange: #e2621b; /* Orange Futé : accents, pastilles, gros chiffres. PAS de texte blanc < 18,7 px gras dessus (3,5:1) */
-  --color-orange-fonce: #c2520f; /* Boutons d'action (texte blanc 4,7:1) et titres orange sur blanc */
+  --color-orange-fonce: #b84d0d; /* Boutons d'action (texte blanc 5,1:1), texte orange sur blanc (5,1:1), fond de page (4,9:1) et crème (4,55:1) */
   --color-orange-clair: #f2a060; /* Accents sur fond bleu (5,5:1) */
   --color-bleu-clair: #cfe0ee; /* Texte secondaire sur fond bleu, encadrés d'info */
   --color-creme: #f6f1ea; /* Fond des cartes et encadrés */

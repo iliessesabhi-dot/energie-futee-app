@@ -115,7 +115,7 @@ Textes libres : 280 caractères maximum.
 
 - Tokens dans `src/ui/theme.css` (Tailwind 4, `@theme`) : `bg-bleu`, `text-orange-fonce`, `bg-creme`,
   `text-gris`, `bg-alerte-fond`, `rounded-md`, `min-h-touch`, etc. **Pas de couleur en dur** (`#…`) ailleurs.
-- Couleurs de la charte (26/11/2026). Contrastes : texte blanc sur `orange-fonce` (4,7:1) pour les boutons ;
+- Couleurs de la charte (26/11/2026). Contrastes : texte blanc sur `orange-fonce` (5,1:1) pour les boutons ;
   **pas** de texte blanc normal sur `orange` (3,5:1), réservé aux pastilles, gros chiffres, décor.
 - Police Fira Sans (charte), Noto Sans Arabic pour l'arabe, auto-hébergées. Texte courant 17 px, jamais
   sous 16 px sauf mentions.
