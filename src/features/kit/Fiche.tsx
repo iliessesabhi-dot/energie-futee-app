@@ -1,0 +1,140 @@
+// Écran 3 (maquette 1) : fiche de pose. Photo, consigne (sécurité en rouge), 3 étapes FALC, validation.
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Link, Navigate, useNavigate, useParams } from 'react-router'
+import { equipements, faq, getEquipment } from '../../lib/content'
+import { tr } from '../../lib/i18n'
+import { aideUrl, ficheUrl, ROUTES } from '../../routes'
+import type { Equipment, Lang } from '../../types/domain'
+import { Button, Card, Header, Notice, Screen } from '../../ui'
+import { EquipmentIcon, UiIcon } from './components/icons'
+import { TabBar } from './components/TabBar'
+import { useKitProgress } from './progress'
+
+/** Photo de l'équipement ; tant qu'elle manque (photos EQWERGY attendues), le pictogramme la remplace. */
+function Photo({ equipment, lang }: { equipment: Equipment; lang: Lang }) {
+  const [failed, setFailed] = useState(false)
+  return (
+    <div className="grid h-40 place-items-center overflow-hidden rounded-lg bg-creme text-bleu">
+      {failed ? (
+        <EquipmentIcon id={equipment.id} className="size-24" />
+      ) : (
+        <img
+          src={equipment.image}
+          alt={tr(equipment.imageAlt, lang)}
+          onError={() => setFailed(true)}
+          className="h-full w-full object-contain"
+        />
+      )}
+    </div>
+  )
+}
+
+/** Lien vers le dépannage de cet équipement s'il existe, sinon vers l'accueil du dépannage. */
+const helpUrl = (id: string) => (faq.entries.some((e) => e.id === id) ? aideUrl(id) : ROUTES.aide)
+
+export default function Fiche() {
+  const { equipmentId = '' } = useParams()
+  const { t, i18n } = useTranslation(['kit', 'common'])
+  const navigate = useNavigate()
+  const { isInstalled, set } = useKitProgress()
+  const equipment = getEquipment(equipmentId)
+  if (!equipment) return <Navigate to={ROUTES.kit} replace />
+
+  const lang = i18n.language as Lang
+  const index = equipements.indexOf(equipment)
+  const next = equipements[index + 1]
+  const on = isInstalled(equipment.id)
+
+  return (
+    <Screen
+      header={
+        <Header
+          title={tr(equipment.title, lang)}
+          onBack={() => navigate(ROUTES.kit)}
+          end={
+            <span className="text-sm text-bleu-clair">
+              <bdi dir="ltr">{t('sheet.position', { n: index + 1, total: equipements.length })}</bdi>
+            </span>
+          }
+        />
+      }
+      footer={<TabBar />}
+    >
+      <Photo key={equipment.id} equipment={equipment} lang={lang} />
+      <p className="text-gris">{tr(equipment.specs, lang)}</p>
+
+      <Notice
+        level={equipment.notice.level}
+        title={equipment.notice.level === 'alert' ? t('common:safety') : undefined}
+      >
+        {tr(equipment.notice.text, lang)}
+      </Notice>
+
+      <ol className="space-y-3">
+        {equipment.steps.map((step, i) => (
+          <li key={i} className="flex items-start gap-3">
+            <span
+              aria-hidden
+              className="grid size-8 shrink-0 place-items-center rounded-pill bg-bleu font-bold text-blanc"
+            >
+              {i + 1}
+            </span>
+            <p className="pt-0.5">
+              <span className="sr-only">{t('sheet.step', { n: i + 1 })} : </span>
+              {tr(step.text, lang)}
+            </p>
+          </li>
+        ))}
+      </ol>
+
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          aria-pressed={!on}
+          onClick={() => set(equipment.id, false)}
+          className={`min-h-touch rounded-md border-2 px-2 font-semibold ${
+            on ? 'border-ligne bg-blanc text-texte' : 'border-bleu bg-bleu-clair text-bleu'
+          }`}
+        >
+          {t('sheet.markNotInstalled')}
+        </button>
+        <button
+          type="button"
+          aria-pressed={on}
+          onClick={() => set(equipment.id, true)}
+          className={`inline-flex min-h-touch items-center justify-center gap-1 rounded-md border-2 px-2 font-semibold ${
+            on ? 'border-ok bg-ok text-blanc' : 'border-ligne bg-blanc text-texte'
+          }`}
+        >
+          {on && <UiIcon name="check" className="size-5" />}
+          {t('sheet.markInstalled')}
+        </button>
+      </div>
+
+      <Card tone="creme">
+        <p className="text-sm font-semibold text-gris">{t('sheet.gain')}</p>
+        <p className="text-bleu">{tr(equipment.gain, lang)}</p>
+      </Card>
+
+      <Link
+        to={helpUrl(equipment.id)}
+        className="flex min-h-touch items-center gap-2 font-semibold text-bleu underline"
+      >
+        <UiIcon name="help" className="size-5" />
+        {t('sheet.needHelp')}
+      </Link>
+
+      {next ? (
+        <Button block variant="secondary" onClick={() => navigate(ficheUrl(next.id))}>
+          {t('sheet.next')}
+          <UiIcon name="next" className="size-5 rtl:-scale-x-100" />
+        </Button>
+      ) : (
+        <Button block variant="secondary" onClick={() => navigate(ROUTES.kit)}>
+          {t('sheet.backToKit')}
+        </Button>
+      )}
+    </Screen>
+  )
+}

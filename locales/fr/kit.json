@@ -4,7 +4,9 @@
   "savings": {
     "title": "Économie estimée",
     "subtitle": "par an, selon les repères ADEME",
-    "amount": "{{amount}} € par an"
+    "amount": "{{amount}} € par an",
+    "potential": "Jusqu'à {{amount}} € par an si tout est posé",
+    "exampleHint": "Chiffres d'exemple, en attendant les repères ADEME."
   },
   "status": {
     "installed": "Posé",
@@ -16,6 +18,10 @@
     "step": "Étape {{n}}",
     "markInstalled": "Posé chez moi",
     "markNotInstalled": "Pas encore posé",
-    "needHelp": "Un souci ? Voir le dépannage"
-  }
+    "needHelp": "Un souci ? Voir le dépannage",
+    "gain": "Ce que vous gagnez",
+    "next": "Équipement suivant",
+    "backToKit": "Revenir à mon kit"
+  },
+  "open": "Ouvrir la fiche"
 }
