@@ -5,8 +5,8 @@
     "title": "Économie estimée",
     "subtitle": "par an, selon les repères ADEME",
     "amount": "{{amount}} € par an",
-    "potential": "Jusqu'à {{amount}} € par an si tout est posé",
-    "exampleHint": "Chiffres d'exemple, en attendant les repères ADEME."
+    "exampleHint": "Chiffres d'exemple, en attendant les repères ADEME.",
+    "empty": "Posez un premier équipement : on calcule vos économies."
   },
   "status": {
     "installed": "Posé",

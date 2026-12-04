@@ -40,7 +40,7 @@ export default function MonKit() {
                 aria-label={tr(e.title, lang)}
                 onClick={() => toggle(e.id)}
                 className={`relative grid aspect-[3/4] min-h-touch place-items-center rounded-sm border-2 ${
-                  on ? 'border-bleu bg-bleu text-blanc' : 'border-dashed border-ligne text-gris'
+                  on ? 'border-bleu bg-bleu text-blanc' : 'border-ligne bg-blanc text-bleu'
                 }`}
               >
                 <EquipmentIcon id={e.id} />

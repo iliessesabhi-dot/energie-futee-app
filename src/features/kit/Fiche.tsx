@@ -14,7 +14,7 @@ import { useKitProgress } from './progress'
 function Photo({ equipment, lang }: { equipment: Equipment; lang: Lang }) {
   const [failed, setFailed] = useState(false)
   return (
-    <div className="grid h-40 place-items-center overflow-hidden rounded-lg bg-creme text-bleu">
+    <div className="grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-lg bg-creme text-bleu">
       {failed ? (
         <EquipmentIcon id={equipment.id} className="size-24" />
       ) : (
@@ -92,9 +92,7 @@ export default function Fiche() {
           type="button"
           aria-pressed={!on}
           onClick={() => set(equipment.id, false)}
-          className={`min-h-touch rounded-md border-2 px-2 font-semibold ${
-            on ? 'border-ligne bg-blanc text-texte' : 'border-bleu bg-bleu-clair text-bleu'
-          }`}
+          className="min-h-touch rounded-md border-2 border-bleu bg-blanc px-2 font-semibold text-bleu"
         >
           {t('sheet.markNotInstalled')}
         </button>
@@ -102,9 +100,7 @@ export default function Fiche() {
           type="button"
           aria-pressed={on}
           onClick={() => set(equipment.id, true)}
-          className={`inline-flex min-h-touch items-center justify-center gap-1 rounded-md border-2 px-2 font-semibold ${
-            on ? 'border-ok bg-ok text-blanc' : 'border-ligne bg-blanc text-texte'
-          }`}
+          className="inline-flex min-h-touch items-center justify-center gap-1 rounded-md border-2 border-ok bg-ok px-2 font-semibold text-blanc hover:brightness-110"
         >
           {on && <UiIcon name="check" className="size-5" />}
           {t('sheet.markInstalled')}
