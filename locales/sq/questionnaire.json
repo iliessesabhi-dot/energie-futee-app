@@ -1,1 +1,26 @@
-{}
+{
+  "title": "Mendimi juaj ka rëndësi",
+  "anonymous": "Përgjigje anonime",
+  "multipleHint": "Prekni gjithçka që vlen.",
+  "optional": "Opsionale",
+  "textPlaceholder": "Një vështirësi, një ide…",
+  "noPersonalData": "Mos shkruani emrin ose adresën.",
+  "faces": {
+    "bad": "Jo",
+    "neutral": "Njësoj",
+    "good": "Po"
+  },
+  "skip": "Kalo",
+  "previous": "Pyetja e mëparshme",
+  "next": "Tjetra",
+  "send": "Dërgo përgjigjet",
+  "progress": "Pyetja {{n}} nga {{total}}",
+  "thanks": {
+    "title": "Faleminderit!",
+    "text": "Përgjigjet tuaja ndihmojnë CCAS të mbështesë më mirë familjet."
+  },
+  "backToKit": "Kthehu te kiti im",
+  "alreadyAnswered": "Keni përgjigjur tashmë nga ky telefon. Faleminderit!",
+  "closed": "Pyetësori nuk është i hapur tani.",
+  "error": "Dërgimi nuk funksionoi. Provoni pas pak."
+}

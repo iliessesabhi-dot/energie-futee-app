@@ -1,1 +1,21 @@
-{}
+{
+  "title": "Kiti im",
+  "progress": "{{count}} të vendosura nga {{total}}",
+  "savings": {
+    "title": "Kursimi i vlerësuar",
+    "subtitle": "në vit, sipas shifrave të ADEME",
+    "amount": "{{amount}} € në vit"
+  },
+  "status": {
+    "installed": "Vendosur",
+    "todo": "Për t'u vendosur"
+  },
+  "sheet": {
+    "position": "{{n}} / {{total}}",
+    "photoAlt": "Foto e pajisjes",
+    "step": "Hapi {{n}}",
+    "markInstalled": "E vendosa në shtëpi",
+    "markNotInstalled": "Ende e pavendosur",
+    "needHelp": "Ndonjë problem? Shihni ndihmën"
+  }
+}

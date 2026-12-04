@@ -1,6 +1,7 @@
 {
   "welcome": "Hoş geldiniz! Evde tasarruf için kitiniz.",
   "subtitle": "7 basit ekipman. Size adım adım yol gösteriyoruz.",
+  "partner": "Kiti veren: {{partner}}",
   "housing": {
     "title": "Konutunuz",
     "t1": "Stüdyo / 1+0",

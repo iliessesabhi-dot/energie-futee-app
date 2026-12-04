@@ -7,6 +7,8 @@
     "title": "What uses the most"
   },
   "aids": {
-    "title": "Need help?"
+    "title": "Need help?",
+    "open": "Open the website",
+    "call": "Call"
   }
 }

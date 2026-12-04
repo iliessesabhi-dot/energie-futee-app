@@ -1,1 +1,14 @@
-{}
+{
+  "welcome": "Willkommen! Ihr Set zum Energiesparen zu Hause.",
+  "subtitle": "7 einfache Teile. Wir führen Sie Schritt für Schritt.",
+  "partner": "Set überreicht von: {{partner}}",
+  "housing": {
+    "title": "Ihre Wohnung",
+    "t1": "Studio / 1 Zimmer",
+    "t1Hint": "1 Hauptraum",
+    "t2_t3": "2 bis 3 Zimmer",
+    "t2_t3Hint": "Wohnung mit 2 oder 3 Zimmern",
+    "t4_plus": "4 Zimmer oder mehr",
+    "t4_plusHint": "Große Wohnung oder Haus"
+  }
+}

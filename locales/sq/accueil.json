@@ -1,1 +1,14 @@
-{}
+{
+  "welcome": "Mirë se vini! Kiti juaj për të kursyer në shtëpi.",
+  "subtitle": "7 pajisje të thjeshta. Ju udhëheqim hap pas hapi.",
+  "partner": "Kiti u dha nga: {{partner}}",
+  "housing": {
+    "title": "Banesa juaj",
+    "t1": "Studio / 1 dhomë",
+    "t1Hint": "1 dhomë kryesore",
+    "t2_t3": "2 deri 3 dhoma",
+    "t2_t3Hint": "Apartament me 2 ose 3 dhoma",
+    "t4_plus": "4 dhoma ose më shumë",
+    "t4_plusHint": "Apartament i madh ose shtëpi"
+  }
+}

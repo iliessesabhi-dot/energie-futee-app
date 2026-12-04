@@ -1,16 +1,21 @@
 {
   "title": "عدّتي",
+  "progress": "تم تركيب {{count}} من {{total}}",
   "savings": {
     "title": "التوفير المقدَّر",
-    "subtitle": "في السنة، حسب أرقام ADEME"
+    "subtitle": "في السنة، حسب أرقام ADEME",
+    "amount": "{{amount}} يورو في السنة"
   },
   "status": {
     "installed": "مركّب",
     "todo": "للتركيب"
   },
   "sheet": {
+    "position": "{{n}} / {{total}}",
     "photoAlt": "صورة المعدّة",
-    "markInstalled": "تم التركيب",
-    "markNotInstalled": "لم يُركّب بعد"
+    "step": "الخطوة {{n}}",
+    "markInstalled": "تم التركيب عندي",
+    "markNotInstalled": "لم يُركّب بعد",
+    "needHelp": "مشكلة؟ انظر المساعدة"
   }
 }

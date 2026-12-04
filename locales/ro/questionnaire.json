@@ -1,1 +1,26 @@
-{}
+{
+  "title": "Părerea dumneavoastră contează",
+  "anonymous": "Răspunsuri anonime",
+  "multipleHint": "Atingeți tot ce se potrivește.",
+  "optional": "Opțional",
+  "textPlaceholder": "O dificultate, o idee…",
+  "noPersonalData": "Nu scrieți numele sau adresa.",
+  "faces": {
+    "bad": "Nu",
+    "neutral": "La fel",
+    "good": "Da"
+  },
+  "skip": "Săriți",
+  "previous": "Întrebarea anterioară",
+  "next": "Înainte",
+  "send": "Trimiteți răspunsurile",
+  "progress": "Întrebarea {{n}} din {{total}}",
+  "thanks": {
+    "title": "Mulțumim!",
+    "text": "Răspunsurile ajută CCAS să sprijine mai bine familiile."
+  },
+  "backToKit": "Înapoi la kitul meu",
+  "alreadyAnswered": "Ați răspuns deja de pe acest telefon. Mulțumim!",
+  "closed": "Chestionarul nu este deschis acum.",
+  "error": "Trimiterea nu a mers. Încercați din nou puțin mai târziu."
+}

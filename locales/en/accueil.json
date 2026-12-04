@@ -1,6 +1,7 @@
 {
   "welcome": "Welcome! Your kit to save energy at home.",
   "subtitle": "7 simple items. We guide you step by step.",
+  "partner": "Kit given by: {{partner}}",
   "housing": {
     "title": "Your home",
     "t1": "Studio / 1 room",

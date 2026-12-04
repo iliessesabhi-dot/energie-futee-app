@@ -1,16 +1,21 @@
 {
   "title": "Kitim",
+  "progress": "{{total}} ekipmandan {{count}} tanesi takıldı",
   "savings": {
     "title": "Tahmini tasarruf",
-    "subtitle": "yıllık, ADEME verilerine göre"
+    "subtitle": "yıllık, ADEME verilerine göre",
+    "amount": "Yılda {{amount}} €"
   },
   "status": {
     "installed": "Takıldı",
     "todo": "Takılacak"
   },
   "sheet": {
+    "position": "{{n}} / {{total}}",
     "photoAlt": "Ürün fotoğrafı",
+    "step": "Adım {{n}}",
     "markInstalled": "Evime taktım",
-    "markNotInstalled": "Henüz takılmadı"
+    "markNotInstalled": "Henüz takılmadı",
+    "needHelp": "Bir sorun mu var? Yardıma bakın"
   }
 }
