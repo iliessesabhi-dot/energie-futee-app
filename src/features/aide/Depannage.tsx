@@ -7,7 +7,7 @@ import { faq } from '../../lib/content'
 import { tr } from '../../lib/i18n'
 import { aideUrl, ROUTES } from '../../routes'
 import type { FaqAnswerNode, FaqQuestionNode, Lang } from '../../types/domain'
-import { Button, Card, Header, Notice, Screen } from '../../ui'
+import { Button, Card, Header, Notice, Screen, TabBar } from '../../ui'
 import { Icon } from './components/Icon'
 import { findEntry, notSolvedId, resolveNode } from './lib/faqTree'
 import { logFaqView } from './lib/faqViews'
@@ -18,10 +18,9 @@ const choiceClass =
 /** /aide : liste des équipements (points d'entrée de faq.json). */
 export function DepannageAccueil() {
   const { t, i18n } = useTranslation('aide')
-  const navigate = useNavigate()
   const lang = i18n.language as Lang
   return (
-    <Screen header={<Header title={t('title')} onBack={() => navigate(ROUTES.kit)} />}>
+    <Screen header={<Header title={t('title')} />} footer={<TabBar />}>
       <h2 className="text-xl font-bold text-bleu">{t('intro')}</h2>
       <ul className="grid grid-cols-2 gap-3">
         {faq.entries.map((e) => (
@@ -73,7 +72,7 @@ export function DepannageEntree() {
 
   if (!entry || !node) {
     return (
-      <Screen header={<Header title={t('title')} onBack={() => navigate(ROUTES.aide)} />}>
+      <Screen header={<Header title={t('title')} onBack={() => navigate(ROUTES.aide)} />} footer={<TabBar />}>
         <p>{t('notFound')}</p>
         <Link to={ROUTES.aide} className="font-semibold text-bleu underline">
           {t('backToList')}
@@ -88,7 +87,10 @@ export function DepannageEntree() {
   }
 
   return (
-    <Screen header={<Header kicker={t('title')} title={tr(entry.label, lang)} onBack={() => navigate(ROUTES.aide)} />}>
+    <Screen
+      header={<Header kicker={t('title')} title={tr(entry.label, lang)} onBack={() => navigate(ROUTES.aide)} />}
+      footer={<TabBar />}
+    >
       <TopicChips current={entry.id} lang={lang} />
       {node.kind === 'question' ? <QuestionView node={node} lang={lang} /> : <AnswerView node={node} lang={lang} />}
 

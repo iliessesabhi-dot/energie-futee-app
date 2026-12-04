@@ -1,19 +1,17 @@
 // Écran Écogestes et aides : étiquette énergie, ce qui consomme le plus, bons gestes, aides sociales.
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation, useNavigate } from 'react-router'
+import { useLocation } from 'react-router'
 import { ecogestes } from '../../lib/content'
 import { tr } from '../../lib/i18n'
-import { ROUTES } from '../../routes'
 import type { Lang } from '../../types/domain'
-import { Card, Header, Screen } from '../../ui'
+import { Card, Header, Screen, TabBar } from '../../ui'
 import { EnergyLabel } from './components/EnergyLabel'
 import { Icon } from './components/Icon'
 
 export function Ecogestes() {
   const { t, i18n } = useTranslation('ecogestes')
   const lang = i18n.language as Lang
-  const navigate = useNavigate()
   const { hash } = useLocation()
 
   // Lien direct vers les aides (/ecogestes#aides) depuis le dépannage
@@ -22,7 +20,7 @@ export function Ecogestes() {
   }, [hash])
 
   return (
-    <Screen header={<Header title={t('title')} onBack={() => navigate(ROUTES.kit)} />}>
+    <Screen header={<Header title={t('title')} />} footer={<TabBar />}>
       <Card>
         <h2 className="mb-3 text-lg font-bold text-bleu">{t('energyLabel.title')}</h2>
         <EnergyLabel content={ecogestes.energyLabel} lang={lang} />
@@ -99,10 +97,6 @@ export function Ecogestes() {
           ))}
         </ul>
       </section>
-
-      <Link to={ROUTES.aide} className="inline-flex min-h-touch items-center font-semibold text-bleu underline">
-        {t('depannage')}
-      </Link>
     </Screen>
   )
 }
