@@ -52,3 +52,16 @@ describe('arbre de dépannage', () => {
     }
   })
 })
+
+describe('pictogrammes', () => {
+  it('chaque icône des contenus a un dessin', async () => {
+    const { ICON_PATHS } = await import('../components/iconPaths')
+    const { ecogestes } = await import('../../../lib/content')
+    const used = [
+      ...faq.entries.map((e) => e.icon),
+      ...ecogestes.topConsumers.map((c) => c.icon),
+      ...ecogestes.tips.map((t) => t.icon),
+    ]
+    for (const name of used) expect(Object.keys(ICON_PATHS)).toContain(name)
+  })
+})

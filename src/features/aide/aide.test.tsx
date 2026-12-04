@@ -5,6 +5,15 @@ import { MemoryRouter, Route, Routes } from 'react-router'
 import i18n from '../../lib/i18n'
 import AideRoutes from '.'
 import { resetFaqViewsForTests } from './lib/faqViews'
+import { faq, getFaqNode } from '../../lib/content'
+import type { FaqAnswerNode, FaqQuestionNode } from '../../types/domain'
+import { reachableIds } from './lib/faqTree'
+
+// Les tests suivent le contenu réel (lot F) : branche du robinet, quelle que soit sa forme.
+const entry = faq.entries.find((e) => e.id === 'robinet')!
+const start = getFaqNode(entry.start) as FaqQuestionNode
+const answer = faq.nodes.find((n) => n.kind === 'answer' && reachableIds(faq, entry.start).has(n.id)) as FaqAnswerNode
+const other = faq.entries.find((e) => e.id !== entry.id)!
 
 const rpc = vi.hoisted(() => vi.fn().mockResolvedValue({ data: null, error: null }))
 vi.mock('../../lib/supabase', () => ({ supabase: { rpc } }))
@@ -37,29 +46,31 @@ describe('Dépannage', () => {
     expect(screen.getByRole('link', { name: /Voir les aides/ })).toBeTruthy()
   })
 
-  it('pose la question, puis donne la réponse, et compte chaque étape', () => {
-    renderAt('/aide/robinet')
-    expect(screen.getByRole('heading', { name: 'Où se trouve le problème ?' })).toBeTruthy()
-    expect(rpc).toHaveBeenCalledWith('log_faq_view', {
-      p_node_id: 'robinet.fuite',
-      p_lang: 'fr',
-      p_partner_code: null,
-    })
-    fireEvent.click(screen.getByRole('link', { name: /Le jet est trop faible/ }))
-    expect(screen.getByRole('heading', { name: "C'est normal au début." })).toBeTruthy()
-    expect(rpc).toHaveBeenLastCalledWith('log_faq_view', expect.objectContaining({ p_node_id: 'robinet.fuite.debit' }))
+  it('pose la question, puis suit un bouton, et compte chaque étape', () => {
+    renderAt(`/aide/${entry.id}`)
+    expect(screen.getByRole('heading', { name: start.text.fr })).toBeTruthy()
+    expect(rpc).toHaveBeenCalledWith('log_faq_view', { p_node_id: start.id, p_lang: 'fr', p_partner_code: null })
+    const choice = start.choices[0]
+    fireEvent.click(screen.getByRole('link', { name: choice.label.fr }))
+    const next = getFaqNode(choice.next)!
+    const heading = next.kind === 'question' ? next.text.fr : next.title.fr
+    expect(screen.getByRole('heading', { name: heading })).toBeTruthy()
+    expect(rpc).toHaveBeenLastCalledWith('log_faq_view', expect.objectContaining({ p_node_id: next.id }))
   })
 
   it('« pas réglé » affiche le contact CCAS et le compte', () => {
-    renderAt('/aide/robinet?n=robinet.fuite.joint')
+    renderAt(`/aide/${entry.id}?n=${answer.id}`)
     fireEvent.click(screen.getByRole('button', { name: /pas réglé/ }))
     expect(screen.getByText('Contactez le CCAS')).toBeTruthy()
-    expect(rpc).toHaveBeenLastCalledWith('log_faq_view', expect.objectContaining({ p_node_id: 'robinet.non-regle' }))
+    expect(rpc).toHaveBeenLastCalledWith(
+      'log_faq_view',
+      expect.objectContaining({ p_node_id: `${entry.id}.non-regle` }),
+    )
   })
 
   it('un nœud d’une autre branche dans l’URL ramène au début', () => {
-    renderAt('/aide/robinet?n=ampoule.recyclage')
-    expect(screen.getByRole('heading', { name: 'Où se trouve le problème ?' })).toBeTruthy()
+    renderAt(`/aide/${entry.id}?n=${other.start}`)
+    expect(screen.getByRole('heading', { name: start.text.fr })).toBeTruthy()
   })
 
   it('entrée inconnue : message simple', () => {
@@ -70,8 +81,8 @@ describe('Dépannage', () => {
 
   it('suit la langue choisie', async () => {
     await i18n.changeLanguage('tr')
-    renderAt('/aide/robinet')
-    expect(screen.getByRole('heading', { name: 'Sorun nerede?' })).toBeTruthy()
+    renderAt(`/aide/${entry.id}`)
+    expect(screen.getByRole('heading', { name: start.text.tr ?? start.text.fr })).toBeTruthy()
     expect(rpc).toHaveBeenCalledWith('log_faq_view', expect.objectContaining({ p_lang: 'tr' }))
   })
 })

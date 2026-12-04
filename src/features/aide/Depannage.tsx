@@ -28,7 +28,7 @@ export function DepannageAccueil() {
           <li key={e.id}>
             <Link
               to={aideUrl(e.id)}
-              className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-lg border-2 border-ligne bg-blanc p-3 text-center font-semibold text-bleu shadow-card hover:border-bleu"
+              className="flex h-full min-h-24 flex-col items-center justify-center gap-2 rounded-lg border-2 border-ligne bg-blanc p-3 text-center font-semibold text-bleu shadow-card hover:border-bleu"
             >
               <span className="flex size-12 items-center justify-center rounded-md bg-creme text-orange-fonce">
                 <Icon name={e.icon} className="size-7" />
@@ -37,18 +37,14 @@ export function DepannageAccueil() {
             </Link>
           </li>
         ))}
-        <li>
-          <Link
-            to={`${ROUTES.ecogestes}#aides`}
-            className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-lg border-2 border-ligne bg-blanc p-3 text-center font-semibold text-bleu shadow-card hover:border-bleu"
-          >
-            <span className="flex size-12 items-center justify-center rounded-md bg-bleu-clair/50 text-bleu">
-              <Icon name="euro" className="size-7" />
-            </span>
-            {t('seeAids')}
-          </Link>
-        </li>
       </ul>
+      <Link
+        to={`${ROUTES.ecogestes}#aides`}
+        className="inline-flex min-h-touch items-center gap-2 font-semibold text-bleu underline"
+      >
+        <Icon name="euro" className="size-5" />
+        {t('seeAids')}
+      </Link>
     </Screen>
   )
 }

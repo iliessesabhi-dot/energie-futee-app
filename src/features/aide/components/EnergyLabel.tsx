@@ -24,6 +24,7 @@ export function EnergyLabel({ content, lang }: { content: EcoContent['energyLabe
   const explained = content.classes.filter((c) => tr(c.text, lang))
   return (
     <div className="space-y-3">
+      {tr(content.intro, lang) && <p>{tr(content.intro, lang)}</p>}
       <ul aria-label={t('energyLabel.scale')} className="space-y-1" dir="ltr">
         {ENERGY_CLASSES.map((c, i) => (
           <li
