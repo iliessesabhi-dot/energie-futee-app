@@ -58,6 +58,47 @@ describe('accueil', () => {
   })
 })
 
+describe('changer ou recommencer', () => {
+  it('depuis mon kit, on revient changer la langue et le logement', () => {
+    storage.set('housing', 't1')
+    renderAt('/kit')
+    fireEvent.click(screen.getByRole('link', { name: /Changer la langue et le logement/ }))
+    expect(screen.getByRole('button', { name: /Studio \/ T1/ }).getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(screen.getByRole('button', { name: /T4 et plus/ }))
+    expect(storage.get('housing')).toBe('t4_plus')
+    fireEvent.click(screen.getByRole('button', { name: 'Revenir à mon kit' }))
+    expect(screen.getByRole('heading', { name: 'Mon kit' })).toBeTruthy()
+  })
+
+  it('tout recommencer efface le logement et la progression, après confirmation', () => {
+    storage.set('housing', 't1')
+    storage.setJson('kitProgress', { ampoule: { installed: true, at: '2026-12-09' } })
+    storage.set('lang', 'fr')
+    renderAt('/')
+    fireEvent.click(screen.getByRole('button', { name: 'Repartir de zéro' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Annuler' }))
+    expect(storage.get('housing')).toBe('t1')
+    fireEvent.click(screen.getByRole('button', { name: 'Repartir de zéro' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Oui, tout effacer' }))
+    expect(storage.get('housing')).toBeNull()
+    expect(storage.get('kitProgress')).toBeNull()
+    expect(storage.get('lang')).toBe('fr')
+    expect(screen.getByText("C'est effacé. Vous pouvez recommencer.")).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Commencer' }))
+    expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('0')
+  })
+
+  it('pas de « Repartir de zéro » pour une première visite', () => {
+    renderAt('/')
+    expect(screen.queryByRole('button', { name: 'Repartir de zéro' })).toBeNull()
+  })
+
+  it('mon kit mène au questionnaire', () => {
+    renderAt('/kit')
+    expect(screen.getByRole('link', { name: /Donner mon avis/ }).getAttribute('href')).toBe('/q')
+  })
+})
+
 describe('mon kit', () => {
   it('coche un équipement, met à jour la jauge et garde la progression', () => {
     storage.set('housing', 't1')

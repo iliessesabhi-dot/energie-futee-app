@@ -4,11 +4,12 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { equipements } from '../../lib/content'
 import { tr } from '../../lib/i18n'
-import { ficheUrl } from '../../routes'
+import { ficheUrl, ROUTES } from '../../routes'
 import type { Lang } from '../../types/domain'
 import { Gauge, Header, Notice, Screen, TabBar } from '../../ui'
 import { EquipmentIcon, UiIcon } from './components/icons'
 import { Savings } from './components/Savings'
+import { LANGUAGE_INFO } from '../../lib/languages'
 import { readHousing, useKitProgress } from './progress'
 
 export default function MonKit() {
@@ -23,7 +24,19 @@ export default function MonKit() {
       header={
         <Header
           title={t('title')}
-          end={housing ? <span className="text-sm text-bleu-clair">{t(`accueil:housing.${housing}`)}</span> : null}
+          end={
+            <Link
+              to={ROUTES.accueil}
+              className="flex min-h-touch items-center gap-1 rounded-md border border-ligne bg-blanc px-3 text-bleu! hover:border-bleu"
+            >
+              <UiIcon name="gear" className="size-5" />
+              <span className="sr-only">{t('settings')} : </span>
+              <span>
+                {housing ? `${t(`accueil:housing.${housing}`)} · ` : ''}
+                {LANGUAGE_INFO[lang]?.short ?? 'FR'}
+              </span>
+            </Link>
+          }
         />
       }
       footer={<TabBar />}
@@ -88,6 +101,18 @@ export default function MonKit() {
       </ul>
 
       <Notice level="info">{t('common:progressOnPhone')}</Notice>
+
+      <section className="space-y-2 rounded-lg border border-ligne bg-blanc p-4">
+        <h2 className="text-lg font-bold text-bleu">{t('survey.title')}</h2>
+        <p>{t('survey.text')}</p>
+        <Link
+          to={ROUTES.questionnaire}
+          className="flex min-h-touch items-center justify-center gap-2 rounded-md border-2 border-bleu bg-blanc px-5 text-lg font-semibold text-bleu"
+        >
+          {t('survey.action')}
+          <UiIcon name="next" className="size-5 rtl:-scale-x-100" />
+        </Link>
+      </section>
     </Screen>
   )
 }
