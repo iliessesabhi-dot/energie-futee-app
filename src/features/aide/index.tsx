@@ -1,10 +1,17 @@
-// Lot B — point d'entrée. Ce dossier appartient au lot B (voir AGENTS.md).
-import { Header, Screen } from '../../ui'
+// Lot B — dépannage (/aide) et écogestes (/ecogestes). Ce dossier appartient au lot B (voir AGENTS.md).
+// App.tsx monte ce composant sur /aide/* et sur /ecogestes/*.
+import { Route, Routes, useLocation } from 'react-router'
+import { DepannageAccueil, DepannageEntree } from './Depannage'
+import { Ecogestes } from './Ecogestes'
 
 export default function AideRoutes() {
+  const { pathname } = useLocation()
+  if (pathname.startsWith('/ecogestes')) return <Ecogestes />
   return (
-    <Screen header={<Header title="Dépannage" />}>
-      <p>À construire par le lot B.</p>
-    </Screen>
+    <Routes>
+      <Route index element={<DepannageAccueil />} />
+      <Route path=":entryId" element={<DepannageEntree />} />
+      <Route path="*" element={<DepannageAccueil />} />
+    </Routes>
   )
 }
