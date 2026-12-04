@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+<rect width="800" height="600" fill="#f6f1ea"/><circle cx="400" cy="300" r="250" fill="#ffffff"/><ellipse cx="400" cy="520" rx="210" ry="22" fill="#e4ddd2"/>
+ <rect x="300" y="100" width="200" height="30" rx="10" fill="#123c5a"/>
+ <rect x="300" y="470" width="200" height="30" rx="10" fill="#123c5a"/>
+ <rect x="312" y="130" width="14" height="340" fill="#123c5a"/><rect x="474" y="130" width="14" height="340" fill="#123c5a"/>
+ <path d="M340 140 h120 c0 90 -50 120 -55 160 c5 40 55 70 55 160 h-120 c0 -90 50 -120 55 -160 c-5 -40 -55 -70 -55 -160z" fill="#cfe0ee" stroke="#123c5a" stroke-width="6" opacity="0.9"/>
+ <path d="M362 190 h76 c-8 40 -30 60 -38 95 c-8 -35 -30 -55 -38 -95z" fill="#e2621b"/>
+ <path d="M400 300 v100" stroke="#e2621b" stroke-width="5"/>
+ <path d="M350 455 c10 -40 40 -55 50 -58 c10 3 40 18 50 58z" fill="#e2621b"/>
+ <circle cx="560" cy="300" r="46" fill="#f2a060" opacity="0.6" stroke="#c2520f" stroke-width="6"/>
+ <rect x="488" y="290" width="30" height="20" fill="#4a5864"/>
+ <text x="400" y="560" font-family="Fira Sans, Arial, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#123c5a">5 min</text></svg>
