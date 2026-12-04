@@ -2,7 +2,8 @@
   "nav": {
     "kit": "My kit",
     "aide": "Help",
-    "ecogestes": "Eco tips"
+    "ecogestes": "Eco tips",
+    "label": "Main menu"
   },
   "actions": {
     "start": "Start",

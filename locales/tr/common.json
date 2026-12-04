@@ -2,7 +2,8 @@
   "nav": {
     "kit": "Kitim",
     "aide": "Yardım",
-    "ecogestes": "Tasarruf"
+    "ecogestes": "Tasarruf",
+    "label": "Ana menü"
   },
   "actions": {
     "start": "Başla",

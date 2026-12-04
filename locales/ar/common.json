@@ -2,7 +2,8 @@
   "nav": {
     "kit": "عدّتي",
     "aide": "المساعدة",
-    "ecogestes": "نصائح"
+    "ecogestes": "نصائح",
+    "label": "القائمة الرئيسية"
   },
   "actions": {
     "start": "ابدأ",

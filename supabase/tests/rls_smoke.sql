@@ -147,4 +147,13 @@ begin
 end $$;
 reset role;
 
+
+set role anon;
+do $$
+begin
+  assert public.get_partner_name('mulhouse') = 'CCAS de Mulhouse', 'anon : nom du partenaire';
+  assert public.get_partner_name('inconnu') is null, 'anon : code inconnu';
+  raise notice 'ok  anon : nom du partenaire par son code';
+end $$;
+reset role;
 \echo 'Tous les tests de la base passent.'
