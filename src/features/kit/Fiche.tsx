@@ -47,6 +47,7 @@ export default function Fiche() {
 
   return (
     <Screen
+      wide
       header={
         <Header
           title={tr(equipment.title, lang)}
@@ -60,76 +61,82 @@ export default function Fiche() {
       }
       footer={<TabBar />}
     >
-      <Photo key={equipment.id} equipment={equipment} lang={lang} />
-      <p className="text-gris">{tr(equipment.specs, lang)}</p>
+      <div className="space-y-4 md:grid md:grid-cols-2 md:items-start md:gap-6 md:space-y-0">
+        <div className="space-y-4">
+          <Photo key={equipment.id} equipment={equipment} lang={lang} />
+          <p className="text-gris">{tr(equipment.specs, lang)}</p>
 
-      <Notice
-        level={equipment.notice.level}
-        title={equipment.notice.level === 'alert' ? t('common:safety') : undefined}
-      >
-        {tr(equipment.notice.text, lang)}
-      </Notice>
+          <Notice
+            level={equipment.notice.level}
+            title={equipment.notice.level === 'alert' ? t('common:safety') : undefined}
+          >
+            {tr(equipment.notice.text, lang)}
+          </Notice>
+        </div>
 
-      <ol className="space-y-3">
-        {equipment.steps.map((step, i) => (
-          <li key={i} className="flex items-start gap-3">
-            <span
-              aria-hidden
-              className="grid size-8 shrink-0 place-items-center rounded-pill bg-bleu font-bold text-blanc"
+        <div className="space-y-4">
+          <ol className="space-y-3">
+            {equipment.steps.map((step, i) => (
+              <li key={i} className="flex items-start gap-3">
+                <span
+                  aria-hidden
+                  className="grid size-8 shrink-0 place-items-center rounded-pill bg-bleu font-bold text-blanc"
+                >
+                  {i + 1}
+                </span>
+                <p className="pt-0.5">
+                  <span className="sr-only">{t('sheet.step', { n: i + 1 })} : </span>
+                  {tr(step.text, lang)}
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              aria-pressed={!on}
+              onClick={() => set(equipment.id, false)}
+              className="min-h-touch rounded-md border-2 border-bleu bg-blanc px-2 font-semibold text-bleu"
             >
-              {i + 1}
-            </span>
-            <p className="pt-0.5">
-              <span className="sr-only">{t('sheet.step', { n: i + 1 })} : </span>
-              {tr(step.text, lang)}
-            </p>
-          </li>
-        ))}
-      </ol>
+              {t('sheet.markNotInstalled')}
+            </button>
+            <button
+              type="button"
+              aria-pressed={on}
+              onClick={() => set(equipment.id, true)}
+              className="inline-flex min-h-touch items-center justify-center gap-1 rounded-md border-2 border-ok bg-ok px-2 font-semibold text-blanc hover:brightness-110"
+            >
+              {on && <UiIcon name="check" className="size-5" />}
+              {t('sheet.markInstalled')}
+            </button>
+          </div>
 
-      <div className="grid grid-cols-2 gap-2">
-        <button
-          type="button"
-          aria-pressed={!on}
-          onClick={() => set(equipment.id, false)}
-          className="min-h-touch rounded-md border-2 border-bleu bg-blanc px-2 font-semibold text-bleu"
-        >
-          {t('sheet.markNotInstalled')}
-        </button>
-        <button
-          type="button"
-          aria-pressed={on}
-          onClick={() => set(equipment.id, true)}
-          className="inline-flex min-h-touch items-center justify-center gap-1 rounded-md border-2 border-ok bg-ok px-2 font-semibold text-blanc hover:brightness-110"
-        >
-          {on && <UiIcon name="check" className="size-5" />}
-          {t('sheet.markInstalled')}
-        </button>
+          <Card tone="creme">
+            <p className="text-sm font-semibold text-gris">{t('sheet.gain')}</p>
+            <p className="text-bleu">{tr(equipment.gain, lang)}</p>
+          </Card>
+
+          <Link
+            to={helpUrl(equipment.id)}
+            className="flex min-h-touch items-center gap-2 font-semibold text-bleu underline"
+          >
+            <UiIcon name="help" className="size-5" />
+            {t('sheet.needHelp')}
+          </Link>
+
+          {next ? (
+            <Button block variant="secondary" onClick={() => navigate(ficheUrl(next.id))}>
+              {t('sheet.next')}
+              <UiIcon name="next" className="size-5 rtl:-scale-x-100" />
+            </Button>
+          ) : (
+            <Button block variant="secondary" onClick={() => navigate(ROUTES.kit)}>
+              {t('sheet.backToKit')}
+            </Button>
+          )}
+        </div>
       </div>
-
-      <Card tone="creme">
-        <p className="text-sm font-semibold text-gris">{t('sheet.gain')}</p>
-        <p className="text-bleu">{tr(equipment.gain, lang)}</p>
-      </Card>
-
-      <Link
-        to={helpUrl(equipment.id)}
-        className="flex min-h-touch items-center gap-2 font-semibold text-bleu underline"
-      >
-        <UiIcon name="help" className="size-5" />
-        {t('sheet.needHelp')}
-      </Link>
-
-      {next ? (
-        <Button block variant="secondary" onClick={() => navigate(ficheUrl(next.id))}>
-          {t('sheet.next')}
-          <UiIcon name="next" className="size-5 rtl:-scale-x-100" />
-        </Button>
-      ) : (
-        <Button block variant="secondary" onClick={() => navigate(ROUTES.kit)}>
-          {t('sheet.backToKit')}
-        </Button>
-      )}
     </Screen>
   )
 }

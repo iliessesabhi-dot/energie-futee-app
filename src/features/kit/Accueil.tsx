@@ -35,84 +35,90 @@ export default function Accueil() {
   }
 
   return (
-    <Screen header={<Header />}>
-      <div>
-        <h1 className="sr-only">{t('common:appName')}</h1>
-        <h2 className="text-xl leading-tight font-bold text-bleu">{t('welcome')}</h2>
-        <p className="mt-1 text-gris">{t('subtitle')}</p>
-      </div>
-
-      {partner && (
-        <p className="flex items-center gap-2 rounded-md bg-bleu-clair/50 px-3 py-2 text-sm text-bleu">
-          <UiIcon name="box" className="size-5 shrink-0" />
-          {t('partner', { partner })}
-        </p>
-      )}
-
-      <LanguagePicker />
-
-      <fieldset>
-        <legend className="mb-2 text-lg font-bold text-bleu">{t('housing.title')}</legend>
-        <div className="grid gap-2">
-          {HOUSING_SIZES.map((h) => {
-            const active = housing === h
-            return (
-              <button
-                key={h}
-                type="button"
-                aria-pressed={active}
-                onClick={() => pick(h)}
-                className={`flex min-h-touch items-center gap-3 rounded-md border-2 px-3 py-2 text-start ${
-                  active ? 'border-orange bg-creme' : 'border-ligne bg-blanc'
-                }`}
-              >
-                <span className="flex-1">
-                  <span className="block font-semibold text-bleu">{t(`housing.${h}`)}</span>
-                  <span className="block text-sm text-gris">{t(`housing.${h}Hint`)}</span>
-                </span>
-                <span aria-hidden className="flex gap-0.5">
-                  {Array.from({ length: ROOMS[h] }, (_, i) => (
-                    <i key={i} className={`h-5 w-2 rounded-sm ${active ? 'bg-bleu' : 'bg-ligne'}`} />
-                  ))}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-      </fieldset>
-
-      <Button block onClick={() => navigate(ROUTES.kit)}>
-        {returning && reset !== 'done' ? t('continue') : t('common:actions.start')}
-      </Button>
-
-      {reset === 'ask' ? (
-        <div
-          role="group"
-          aria-label={t('reset.action')}
-          className="space-y-2 rounded-md border-2 border-alerte bg-alerte-fond p-3"
-        >
-          <p className="font-semibold text-alerte">{t('reset.question')}</p>
-          <div className="grid grid-cols-2 gap-2">
-            <Button variant="secondary" onClick={() => setReset('idle')}>
-              {t('reset.cancel')}
-            </Button>
-            <Button onClick={doReset}>{t('reset.confirm')}</Button>
+    <Screen wide header={<Header />}>
+      <div className="space-y-4 md:grid md:grid-cols-2 md:items-start md:gap-6 md:space-y-0">
+        <div className="space-y-4">
+          <div>
+            <h1 className="sr-only">{t('common:appName')}</h1>
+            <h2 className="text-xl leading-tight font-bold text-bleu">{t('welcome')}</h2>
+            <p className="mt-1 text-gris">{t('subtitle')}</p>
           </div>
-        </div>
-      ) : reset === 'done' ? (
-        <Notice level="ok">{t('reset.done')}</Notice>
-      ) : (
-        canReset && (
-          <Button block variant="ghost" onClick={() => setReset('ask')}>
-            {t('reset.action')}
-          </Button>
-        )
-      )}
 
-      <p className="flex items-start gap-2 text-sm text-gris">
-        <UiIcon name="lock" className="mt-0.5 size-4 shrink-0" />
-        {t('common:privacy.noAccount')}
-      </p>
+          {partner && (
+            <p className="flex items-center gap-2 rounded-md bg-bleu-clair/50 px-3 py-2 text-sm text-bleu">
+              <UiIcon name="box" className="size-5 shrink-0" />
+              {t('partner', { partner })}
+            </p>
+          )}
+
+          <LanguagePicker />
+        </div>
+
+        <div className="space-y-4">
+          <fieldset>
+            <legend className="mb-2 text-lg font-bold text-bleu">{t('housing.title')}</legend>
+            <div className="grid gap-2">
+              {HOUSING_SIZES.map((h) => {
+                const active = housing === h
+                return (
+                  <button
+                    key={h}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => pick(h)}
+                    className={`flex min-h-touch items-center gap-3 rounded-md border-2 px-3 py-2 text-start ${
+                      active ? 'border-orange bg-creme' : 'border-ligne bg-blanc'
+                    }`}
+                  >
+                    <span className="flex-1">
+                      <span className="block font-semibold text-bleu">{t(`housing.${h}`)}</span>
+                      <span className="block text-sm text-gris">{t(`housing.${h}Hint`)}</span>
+                    </span>
+                    <span aria-hidden className="flex gap-0.5">
+                      {Array.from({ length: ROOMS[h] }, (_, i) => (
+                        <i key={i} className={`h-5 w-2 rounded-sm ${active ? 'bg-bleu' : 'bg-ligne'}`} />
+                      ))}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </fieldset>
+
+          <Button block onClick={() => navigate(ROUTES.kit)}>
+            {returning && reset !== 'done' ? t('continue') : t('common:actions.start')}
+          </Button>
+
+          {reset === 'ask' ? (
+            <div
+              role="group"
+              aria-label={t('reset.action')}
+              className="space-y-2 rounded-md border-2 border-alerte bg-alerte-fond p-3"
+            >
+              <p className="font-semibold text-alerte">{t('reset.question')}</p>
+              <div className="grid grid-cols-2 gap-2">
+                <Button variant="secondary" onClick={() => setReset('idle')}>
+                  {t('reset.cancel')}
+                </Button>
+                <Button onClick={doReset}>{t('reset.confirm')}</Button>
+              </div>
+            </div>
+          ) : reset === 'done' ? (
+            <Notice level="ok">{t('reset.done')}</Notice>
+          ) : (
+            canReset && (
+              <Button block variant="ghost" onClick={() => setReset('ask')}>
+                {t('reset.action')}
+              </Button>
+            )
+          )}
+
+          <p className="flex items-start gap-2 text-sm text-gris">
+            <UiIcon name="lock" className="mt-0.5 size-4 shrink-0" />
+            {t('common:privacy.noAccount')}
+          </p>
+        </div>
+      </div>
     </Screen>
   )
 }
