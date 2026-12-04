@@ -120,9 +120,13 @@ Textes libres : 280 caractères maximum.
 - Police Fira Sans (charte), Noto Sans Arabic pour l'arabe, auto-hébergées. Texte courant 17 px, jamais
   sous 16 px sauf mentions.
 - Cibles tactiles 48 px minimum (`min-h-touch`). Une idée par écran, phrases de 10 mots maximum (charte).
-- Composants de base : `Button`, `Card` (pastille numérotée), `Header` (bandeau bleu), `Gauge`, `Notice`
-  (alerte sécurité en rouge), `LanguagePicker` (7 langues en grille), `Screen` (gabarit mobile 480 px max),
-  `TabBar` (onglets du bas Mon kit / Dépannage / Écogestes, à passer en `footer` de `Screen`).
+- Composants de base : `Button`, `Card` (pastille numérotée, un seul niveau : pas de Card dans une Card),
+  `Header` (en-tête clair, titre bleu sur 2 lignes ; sans `title` = en-tête d'accueil avec liseré bleu et
+  logo ; `end` s'affiche en gris, ne pas lui donner de couleur), `Gauge`, `Notice` (alerte sécurité en
+  rouge), `LanguagePicker` (7 langues : nom + code gris, sans drapeau), `Screen` (colonne 480 px max, fond
+  crème autour sur ordinateur), `TabBar` (onglets du bas Mon kit / Dépannage / Écogestes, à passer en
+  `footer` de `Screen`). Pas de bandeau bleu plein en haut des écrans : la règle « bandeau bleu » de la
+  charte vaut pour l'imprimé (revue design du 4 déc.).
 - Mise en page de référence : maquette 1 (`maquettes/maquettes-energie-futee.html` du projet).
 
 ### Contenus — `content/`

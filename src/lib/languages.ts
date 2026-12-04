@@ -1,8 +1,8 @@
 import { LANGS, RTL_LANGS, type Lang } from '../types/domain'
 
 /**
- * Nom de chaque langue écrit dans cette langue, et drapeau (emoji) pour la grille de choix.
- * Arabe : pas de drapeau national (langue parlée dans plusieurs pays du public), une lettre « ع » à la place.
+ * Nom de chaque langue écrit dans cette langue, et code court affiché en gris dans la grille de choix.
+ * `flag` n'est plus affiché (revue design du 4 déc.) ; gardé pour ne pas casser le contrat.
  */
 export const LANGUAGE_INFO: Record<Lang, { native: string; flag: string; short: string }> = {
   fr: { native: 'Français', flag: '🇫🇷', short: 'FR' },
