@@ -1,5 +1,5 @@
 {
-  "$comment": "Fiches des 7 équipements (type Equipment, src/types/domain.ts). Exemple complet : coupe-veille. Les autres : à rédiger par le lot F depuis le cahier des charges et la FAQ annexe 01. Images : noms des futures photos EQWERGY.",
+  "$comment": "Fiches des 7 équipements (type Equipment, src/types/domain.ts). Rédigées par le lot F depuis le cahier des charges V2 et la FAQ annexe 01, en FALC (une idée par phrase, 10 mots max). Traductions par Claude, relecture native à prévoir. Aucun chiffre d'économie ici : les montants sont dans economies.json (fictifs). Images : noms des futures photos EQWERGY.",
   "equipements": [
     {
       "id": "ampoule",
@@ -8,45 +8,87 @@
         "fr": "Ampoule LED filament",
         "en": "LED filament bulb",
         "ar": "مصباح LED",
-        "tr": "LED flaman ampul"
+        "tr": "LED flaman ampul",
+        "sq": "Llambë LED me filament",
+        "de": "LED-Filament-Glühbirne",
+        "ro": "Bec LED cu filament"
       },
       "specs": {
-        "fr": "E27, 4,9 W",
-        "en": "E27, 4.9 W",
-        "ar": "E27, 4.9 واط",
-        "tr": "E27, 4,9 W"
+        "fr": "Gros culot E27, 4,9 W",
+        "en": "Large E27 base, 4.9 W",
+        "ar": "قاعدة كبيرة E27، 4.9 واط",
+        "tr": "Büyük E27 duy, 4,9 W",
+        "sq": "Bazë e madhe E27, 4,9 W",
+        "de": "Großer Sockel E27, 4,9 W",
+        "ro": "Soclu mare E27, 4,9 W"
       },
       "notice": {
         "level": "info",
         "text": {
-          "fr": "Remplacez d'abord l'ampoule de la pièce où vous passez le plus de temps."
+          "fr": "Remplacez d'abord l'ampoule de la pièce où vous passez le plus de temps.",
+          "en": "First replace the bulb in the room where you spend the most time.",
+          "ar": "ابدأ بتغيير مصباح الغرفة التي تقضي فيها أطول وقت.",
+          "tr": "Önce en çok vakit geçirdiğiniz odanın ampulünü değiştirin.",
+          "sq": "Ndërroni së pari llambën e dhomës ku rrini më shumë.",
+          "de": "Wechseln Sie zuerst die Lampe im Raum, wo Sie am meisten sind.",
+          "ro": "Schimbați întâi becul din camera în care stați cel mai mult."
         }
       },
       "steps": [
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Éteignez la lumière. Attendez que l'ampoule refroidisse.",
+            "en": "Switch off the light. Wait for the bulb to cool down.",
+            "ar": "أطفئ الضوء. انتظر حتى يبرد المصباح.",
+            "tr": "Işığı kapatın. Ampulün soğumasını bekleyin.",
+            "sq": "Fikni dritën. Prisni që llamba të ftohet.",
+            "de": "Schalten Sie das Licht aus. Warten Sie, bis die Lampe abkühlt.",
+            "ro": "Stingeți lumina. Așteptați să se răcească becul."
           }
         },
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Dévissez l'ancienne ampoule. Vissez la nouvelle à la main.",
+            "en": "Unscrew the old bulb. Screw in the new one by hand.",
+            "ar": "فُكّ المصباح القديم. ركّب الجديد باليد.",
+            "tr": "Eski ampulü sökün. Yenisini elle takın.",
+            "sq": "Hiqni llambën e vjetër. Vidhosni të renë me dorë.",
+            "de": "Drehen Sie die alte Lampe heraus. Drehen Sie die neue von Hand ein.",
+            "ro": "Deșurubați becul vechi. Înșurubați-l pe cel nou cu mâna."
           }
         },
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Rapportez l'ancienne ampoule au bac du supermarché.",
+            "en": "Take the old bulb to the supermarket collection box.",
+            "ar": "ضع المصباح القديم في صندوق الجمع في السوبرماركت.",
+            "tr": "Eski ampulü süpermarketteki toplama kutusuna bırakın.",
+            "sq": "Çojeni llambën e vjetër te kutia e supermarketit.",
+            "de": "Bringen Sie die alte Lampe zur Sammelbox im Supermarkt.",
+            "ro": "Duceți becul vechi la cutia de colectare din supermarket."
           }
         }
       ],
       "gain": {
-        "fr": "À rédiger (lot F)"
+        "fr": "Même lumière, beaucoup moins d'électricité.",
+        "en": "Same light, much less electricity.",
+        "ar": "نفس الضوء، وكهرباء أقل بكثير.",
+        "tr": "Aynı ışık, çok daha az elektrik.",
+        "sq": "E njëjta dritë, shumë më pak energji elektrike.",
+        "de": "Gleiches Licht, viel weniger Strom.",
+        "ro": "Aceeași lumină, mult mai puțină electricitate."
       },
       "image": "/img/ampoule.webp",
       "imageAlt": {
-        "fr": "Ampoule LED filament"
+        "fr": "Ampoule LED filament",
+        "en": "LED filament bulb",
+        "ar": "مصباح LED",
+        "tr": "LED flaman ampul",
+        "sq": "Llambë LED me filament",
+        "de": "LED-Filament-Glühbirne",
+        "ro": "Bec LED cu filament"
       },
-      "faqNodeIds": ["ampoule.recyclage"]
+      "faqNodeIds": ["ampoule.piece", "ampoule.culot", "ampoule.recyclage"]
     },
     {
       "id": "coupe-veille",
@@ -55,13 +97,19 @@
         "fr": "Bloc 4 prises coupe-veille",
         "en": "4-socket power strip",
         "ar": "مقبس متعدد بأربعة منافذ",
-        "tr": "4'lü anahtarlı priz"
+        "tr": "4'lü anahtarlı priz",
+        "sq": "Zgjatues me 4 priza dhe çelës",
+        "de": "4-fach-Steckdosenleiste mit Schalter",
+        "ro": "Prelungitor cu 4 prize și întrerupător"
       },
       "specs": {
         "fr": "Interrupteur lumineux",
         "en": "Lit switch",
         "ar": "زر مضيء",
-        "tr": "Işıklı anahtar"
+        "tr": "Işıklı anahtar",
+        "sq": "Çelës me dritë",
+        "de": "Leuchtschalter",
+        "ro": "Întrerupător luminos"
       },
       "notice": {
         "level": "alert",
@@ -69,7 +117,10 @@
           "fr": "Jamais de radiateur ni de four. Les appareils qui chauffent se branchent directement au mur. Risque d'incendie.",
           "en": "Never a heater or an oven. Appliances that heat must go straight into the wall socket. Fire risk.",
           "ar": "ممنوع المدفأة والفرن. الأجهزة التي تُسخّن توصل مباشرة بمقبس الحائط. خطر حريق.",
-          "tr": "Asla soba veya fırın takmayın. Isıtan cihazlar doğrudan duvar prizine takılır. Yangın riski."
+          "tr": "Asla soba veya fırın takmayın. Isıtan cihazlar doğrudan duvar prizine takılır. Yangın riski.",
+          "sq": "Asnjëherë ngrohës ose furrë. Pajisjet që ngrohin futen direkt në prizën e murit. Rrezik zjarri.",
+          "de": "Niemals Heizgerät oder Backofen. Geräte, die heizen, gehören direkt in die Wandsteckdose. Brandgefahr.",
+          "ro": "Niciodată calorifer sau cuptor. Aparatele care încălzesc se pun direct în priza din perete. Risc de incendiu."
         }
       },
       "steps": [
@@ -78,7 +129,10 @@
             "fr": "Branchez le bloc sur une prise murale, près de la télé.",
             "en": "Plug the strip into a wall socket near the TV.",
             "ar": "صِل المقبس المتعدد بمقبس الحائط قرب التلفاز.",
-            "tr": "Çoklu prizi televizyonun yanındaki duvar prizine takın."
+            "tr": "Çoklu prizi televizyonun yanındaki duvar prizine takın.",
+            "sq": "Futeni zgjatuesin në një prizë muri, pranë televizorit.",
+            "de": "Stecken Sie die Leiste in eine Wandsteckdose beim Fernseher.",
+            "ro": "Puneți prelungitorul într-o priză de perete, lângă televizor."
           }
         },
         {
@@ -86,7 +140,10 @@
             "fr": "Branchez la télé, la box et la console sur le bloc.",
             "en": "Plug the TV, the internet box and the console into the strip.",
             "ar": "صِل التلفاز وجهاز الإنترنت وجهاز الألعاب بالمقبس المتعدد.",
-            "tr": "Televizyonu, modemi ve oyun konsolunu çoklu prize takın."
+            "tr": "Televizyonu, modemi ve oyun konsolunu çoklu prize takın.",
+            "sq": "Lidhni televizorin, modemin dhe konsolën te zgjatuesi.",
+            "de": "Stecken Sie Fernseher, Router und Konsole in die Leiste.",
+            "ro": "Conectați televizorul, routerul și consola la prelungitor."
           }
         },
         {
@@ -94,18 +151,33 @@
             "fr": "Le soir, appuyez sur le bouton rouge pour tout éteindre.",
             "en": "At night, press the red button to switch everything off.",
             "ar": "في المساء، اضغط على الزر الأحمر لإطفاء كل شيء.",
-            "tr": "Akşam, hepsini kapatmak için kırmızı düğmeye basın."
+            "tr": "Akşam, hepsini kapatmak için kırmızı düğmeye basın.",
+            "sq": "Në mbrëmje, shtypni butonin e kuq për të fikur gjithçka.",
+            "de": "Abends drücken Sie den roten Knopf. Alles ist dann aus.",
+            "ro": "Seara, apăsați butonul roșu ca să opriți tot."
           }
         }
       ],
       "gain": {
-        "fr": "Les appareils éteints ne consomment plus rien la nuit."
+        "fr": "Les appareils éteints ne consomment plus rien la nuit.",
+        "en": "Switched-off devices use nothing at night.",
+        "ar": "الأجهزة المطفأة لا تستهلك شيئًا في الليل.",
+        "tr": "Kapalı cihazlar gece hiç elektrik harcamaz.",
+        "sq": "Pajisjet e fikura nuk harxhojnë asgjë natën.",
+        "de": "Ausgeschaltete Geräte verbrauchen nachts nichts mehr.",
+        "ro": "Aparatele oprite nu mai consumă nimic noaptea."
       },
       "image": "/img/coupe-veille.webp",
       "imageAlt": {
-        "fr": "Bloc 4 prises coupe-veille"
+        "fr": "Bloc 4 prises coupe-veille",
+        "en": "4-socket power strip",
+        "ar": "مقبس متعدد بأربعة منافذ",
+        "tr": "4'lü anahtarlı priz",
+        "sq": "Zgjatues me 4 priza dhe çelës",
+        "de": "4-fach-Steckdosenleiste mit Schalter",
+        "ro": "Prelungitor cu 4 prize și întrerupător"
       },
-      "faqNodeIds": []
+      "faqNodeIds": ["coupe-veille.bouton", "coupe-veille.chauffage", "securite.brule"]
     },
     {
       "id": "robinet",
@@ -114,45 +186,87 @@
         "fr": "Kit robinet",
         "en": "Tap kit",
         "ar": "عدّة الحنفية",
-        "tr": "Musluk kiti"
+        "tr": "Musluk kiti",
+        "sq": "Kit për rubinetin",
+        "de": "Wasserhahn-Set",
+        "ro": "Kit pentru robinet"
       },
       "specs": {
-        "fr": "Aérateur 5 L/min + joints",
-        "en": "5 L/min aerator + seals",
-        "ar": "مُهوّي 5 لتر/دقيقة + حلقات",
-        "tr": "5 L/dk perlatör + conta"
+        "fr": "Aérateur 5 L/min + 2 joints",
+        "en": "5 L/min aerator + 2 seals",
+        "ar": "مُهوّي 5 لتر/دقيقة + حلقتان",
+        "tr": "5 L/dk perlatör + 2 conta",
+        "sq": "Ajrues 5 L/min + 2 guarnicione",
+        "de": "Strahlregler 5 L/min + 2 Dichtungen",
+        "ro": "Aerator 5 L/min + 2 garnituri"
       },
       "notice": {
         "level": "info",
         "text": {
-          "fr": "Choisissez le bon joint et vissez à la main, sans pince."
+          "fr": "Choisissez le bon joint et vissez à la main, sans pince.",
+          "en": "Choose the right seal and screw by hand, no pliers.",
+          "ar": "اختر الحلقة المناسبة واربط باليد، دون كمّاشة.",
+          "tr": "Doğru contayı seçin ve pense kullanmadan elle sıkın.",
+          "sq": "Zgjidhni guarnicionin e duhur dhe vidhosni me dorë, pa pinca.",
+          "de": "Wählen Sie die richtige Dichtung. Von Hand drehen, ohne Zange.",
+          "ro": "Alegeți garnitura potrivită și strângeți cu mâna, fără clește."
         }
       },
       "steps": [
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Dévissez à la main le bout du robinet.",
+            "en": "Unscrew the end of the tap by hand.",
+            "ar": "فُكّ طرف الحنفية باليد.",
+            "tr": "Musluğun ucunu elle sökün.",
+            "sq": "Zhvidhosni me dorë majën e rubinetit.",
+            "de": "Drehen Sie die Spitze des Wasserhahns von Hand ab.",
+            "ro": "Deșurubați cu mâna capătul robinetului."
           }
         },
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Mettez le nouvel aérateur avec son joint.",
+            "en": "Put on the new aerator with its seal.",
+            "ar": "ضع المُهوّي الجديد مع حلقته.",
+            "tr": "Yeni perlatörü contasıyla birlikte yerleştirin.",
+            "sq": "Vendosni ajruesin e ri me guarnicionin e tij.",
+            "de": "Setzen Sie den neuen Strahlregler mit Dichtung ein.",
+            "ro": "Puneți aeratorul nou cu garnitura lui."
           }
         },
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Revissez à la main, sans forcer. Ouvrez l'eau.",
+            "en": "Screw it back by hand, gently. Turn on the water.",
+            "ar": "أعد الربط باليد دون ضغط. افتح الماء.",
+            "tr": "Zorlamadan elle geri takın. Suyu açın.",
+            "sq": "Vidhoseni përsëri me dorë, pa forcuar. Hapni ujin.",
+            "de": "Von Hand wieder festdrehen, ohne Kraft. Wasser aufdrehen.",
+            "ro": "Înșurubați la loc cu mâna, fără forță. Dați drumul la apă."
           }
         }
       ],
       "gain": {
-        "fr": "À rédiger (lot F)"
+        "fr": "Le jet reste agréable, avec moins d'eau.",
+        "en": "The flow stays pleasant, with less water.",
+        "ar": "يبقى تدفق الماء مريحًا، بماء أقل.",
+        "tr": "Su akışı rahat kalır, daha az su harcanır.",
+        "sq": "Rrjedha mbetet e këndshme, me më pak ujë.",
+        "de": "Der Strahl bleibt angenehm, mit weniger Wasser.",
+        "ro": "Jetul rămâne plăcut, cu mai puțină apă."
       },
       "image": "/img/robinet.webp",
       "imageAlt": {
-        "fr": "Kit robinet"
+        "fr": "Kit robinet : aérateur et joints",
+        "en": "Tap kit: aerator and seals",
+        "ar": "عدّة الحنفية: مُهوّي وحلقات",
+        "tr": "Musluk kiti: perlatör ve contalar",
+        "sq": "Kit për rubinetin: ajrues dhe guarnicione",
+        "de": "Wasserhahn-Set: Strahlregler und Dichtungen",
+        "ro": "Kit pentru robinet: aerator și garnituri"
       },
-      "faqNodeIds": ["robinet.fuite"]
+      "faqNodeIds": ["robinet.pose", "robinet.fuite"]
     },
     {
       "id": "joint",
@@ -161,45 +275,87 @@
         "fr": "Joint portes et fenêtres",
         "en": "Door and window seal",
         "ar": "شريط عزل للأبواب والنوافذ",
-        "tr": "Kapı ve pencere contası"
+        "tr": "Kapı ve pencere contası",
+        "sq": "Shirit izolues për dyer dhe dritare",
+        "de": "Dichtband für Türen und Fenster",
+        "ro": "Garnitură pentru uși și ferestre"
       },
       "specs": {
         "fr": "Profil E, 6 m",
         "en": "E profile, 6 m",
-        "ar": "نوع E, 6 م",
-        "tr": "E profil, 6 m"
+        "ar": "نوع E، 6 م",
+        "tr": "E profil, 6 m",
+        "sq": "Profil E, 6 m",
+        "de": "E-Profil, 6 m",
+        "ro": "Profil E, 6 m"
       },
       "notice": {
         "level": "alert",
         "text": {
-          "fr": "Ne bouchez jamais les grilles d'aération."
+          "fr": "Ne bouchez jamais les grilles d'aération. L'air doit circuler.",
+          "en": "Never block the air vents. Air must flow.",
+          "ar": "لا تسدّ فتحات التهوية أبدًا. يجب أن يدخل الهواء.",
+          "tr": "Havalandırma ızgaralarını asla kapatmayın. Hava dolaşmalı.",
+          "sq": "Mos i mbyllni kurrë grilat e ajrimit. Ajri duhet të qarkullojë.",
+          "de": "Lüftungsgitter niemals zukleben. Die Luft muss zirkulieren.",
+          "ro": "Nu astupați niciodată grilele de aerisire. Aerul trebuie să circule."
         }
       },
       "steps": [
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Trouvez où l'air froid passe autour de la fenêtre.",
+            "en": "Find where cold air comes in around the window.",
+            "ar": "ابحث عن مكان دخول الهواء البارد حول النافذة.",
+            "tr": "Pencerenin etrafında soğuk havanın girdiği yeri bulun.",
+            "sq": "Gjeni ku hyn ajri i ftohtë rreth dritares.",
+            "de": "Suchen Sie, wo kalte Luft am Fenster hereinkommt.",
+            "ro": "Găsiți pe unde intră aerul rece în jurul ferestrei."
           }
         },
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Nettoyez et séchez le cadre fixe, où la fenêtre s'appuie.",
+            "en": "Clean and dry the fixed frame where the window closes.",
+            "ar": "نظّف وجفّف الإطار الثابت حيث تنغلق النافذة.",
+            "tr": "Pencerenin kapandığı sabit kasayı temizleyip kurulayın.",
+            "sq": "Pastroni dhe thani kornizën fikse ku mbyllet dritarja.",
+            "de": "Reinigen und trocknen Sie den festen Rahmen, wo das Fenster schließt.",
+            "ro": "Curățați și uscați rama fixă, unde se închide fereastra."
           }
         },
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Retirez le film. Collez le joint en appuyant fort.",
+            "en": "Peel off the film. Stick the seal and press hard.",
+            "ar": "انزع الغلاف. ألصق الشريط واضغط بقوة.",
+            "tr": "Filmi çıkarın. Contayı yapıştırıp sıkıca bastırın.",
+            "sq": "Hiqni filmin. Ngjitni shiritin dhe shtypni fort.",
+            "de": "Ziehen Sie die Folie ab. Kleben Sie das Band fest an.",
+            "ro": "Scoateți folia. Lipiți garnitura și apăsați tare."
           }
         }
       ],
       "gain": {
-        "fr": "À rédiger (lot F)"
+        "fr": "Moins d'air froid, la pièce garde sa chaleur.",
+        "en": "Less cold air, the room stays warm.",
+        "ar": "هواء بارد أقل، وتبقى الغرفة دافئة.",
+        "tr": "Daha az soğuk hava, oda sıcak kalır.",
+        "sq": "Më pak ajër i ftohtë, dhoma mban ngrohtësinë.",
+        "de": "Weniger kalte Luft, der Raum bleibt warm.",
+        "ro": "Mai puțin aer rece, camera rămâne caldă."
       },
       "image": "/img/joint.webp",
       "imageAlt": {
-        "fr": "Joint portes et fenêtres"
+        "fr": "Rouleau de joint en mousse blanche",
+        "en": "Roll of white foam seal",
+        "ar": "لفّة شريط عزل إسفنجي أبيض",
+        "tr": "Beyaz köpük conta rulosu",
+        "sq": "Rrotull shiriti izolues me sfungjer të bardhë",
+        "de": "Rolle mit weißem Schaumstoff-Dichtband",
+        "ro": "Rolă de garnitură din spumă albă"
       },
-      "faqNodeIds": []
+      "faqNodeIds": ["joint.ou", "joint.ferme", "joint.aeration"]
     },
     {
       "id": "bas-de-porte",
@@ -208,45 +364,87 @@
         "fr": "Bas de porte adhésif",
         "en": "Door draught stopper",
         "ar": "عازل أسفل الباب",
-        "tr": "Yapışkanlı kapı altı fitili"
+        "tr": "Yapışkanlı kapı altı fitili",
+        "sq": "Izolues ngjitës për fundin e derës",
+        "de": "Selbstklebende Türbodendichtung",
+        "ro": "Bandă adezivă pentru partea de jos a ușii"
       },
       "specs": {
-        "fr": "Mousse PVC, 1 m",
-        "en": "PVC foam, 1 m",
-        "ar": "رغوة PVC, 1 م",
-        "tr": "PVC köpük, 1 m"
+        "fr": "Mousse PVC, 1 m, se coupe",
+        "en": "PVC foam, 1 m, can be cut",
+        "ar": "رغوة PVC، 1 م، قابل للقص",
+        "tr": "PVC köpük, 1 m, kesilebilir",
+        "sq": "Sfungjer PVC, 1 m, pritet",
+        "de": "PVC-Schaum, 1 m, zuschneidbar",
+        "ro": "Spumă PVC, 1 m, se poate tăia"
       },
       "notice": {
         "level": "info",
         "text": {
-          "fr": "Nettoyez et dégraissez la porte avant de coller."
+          "fr": "Nettoyez et dégraissez la porte avant de coller.",
+          "en": "Clean and degrease the door before sticking.",
+          "ar": "نظّف الباب وأزل الدهون قبل اللصق.",
+          "tr": "Yapıştırmadan önce kapıyı temizleyip yağını alın.",
+          "sq": "Pastroni dhe hiqni yndyrën nga dera para se të ngjitni.",
+          "de": "Tür vor dem Kleben reinigen und entfetten.",
+          "ro": "Curățați și degresați ușa înainte de lipire."
         }
       },
       "steps": [
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Mesurez la porte. Coupez la bande aux ciseaux.",
+            "en": "Measure the door. Cut the strip with scissors.",
+            "ar": "قِس عرض الباب. قصّ الشريط بالمقص.",
+            "tr": "Kapıyı ölçün. Şeridi makasla kesin.",
+            "sq": "Matni derën. Prisni shiritin me gërshërë.",
+            "de": "Messen Sie die Tür. Schneiden Sie das Band mit der Schere zu.",
+            "ro": "Măsurați ușa. Tăiați banda cu foarfeca."
           }
         },
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Nettoyez le bas de la porte à l'alcool ménager. Laissez sécher.",
+            "en": "Clean the bottom of the door with surgical spirit. Let it dry.",
+            "ar": "نظّف أسفل الباب بالكحول المنزلي. اتركه يجف.",
+            "tr": "Kapının altını temizlik alkolüyle silin. Kurumasını bekleyin.",
+            "sq": "Pastroni fundin e derës me alkool shtëpiak. Lëreni të thahet.",
+            "de": "Unteren Türrand mit Haushaltsalkohol reinigen. Trocknen lassen.",
+            "ro": "Curățați partea de jos a ușii cu alcool. Lăsați să se usuce."
           }
         },
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Retirez le film. Collez et appuyez 30 secondes.",
+            "en": "Peel off the film. Stick it and press for 30 seconds.",
+            "ar": "انزع الغلاف. ألصق واضغط لمدة 30 ثانية.",
+            "tr": "Filmi çıkarın. Yapıştırıp 30 saniye bastırın.",
+            "sq": "Hiqni filmin. Ngjiteni dhe shtypni 30 sekonda.",
+            "de": "Folie abziehen. Ankleben und 30 Sekunden andrücken.",
+            "ro": "Scoateți folia. Lipiți și apăsați 30 de secunde."
           }
         }
       ],
       "gain": {
-        "fr": "À rédiger (lot F)"
+        "fr": "Plus de courant d'air froid sous la porte.",
+        "en": "No more cold draught under the door.",
+        "ar": "لا مزيد من تيار الهواء البارد تحت الباب.",
+        "tr": "Kapının altından artık soğuk hava gelmez.",
+        "sq": "Nuk hyn më ajër i ftohtë nën derë.",
+        "de": "Kein kalter Luftzug mehr unter der Tür.",
+        "ro": "Nu mai intră curent rece pe sub ușă."
       },
       "image": "/img/bas-de-porte.webp",
       "imageAlt": {
-        "fr": "Bas de porte adhésif"
+        "fr": "Bas de porte adhésif en mousse",
+        "en": "Adhesive foam door draught stopper",
+        "ar": "عازل إسفنجي لاصق لأسفل الباب",
+        "tr": "Yapışkanlı köpük kapı altı fitili",
+        "sq": "Izolues ngjitës me sfungjer për derën",
+        "de": "Selbstklebende Schaumstoff-Türbodendichtung",
+        "ro": "Bandă adezivă din spumă pentru ușă"
       },
-      "faqNodeIds": ["bas-de-porte.decolle"]
+      "faqNodeIds": ["bas-de-porte.decolle", "bas-de-porte.longueur"]
     },
     {
       "id": "thermometre",
@@ -255,45 +453,87 @@
         "fr": "Thermomètre intérieur",
         "en": "Room thermometer",
         "ar": "مقياس حرارة داخلي",
-        "tr": "Oda termometresi"
+        "tr": "Oda termometresi",
+        "sq": "Termometër për brenda",
+        "de": "Raumthermometer",
+        "ro": "Termometru de interior"
       },
       "specs": {
         "fr": "19 °C séjour, 17 °C chambre",
-        "en": "19 °C living, 17 °C bedroom",
-        "ar": "19° للمعيشة, 17° للنوم",
-        "tr": "Salon 19 °C, yatak odası 17 °C"
+        "en": "19 °C living room, 17 °C bedroom",
+        "ar": "19° للمعيشة، 17° للنوم",
+        "tr": "Salon 19 °C, yatak odası 17 °C",
+        "sq": "19 °C dhoma e ndenjes, 17 °C dhoma e gjumit",
+        "de": "19 °C Wohnzimmer, 17 °C Schlafzimmer",
+        "ro": "19 °C sufragerie, 17 °C dormitor"
       },
       "notice": {
         "level": "info",
         "text": {
-          "fr": "19 °C dans les pièces de vie, 17 °C dans les chambres."
+          "fr": "19 °C dans les pièces de vie, 17 °C dans les chambres.",
+          "en": "19 °C in living areas, 17 °C in bedrooms.",
+          "ar": "19 درجة في غرف المعيشة، و17 درجة في غرف النوم.",
+          "tr": "Yaşam alanlarında 19 °C, yatak odalarında 17 °C.",
+          "sq": "19 °C në dhomat e ndenjes, 17 °C në dhomat e gjumit.",
+          "de": "19 °C in Wohnräumen, 17 °C in Schlafzimmern.",
+          "ro": "19 °C în camerele de zi, 17 °C în dormitoare."
         }
       },
       "steps": [
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Posez-le sur un meuble, au milieu de la pièce.",
+            "en": "Put it on a piece of furniture, in the middle of the room.",
+            "ar": "ضعه على قطعة أثاث في وسط الغرفة.",
+            "tr": "Odanın ortasında bir mobilyanın üstüne koyun.",
+            "sq": "Vendoseni mbi një mobilje, në mes të dhomës.",
+            "de": "Stellen Sie es auf ein Möbelstück in der Raummitte.",
+            "ro": "Puneți-l pe o mobilă, în mijlocul camerei."
           }
         },
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Loin du radiateur, de la fenêtre et du soleil.",
+            "en": "Away from the heater, the window and the sun.",
+            "ar": "بعيدًا عن المدفأة والنافذة والشمس.",
+            "tr": "Kaloriferden, pencereden ve güneşten uzak.",
+            "sq": "Larg kaloriferit, dritares dhe diellit.",
+            "de": "Weg von Heizkörper, Fenster und Sonne.",
+            "ro": "Departe de calorifer, de fereastră și de soare."
           }
         },
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Plus de 19 °C ? Baissez un peu le chauffage.",
+            "en": "Above 19 °C? Turn the heating down a little.",
+            "ar": "أكثر من 19 درجة؟ اخفض التدفئة قليلًا.",
+            "tr": "19 °C'nin üstünde mi? Isıtmayı biraz kısın.",
+            "sq": "Mbi 19 °C? Ulni pak ngrohjen.",
+            "de": "Über 19 °C? Drehen Sie die Heizung etwas herunter.",
+            "ro": "Peste 19 °C? Dați căldura puțin mai încet."
           }
         }
       ],
       "gain": {
-        "fr": "À rédiger (lot F)"
+        "fr": "Un degré de moins, une facture plus légère.",
+        "en": "One degree less, a lighter bill.",
+        "ar": "درجة أقل، فاتورة أخف.",
+        "tr": "Bir derece daha az, daha hafif bir fatura.",
+        "sq": "Një gradë më pak, një faturë më e lehtë.",
+        "de": "Ein Grad weniger, eine niedrigere Rechnung.",
+        "ro": "Un grad mai puțin, o factură mai mică."
       },
       "image": "/img/thermometre.webp",
       "imageAlt": {
-        "fr": "Thermomètre intérieur"
+        "fr": "Thermomètre intérieur",
+        "en": "Room thermometer",
+        "ar": "مقياس حرارة داخلي",
+        "tr": "Oda termometresi",
+        "sq": "Termometër për brenda",
+        "de": "Raumthermometer",
+        "ro": "Termometru de interior"
       },
-      "faqNodeIds": []
+      "faqNodeIds": ["thermometre.ou", "thermometre.temperature"]
     },
     {
       "id": "sablier",
@@ -302,45 +542,87 @@
         "fr": "Sablier de douche",
         "en": "Shower timer",
         "ar": "ساعة رملية للدُّش",
-        "tr": "Duş kum saati"
+        "tr": "Duş kum saati",
+        "sq": "Orë rëre për dush",
+        "de": "Dusch-Sanduhr",
+        "ro": "Clepsidră pentru duș"
       },
       "specs": {
-        "fr": "5 minutes",
-        "en": "5 minutes",
-        "ar": "5 دقائق",
-        "tr": "5 dakika"
+        "fr": "5 minutes, ventouse",
+        "en": "5 minutes, suction cup",
+        "ar": "5 دقائق، بقرص لاصق",
+        "tr": "5 dakika, vantuzlu",
+        "sq": "5 minuta, me vendosës thithës",
+        "de": "5 Minuten, mit Saugnapf",
+        "ro": "5 minute, cu ventuză"
       },
       "notice": {
         "level": "info",
         "text": {
-          "fr": "5 minutes de douche : le sablier vous aide à les compter."
+          "fr": "5 minutes de douche : le sablier vous aide à les compter.",
+          "en": "5-minute showers: the timer helps you count them.",
+          "ar": "دُشّ لمدة 5 دقائق: الساعة الرملية تساعدك على حسابها.",
+          "tr": "5 dakikalık duş: kum saati süreyi saymanıza yardım eder.",
+          "sq": "Dush 5 minuta: ora e rërës ju ndihmon t'i numëroni.",
+          "de": "5 Minuten duschen: Die Sanduhr hilft beim Zählen.",
+          "ro": "Duș de 5 minute: clepsidra vă ajută să le numărați."
         }
       },
       "steps": [
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Nettoyez le carrelage de la douche.",
+            "en": "Clean the shower tiles.",
+            "ar": "نظّف بلاط الدُّش.",
+            "tr": "Duşun fayansını temizleyin.",
+            "sq": "Pastroni pllakat e dushit.",
+            "de": "Reinigen Sie die Fliesen in der Dusche.",
+            "ro": "Curățați faianța de la duș."
           }
         },
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Mouillez un peu la ventouse. Appuyez fort sur le carrelage.",
+            "en": "Wet the suction cup a little. Press it hard on the tiles.",
+            "ar": "بلّل القرص اللاصق قليلًا. اضغطه بقوة على البلاط.",
+            "tr": "Vantuzu biraz ıslatın. Fayansa sıkıca bastırın.",
+            "sq": "Lagni pak vendosësin. Shtypeni fort mbi pllaka.",
+            "de": "Saugnapf leicht anfeuchten. Fest an die Fliese drücken.",
+            "ro": "Udați puțin ventuza. Apăsați-o tare pe faianță."
           }
         },
         {
           "text": {
-            "fr": "À rédiger (lot F)"
+            "fr": "Retournez le sablier quand l'eau coule.",
+            "en": "Turn the timer over when the water starts.",
+            "ar": "اقلب الساعة الرملية عندما يبدأ الماء بالجريان.",
+            "tr": "Su akmaya başlayınca kum saatini çevirin.",
+            "sq": "Ktheni orën e rërës kur fillon uji.",
+            "de": "Drehen Sie die Sanduhr um, wenn das Wasser läuft.",
+            "ro": "Întoarceți clepsidra când pornește apa."
           }
         }
       ],
       "gain": {
-        "fr": "À rédiger (lot F)"
+        "fr": "Moins d'eau chaude, moins d'énergie dépensée.",
+        "en": "Less hot water, less energy used.",
+        "ar": "ماء ساخن أقل، وطاقة أقل.",
+        "tr": "Daha az sıcak su, daha az enerji.",
+        "sq": "Më pak ujë i ngrohtë, më pak energji.",
+        "de": "Weniger Warmwasser, weniger Energie.",
+        "ro": "Mai puțină apă caldă, mai puțină energie."
       },
       "image": "/img/sablier.webp",
       "imageAlt": {
-        "fr": "Sablier de douche"
+        "fr": "Sablier de douche avec ventouse",
+        "en": "Shower timer with suction cup",
+        "ar": "ساعة رملية للدُّش بقرص لاصق",
+        "tr": "Vantuzlu duş kum saati",
+        "sq": "Orë rëre për dush me vendosës thithës",
+        "de": "Dusch-Sanduhr mit Saugnapf",
+        "ro": "Clepsidră de duș cu ventuză"
       },
-      "faqNodeIds": []
+      "faqNodeIds": ["sablier.pourquoi", "sablier.ventouse"]
     }
   ]
 }
