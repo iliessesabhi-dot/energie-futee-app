@@ -56,12 +56,6 @@ const EQUIPMENT_PATHS: Record<EquipmentId, ReactNode> = {
 }
 
 const UI_PATHS = {
-  kit: (
-    <>
-      <path d="M3 8l9-4 9 4v9l-9 4-9-4z" />
-      <path d="M3 8l9 4 9-4M12 12v9" />
-    </>
-  ),
   help: (
     <>
       <circle cx="12" cy="12" r="9" />
@@ -69,10 +63,10 @@ const UI_PATHS = {
       <path d="M12 17h.01" />
     </>
   ),
-  leaf: (
+  box: (
     <>
-      <path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15" />
-      <path d="M5 19l7-7" />
+      <path d="M3 8l9-4 9 4v9l-9 4-9-4z" />
+      <path d="M3 8l9 4 9-4M12 12v9" />
     </>
   ),
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,

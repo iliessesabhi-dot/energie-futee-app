@@ -6,9 +6,8 @@ import { equipements, faq, getEquipment } from '../../lib/content'
 import { tr } from '../../lib/i18n'
 import { aideUrl, ficheUrl, ROUTES } from '../../routes'
 import type { Equipment, Lang } from '../../types/domain'
-import { Button, Card, Header, Notice, Screen } from '../../ui'
+import { Button, Card, Header, Notice, Screen, TabBar } from '../../ui'
 import { EquipmentIcon, UiIcon } from './components/icons'
-import { TabBar } from './components/TabBar'
 import { useKitProgress } from './progress'
 
 /** Photo de l'équipement ; tant qu'elle manque (photos EQWERGY attendues), le pictogramme la remplace. */

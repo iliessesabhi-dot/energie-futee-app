@@ -6,10 +6,9 @@ import { equipements } from '../../lib/content'
 import { tr } from '../../lib/i18n'
 import { ficheUrl } from '../../routes'
 import type { Lang } from '../../types/domain'
-import { Gauge, Header, Notice, Screen } from '../../ui'
+import { Gauge, Header, Notice, Screen, TabBar } from '../../ui'
 import { EquipmentIcon, UiIcon } from './components/icons'
 import { Savings } from './components/Savings'
-import { TabBar } from './components/TabBar'
 import { readHousing, useKitProgress } from './progress'
 
 export default function MonKit() {

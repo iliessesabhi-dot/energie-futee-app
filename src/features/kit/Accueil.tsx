@@ -8,6 +8,7 @@ import { HOUSING_SIZES, type HousingSize } from '../../types/domain'
 import { Button, LanguagePicker, Screen } from '../../ui'
 import { UiIcon } from './components/icons'
 import { readHousing } from './progress'
+import { usePartnerName } from './usePartnerName'
 
 /** Nombre de barres « pièces » dessinées à côté de chaque taille de logement */
 const ROOMS: Record<HousingSize, number> = { t1: 1, t2_t3: 3, t4_plus: 4 }
@@ -16,6 +17,7 @@ export default function Accueil() {
   const { t } = useTranslation(['accueil', 'common'])
   const navigate = useNavigate()
   const [housing, setHousing] = useState<HousingSize | null>(readHousing)
+  const partner = usePartnerName()
 
   const pick = (h: HousingSize) => {
     setHousing(h)
@@ -33,6 +35,13 @@ export default function Accueil() {
         <h1 className="text-xl leading-tight font-bold text-bleu">{t('welcome')}</h1>
         <p className="mt-1 text-gris">{t('subtitle')}</p>
       </div>
+
+      {partner && (
+        <p className="flex items-center gap-2 rounded-md bg-bleu-clair/50 px-3 py-2 text-sm text-bleu">
+          <UiIcon name="box" className="size-5 shrink-0" />
+          {t('partner', { partner })}
+        </p>
+      )}
 
       <LanguagePicker />
 
