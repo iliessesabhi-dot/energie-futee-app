@@ -1,0 +1,79 @@
+// Écran 1 (maquette 1) : accueil ouvert par le QR du kit. Langue et logement en deux touches, sans compte.
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router'
+import { storage } from '../../lib/storage'
+import { ROUTES } from '../../routes'
+import { HOUSING_SIZES, type HousingSize } from '../../types/domain'
+import { Button, LanguagePicker, Screen } from '../../ui'
+import { UiIcon } from './components/icons'
+import { readHousing } from './progress'
+
+/** Nombre de barres « pièces » dessinées à côté de chaque taille de logement */
+const ROOMS: Record<HousingSize, number> = { t1: 1, t2_t3: 3, t4_plus: 4 }
+
+export default function Accueil() {
+  const { t } = useTranslation(['accueil', 'common'])
+  const navigate = useNavigate()
+  const [housing, setHousing] = useState<HousingSize | null>(readHousing)
+
+  const pick = (h: HousingSize) => {
+    setHousing(h)
+    storage.set('housing', h)
+  }
+
+  return (
+    <Screen>
+      <div className="flex items-center gap-2">
+        <img src="/img/logo.webp" alt="" className="h-10 w-auto" />
+        <span className="text-xl font-bold text-bleu">{t('common:appName')}</span>
+      </div>
+
+      <div>
+        <h1 className="text-xl leading-tight font-bold text-bleu">{t('welcome')}</h1>
+        <p className="mt-1 text-gris">{t('subtitle')}</p>
+      </div>
+
+      <LanguagePicker />
+
+      <fieldset>
+        <legend className="mb-2 text-lg font-bold text-bleu">{t('housing.title')}</legend>
+        <div className="grid gap-2">
+          {HOUSING_SIZES.map((h) => {
+            const active = housing === h
+            return (
+              <button
+                key={h}
+                type="button"
+                aria-pressed={active}
+                onClick={() => pick(h)}
+                className={`flex min-h-touch items-center gap-3 rounded-md border-2 px-3 py-2 text-start ${
+                  active ? 'border-orange bg-creme' : 'border-ligne bg-blanc'
+                }`}
+              >
+                <span className="flex-1">
+                  <span className="block font-semibold text-bleu">{t(`housing.${h}`)}</span>
+                  <span className="block text-sm text-gris">{t(`housing.${h}Hint`)}</span>
+                </span>
+                <span aria-hidden className="flex gap-0.5">
+                  {Array.from({ length: ROOMS[h] }, (_, i) => (
+                    <i key={i} className={`h-5 w-2 rounded-sm ${active ? 'bg-bleu' : 'bg-ligne'}`} />
+                  ))}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      </fieldset>
+
+      <Button block onClick={() => navigate(ROUTES.kit)}>
+        {t('common:actions.start')}
+      </Button>
+
+      <p className="flex items-start gap-2 text-sm text-gris">
+        <UiIcon name="lock" className="mt-0.5 size-4 shrink-0" />
+        {t('common:privacy.noAccount')}
+      </p>
+    </Screen>
+  )
+}
