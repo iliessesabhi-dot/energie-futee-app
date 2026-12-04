@@ -13,7 +13,7 @@
   },
   "continue": "Revenir à mon kit",
   "reset": {
-    "action": "Tout recommencer",
+    "action": "Repartir de zéro",
     "question": "Effacer le logement et les équipements cochés ?",
     "confirm": "Oui, tout effacer",
     "cancel": "Annuler",

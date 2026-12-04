@@ -21,7 +21,7 @@ export default function Accueil() {
   const { installed } = useKitProgress()
   const [returning] = useState(() => housing !== null || installed.length > 0)
   const [reset, setReset] = useState<'idle' | 'ask' | 'done'>('idle')
-  const canReset = housing !== null || installed.length > 0
+  const canReset = returning && (housing !== null || installed.length > 0)
 
   const doReset = () => {
     resetKit()

@@ -75,10 +75,10 @@ describe('changer ou recommencer', () => {
     storage.setJson('kitProgress', { ampoule: { installed: true, at: '2026-12-09' } })
     storage.set('lang', 'fr')
     renderAt('/')
-    fireEvent.click(screen.getByRole('button', { name: 'Tout recommencer' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Repartir de zéro' }))
     fireEvent.click(screen.getByRole('button', { name: 'Annuler' }))
     expect(storage.get('housing')).toBe('t1')
-    fireEvent.click(screen.getByRole('button', { name: 'Tout recommencer' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Repartir de zéro' }))
     fireEvent.click(screen.getByRole('button', { name: 'Oui, tout effacer' }))
     expect(storage.get('housing')).toBeNull()
     expect(storage.get('kitProgress')).toBeNull()
@@ -88,9 +88,9 @@ describe('changer ou recommencer', () => {
     expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('0')
   })
 
-  it('pas de « Tout recommencer » pour une première visite', () => {
+  it('pas de « Repartir de zéro » pour une première visite', () => {
     renderAt('/')
-    expect(screen.queryByRole('button', { name: 'Tout recommencer' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Repartir de zéro' })).toBeNull()
   })
 
   it('mon kit mène au questionnaire', () => {
