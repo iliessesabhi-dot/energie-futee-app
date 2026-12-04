@@ -1,12 +1,17 @@
 {
+  "appName": "Énergie Futée",
+  "slogan": "Spend less, live better",
   "nav": {
     "kit": "My kit",
     "aide": "Help",
-    "ecogestes": "Eco tips"
+    "ecogestes": "Eco tips",
+    "label": "Main menu"
   },
   "actions": {
     "start": "Start",
-    "next": "Next"
+    "next": "Next",
+    "back": "Back",
+    "close": "Close"
   },
   "language": {
     "title": "Choose your language"
@@ -14,5 +19,8 @@
   "privacy": {
     "noAccount": "No account, no name needed. Your answers stay anonymous."
   },
-  "safety": "Safety"
+  "safety": "Safety",
+  "example": "Example",
+  "offline": "No connection. The sheets are still readable.",
+  "progressOnPhone": "Your progress stays on this phone. It may be lost if you change phones."
 }

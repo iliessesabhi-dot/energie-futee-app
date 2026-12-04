@@ -35,3 +35,35 @@ jobs:
       - run: scripts/test-db.sh
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+
+  e2e:
+    # Tests Playwright des parcours (lot G). Autonomes dans tests/ : ignorés tant que tests/package.json n'existe pas.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: has-tests
+        run: echo "present=$([ -f tests/package.json ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+      - if: steps.has-tests.outputs.present == 'yes'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/package-lock.json
+      - if: steps.has-tests.outputs.present == 'yes'
+        run: npm ci && npm ci --prefix tests
+      - if: steps.has-tests.outputs.present == 'yes'
+        run: npx --prefix tests playwright install --with-deps chromium
+      - if: steps.has-tests.outputs.present == 'yes'
+        run: npm --prefix tests run typecheck
+      - if: steps.has-tests.outputs.present == 'yes'
+        run: npm --prefix tests run e2e
+        env:
+          CI: 'true'
+      - if: failure() && steps.has-tests.outputs.present == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: tests/playwright-report
+          retention-days: 7

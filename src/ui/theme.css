@@ -31,6 +31,16 @@
   --color-ok: #2b7a57; /* « Posé chez moi » (5,2:1) */
   --color-ok-fond: #e3f1ea;
 
+  /* Étiquette énergie européenne, classes A à G (lot B). Décor seulement : la lettre est toujours écrite,
+     en texte foncé sur C, D, E (fond clair) et blanc gras sur A, B, F, G. */
+  --color-classe-a: #00a54f;
+  --color-classe-b: #50b848;
+  --color-classe-c: #bed630;
+  --color-classe-d: #fff200;
+  --color-classe-e: #fdb913;
+  --color-classe-f: #f37021;
+  --color-classe-g: #ed1c24;
+
   /* Rayons */
   --radius-sm: 8px;
   --radius-md: 12px;

@@ -1,1 +1,26 @@
-{}
+{
+  "appName": "Énergie Futée",
+  "slogan": "Weniger ausgeben, besser leben",
+  "nav": {
+    "kit": "Mein Set",
+    "aide": "Hilfe",
+    "ecogestes": "Spartipps",
+    "label": "Hauptmenü"
+  },
+  "actions": {
+    "start": "Los geht's",
+    "next": "Weiter",
+    "back": "Zurück",
+    "close": "Schließen"
+  },
+  "language": {
+    "title": "Wählen Sie Ihre Sprache"
+  },
+  "privacy": {
+    "noAccount": "Kein Konto, kein Name. Ihre Antworten bleiben anonym."
+  },
+  "safety": "Sicherheit",
+  "example": "Beispiel",
+  "offline": "Keine Verbindung. Die Anleitungen bleiben lesbar.",
+  "progressOnPhone": "Ihr Fortschritt bleibt auf diesem Handy. Bei einem neuen Handy kann er verloren gehen."
+}

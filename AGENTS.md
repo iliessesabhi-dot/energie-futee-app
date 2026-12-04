@@ -68,6 +68,7 @@ sur ses URL (voir `src/routes.ts`). Il gère ses sous-routes avec `<Routes>` de 
 
 RPC (appel : `supabase.rpc('nom', {...})`) :
 
+- `get_partner_name(p_code)` → nom de la structure ou null (public, pour « Kit remis par »)
 - `get_published_questionnaire(p_partner_code)` → `PublicQuestionnaire | null` (public)
 - `submit_response(p_questionnaire_id, p_partner_code, p_lang, p_housing, p_answers)` → id (public).
   Erreurs : voir `SubmitError` dans `src/types/domain.ts`.
@@ -120,7 +121,8 @@ Textes libres : 280 caractères maximum.
   sous 16 px sauf mentions.
 - Cibles tactiles 48 px minimum (`min-h-touch`). Une idée par écran, phrases de 10 mots maximum (charte).
 - Composants de base : `Button`, `Card` (pastille numérotée), `Header` (bandeau bleu), `Gauge`, `Notice`
-  (alerte sécurité en rouge), `LanguagePicker` (7 langues en grille), `Screen` (gabarit mobile 480 px max).
+  (alerte sécurité en rouge), `LanguagePicker` (7 langues en grille), `Screen` (gabarit mobile 480 px max),
+  `TabBar` (onglets du bas Mon kit / Dépannage / Écogestes, à passer en `footer` de `Screen`).
 - Mise en page de référence : maquette 1 (`maquettes/maquettes-energie-futee.html` du projet).
 
 ### Contenus — `content/`
@@ -132,6 +134,8 @@ Formats typés dans `src/types/domain.ts`, chargés par `src/lib/content.ts`, v�
   Les autres ont `"À rédiger (lot F)"`.
 - `faq.json` : arbre de boutons (`FaqContent`) ; `entries` = points d'entrée, `nodes` = questions/réponses.
   Exemple complet : `robinet.fuite`. **Ne jamais renommer un id publié** (il sert au compteur `faq_views`).
+  Clic « Mon problème n'est pas réglé » : compté dans `faq_views` sous l'id `<entrée>.non-regle`
+  (ex. `robinet.non-regle`), qui n'existe pas dans `faq.json` (convention lot B, à lire par le lot D).
 - `ecogestes.json` : étiquette énergie, 3 postes énergivores, aides, écogestes (`EcoContent`).
 - `economies.json` : euros par équipement et par logement. **Chiffres fictifs** (`fictitious: true`) :
   l'app affiche « Exemple » tant que c'est vrai.

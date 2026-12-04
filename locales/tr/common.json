@@ -1,12 +1,17 @@
 {
+  "appName": "Énergie Futée",
+  "slogan": "Daha az harca, daha iyi yaşa",
   "nav": {
     "kit": "Kitim",
     "aide": "Yardım",
-    "ecogestes": "Tasarruf"
+    "ecogestes": "Tasarruf",
+    "label": "Ana menü"
   },
   "actions": {
     "start": "Başla",
-    "next": "İleri"
+    "next": "İleri",
+    "back": "Geri",
+    "close": "Kapat"
   },
   "language": {
     "title": "Dilinizi seçin"
@@ -14,5 +19,8 @@
   "privacy": {
     "noAccount": "Hesap yok, isim istenmez. Yanıtlarınız anonimdir."
   },
-  "safety": "Güvenlik"
+  "safety": "Güvenlik",
+  "example": "Örnek",
+  "offline": "Bağlantı yok. Kartlar okunmaya devam eder.",
+  "progressOnPhone": "İlerlemeniz bu telefonda kalır. Telefon değiştirirseniz silinebilir."
 }

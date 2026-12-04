@@ -1,1 +1,26 @@
-{}
+{
+  "appName": "Énergie Futée",
+  "slogan": "Cheltuiți mai puțin, trăiți mai bine",
+  "nav": {
+    "kit": "Kitul meu",
+    "aide": "Ajutor",
+    "ecogestes": "Sfaturi de economie",
+    "label": "Meniu principal"
+  },
+  "actions": {
+    "start": "Începeți",
+    "next": "Înainte",
+    "back": "Înapoi",
+    "close": "Închideți"
+  },
+  "language": {
+    "title": "Alegeți limba"
+  },
+  "privacy": {
+    "noAccount": "Fără cont, fără nume. Răspunsurile rămân anonime."
+  },
+  "safety": "Siguranță",
+  "example": "Exemplu",
+  "offline": "Fără conexiune. Fișele rămân lizibile.",
+  "progressOnPhone": "Progresul rămâne pe acest telefon. Se poate pierde dacă schimbați telefonul."
+}

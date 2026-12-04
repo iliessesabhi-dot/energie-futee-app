@@ -93,6 +93,7 @@ export interface Database {
     }
     Views: { [_ in never]: never }
     Functions: {
+      get_partner_name: { Args: { p_code: string }; Returns: string | null }
       get_published_questionnaire: { Args: { p_partner_code?: string | null }; Returns: Json }
       submit_response: {
         Args: {
