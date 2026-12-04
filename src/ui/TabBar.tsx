@@ -57,7 +57,7 @@ export function TabBar() {
         >
           {({ isActive }) => (
             <>
-              <span className={`rounded-md px-3 py-0.5 ${isActive ? 'bg-bleu-clair' : ''}`}>
+              <span className={`rounded-md px-3 py-0.5 ${isActive ? 'bg-surface' : ''}`}>
                 <Icon name={tab.icon} />
               </span>
               {t(tab.label)}

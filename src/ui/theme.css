@@ -22,8 +22,9 @@
   --color-texte: #2a2a2a; /* Texte courant */
   --color-gris: #4a5864; /* Légendes, mentions, sources (7,3:1 sur blanc) */
   --color-blanc: #ffffff;
-  --color-fond: #fbfaf8; /* Fond de page */
-  --color-ligne: #e4ddd2; /* Bordures, séparateurs */
+  --color-fond: #ffffff; /* Fond de page : blanc (revue « kitsch » du 4 déc.) */
+  --color-ligne: #e2e6ea; /* Filets fins, séparateurs (gris bleuté) */
+  --color-surface: #f4f6f8; /* Aplat neutre : tuiles, éléments choisis, fond autour de la colonne */
 
   /* États (maquette 1) */
   --color-alerte: #b3362a; /* Consignes de sécurité (6:1 sur blanc) */
@@ -33,13 +34,13 @@
 
   /* Étiquette énergie européenne, classes A à G (lot B). Décor seulement : la lettre est toujours écrite,
      en texte foncé sur C, D, E (fond clair) et blanc gras sur A, B, F, G. */
-  --color-classe-a: #00a54f;
-  --color-classe-b: #50b848;
-  --color-classe-c: #bed630;
-  --color-classe-d: #fff200;
-  --color-classe-e: #fdb913;
-  --color-classe-f: #f37021;
-  --color-classe-g: #ed1c24;
+  --color-classe-a: #1f8a4c;
+  --color-classe-b: #4f9e3f;
+  --color-classe-c: #b3c94a;
+  --color-classe-d: #ecd25a;
+  --color-classe-e: #eeb04a;
+  --color-classe-f: #d9652c;
+  --color-classe-g: #c23a32;
 
   /* Rayons */
   --radius-sm: 8px;

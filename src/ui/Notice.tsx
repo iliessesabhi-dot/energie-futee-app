@@ -11,13 +11,13 @@ export function Notice({
   children?: ReactNode
 }) {
   const styles = {
-    info: 'bg-bleu-clair/50 border-bleu text-bleu',
-    alert: 'bg-alerte-fond border-alerte text-alerte',
-    ok: 'bg-ok-fond border-ok text-ok',
+    info: 'bg-surface border-ligne text-bleu',
+    alert: 'bg-alerte-fond border-alerte/30 text-alerte',
+    ok: 'bg-ok-fond border-ok/30 text-ok',
   }[level]
   return (
-    <div role={level === 'alert' ? 'alert' : 'note'} className={`rounded-md border-s-4 p-3 ${styles}`}>
-      {title && <p className="font-bold">{title}</p>}
+    <div role={level === 'alert' ? 'alert' : 'note'} className={`rounded-md border p-3 ${styles}`}>
+      {title && <p className="font-semibold">{title}</p>}
       {children && <div className="text-texte">{children}</div>}
     </div>
   )

@@ -18,9 +18,9 @@ export function Screen({
   wide?: boolean
 }) {
   return (
-    <div className="min-h-dvh sm:bg-creme">
+    <div className="min-h-dvh sm:bg-surface">
       <div
-        className={`mx-auto flex min-h-dvh max-w-[480px] flex-col bg-fond sm:border-x sm:border-ligne sm:shadow-card ${
+        className={`mx-auto flex min-h-dvh max-w-[480px] flex-col bg-fond sm:border-x sm:border-ligne ${
           wide ? 'md:max-w-[960px]' : ''
         }`}
       >
