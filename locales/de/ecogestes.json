@@ -1,1 +1,14 @@
-{}
+{
+  "title": "Spartipps",
+  "energyLabel": {
+    "title": "Das Energielabel lesen"
+  },
+  "top": {
+    "title": "Was am meisten verbraucht"
+  },
+  "aids": {
+    "title": "Brauchen Sie Hilfe?",
+    "open": "Website öffnen",
+    "call": "Anrufen"
+  }
+}

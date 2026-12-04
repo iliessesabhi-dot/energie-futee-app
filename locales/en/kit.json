@@ -1,16 +1,21 @@
 {
   "title": "My kit",
+  "progress": "{{count}} installed out of {{total}}",
   "savings": {
     "title": "Estimated saving",
-    "subtitle": "per year, based on ADEME figures"
+    "subtitle": "per year, based on ADEME figures",
+    "amount": "€{{amount}} per year"
   },
   "status": {
     "installed": "Done",
     "todo": "To install"
   },
   "sheet": {
+    "position": "{{n}} / {{total}}",
     "photoAlt": "Product photo",
+    "step": "Step {{n}}",
     "markInstalled": "Installed at home",
-    "markNotInstalled": "Not yet"
+    "markNotInstalled": "Not yet installed",
+    "needHelp": "A problem? See the help"
   }
 }

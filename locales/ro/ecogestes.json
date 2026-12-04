@@ -1,1 +1,14 @@
-{}
+{
+  "title": "Sfaturi de economie",
+  "energyLabel": {
+    "title": "Cum citiți eticheta energetică"
+  },
+  "top": {
+    "title": "Ce consumă cel mai mult"
+  },
+  "aids": {
+    "title": "Aveți nevoie de ajutor?",
+    "open": "Deschideți site-ul",
+    "call": "Sunați"
+  }
+}

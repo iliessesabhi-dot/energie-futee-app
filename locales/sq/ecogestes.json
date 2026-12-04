@@ -1,1 +1,14 @@
-{}
+{
+  "title": "Këshilla për kursim",
+  "energyLabel": {
+    "title": "Si të lexoni etiketën e energjisë"
+  },
+  "top": {
+    "title": "Çfarë harxhon më shumë"
+  },
+  "aids": {
+    "title": "Keni nevojë për ndihmë?",
+    "open": "Hap faqen",
+    "call": "Telefono"
+  }
+}

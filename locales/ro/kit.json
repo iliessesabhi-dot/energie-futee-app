@@ -1,1 +1,21 @@
-{}
+{
+  "title": "Kitul meu",
+  "progress": "{{count}} montate din {{total}}",
+  "savings": {
+    "title": "Economie estimată",
+    "subtitle": "pe an, după reperele ADEME",
+    "amount": "{{amount}} € pe an"
+  },
+  "status": {
+    "installed": "Montat",
+    "todo": "De montat"
+  },
+  "sheet": {
+    "position": "{{n}} / {{total}}",
+    "photoAlt": "Fotografia echipamentului",
+    "step": "Pasul {{n}}",
+    "markInstalled": "Montat la mine acasă",
+    "markNotInstalled": "Încă nemontat",
+    "needHelp": "O problemă? Vedeți ajutorul"
+  }
+}

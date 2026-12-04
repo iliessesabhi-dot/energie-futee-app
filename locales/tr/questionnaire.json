@@ -4,6 +4,7 @@
   "multipleHint": "Uyan her şeye dokunun.",
   "optional": "İsteğe bağlı",
   "textPlaceholder": "Bir sorun, bir fikir…",
+  "noPersonalData": "Adınızı ve adresinizi yazmayın.",
   "faces": {
     "bad": "Hayır",
     "neutral": "Aynı",
@@ -13,9 +14,13 @@
   "previous": "Önceki soru",
   "next": "İleri",
   "send": "Yanıtlarımı gönder",
+  "progress": "Soru {{n}} / {{total}}",
   "thanks": {
     "title": "Teşekkürler!",
     "text": "Yanıtlarınız CCAS'ın ailelere daha iyi destek olmasına yardımcı olur."
   },
-  "backToKit": "Kitime dön"
+  "backToKit": "Kitime dön",
+  "alreadyAnswered": "Bu telefondan zaten yanıt verdiniz. Teşekkürler!",
+  "closed": "Anket şu anda açık değil.",
+  "error": "Gönderilemedi. Biraz sonra tekrar deneyin."
 }

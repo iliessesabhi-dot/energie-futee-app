@@ -1,1 +1,21 @@
-{}
+{
+  "title": "Mein Set",
+  "progress": "{{count}} von {{total}} angebracht",
+  "savings": {
+    "title": "Geschätzte Ersparnis",
+    "subtitle": "pro Jahr, nach ADEME-Richtwerten",
+    "amount": "{{amount}} € pro Jahr"
+  },
+  "status": {
+    "installed": "Angebracht",
+    "todo": "Noch anbringen"
+  },
+  "sheet": {
+    "position": "{{n}} / {{total}}",
+    "photoAlt": "Foto des Geräts",
+    "step": "Schritt {{n}}",
+    "markInstalled": "Bei mir angebracht",
+    "markNotInstalled": "Noch nicht angebracht",
+    "needHelp": "Ein Problem? Zur Hilfe"
+  }
+}
