@@ -1,10 +1,13 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import i18n from '../../lib/i18n'
 import { storage } from '../../lib/storage'
 import KitRoutes from '.'
 import { resetProgressCache } from './progress'
+
+const rpc = vi.hoisted(() => vi.fn())
+vi.mock('../../lib/supabase', () => ({ supabase: { rpc } }))
 
 function renderAt(path: string) {
   return render(
@@ -20,6 +23,7 @@ function renderAt(path: string) {
 beforeEach(async () => {
   localStorage.clear()
   resetProgressCache()
+  rpc.mockReset().mockResolvedValue({ data: null, error: null })
   await act(() => i18n.changeLanguage('fr'))
 })
 afterEach(cleanup)
@@ -31,6 +35,19 @@ describe('accueil', () => {
     expect(storage.get('housing')).toBe('t4_plus')
     fireEvent.click(screen.getByRole('button', { name: 'Commencer' }))
     expect(screen.getByRole('heading', { name: 'Mon kit' })).toBeTruthy()
+  })
+
+  it('affiche la structure qui a remis le kit', async () => {
+    storage.set('partner', 'mulhouse')
+    rpc.mockResolvedValue({ data: 'CCAS de Mulhouse', error: null })
+    renderAt('/')
+    expect(await screen.findByText('Kit remis par : CCAS de Mulhouse')).toBeTruthy()
+    expect(rpc).toHaveBeenCalledWith('get_partner_name', { p_code: 'mulhouse' })
+  })
+
+  it("n'appelle pas le serveur sans code partenaire", () => {
+    renderAt('/')
+    expect(rpc).not.toHaveBeenCalled()
   })
 
   it("change la langue et passe l'arabe en droite à gauche", async () => {
@@ -46,7 +63,10 @@ describe('mon kit', () => {
     storage.set('housing', 't1')
     renderAt('/kit')
     expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('0')
-    fireEvent.click(screen.getByRole('button', { name: 'Bloc 4 prises coupe-veille' }))
+    expect(screen.getByText(/Posez un premier équipement/)).toBeTruthy()
+    expect(screen.queryByTestId('savings-amount')).toBeNull()
+    expect(screen.queryByText(/Jusqu'à/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /Bloc 4 prises coupe-veille/ }))
     expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('1')
     expect(screen.getByTestId('savings-amount').textContent).toBe('28 € par an')
     expect(screen.getAllByText('Exemple').length).toBeGreaterThan(0)

@@ -5,9 +5,10 @@ import { useNavigate } from 'react-router'
 import { storage } from '../../lib/storage'
 import { ROUTES } from '../../routes'
 import { HOUSING_SIZES, type HousingSize } from '../../types/domain'
-import { Button, LanguagePicker, Screen } from '../../ui'
+import { Button, Header, LanguagePicker, Screen } from '../../ui'
 import { UiIcon } from './components/icons'
 import { readHousing } from './progress'
+import { usePartnerName } from './usePartnerName'
 
 /** Nombre de barres « pièces » dessinées à côté de chaque taille de logement */
 const ROOMS: Record<HousingSize, number> = { t1: 1, t2_t3: 3, t4_plus: 4 }
@@ -16,6 +17,7 @@ export default function Accueil() {
   const { t } = useTranslation(['accueil', 'common'])
   const navigate = useNavigate()
   const [housing, setHousing] = useState<HousingSize | null>(readHousing)
+  const partner = usePartnerName()
 
   const pick = (h: HousingSize) => {
     setHousing(h)
@@ -23,16 +25,18 @@ export default function Accueil() {
   }
 
   return (
-    <Screen>
-      <div className="flex items-center gap-2">
-        <img src="/img/logo.webp" alt="" className="h-10 w-auto" />
-        <span className="text-xl font-bold text-bleu">{t('common:appName')}</span>
-      </div>
-
+    <Screen header={<Header kicker={t('common:slogan')} title={t('common:appName')} />}>
       <div>
-        <h1 className="text-xl leading-tight font-bold text-bleu">{t('welcome')}</h1>
+        <h2 className="text-xl leading-tight font-bold text-bleu">{t('welcome')}</h2>
         <p className="mt-1 text-gris">{t('subtitle')}</p>
       </div>
+
+      {partner && (
+        <p className="flex items-center gap-2 rounded-md bg-bleu-clair/50 px-3 py-2 text-sm text-bleu">
+          <UiIcon name="box" className="size-5 shrink-0" />
+          {t('partner', { partner })}
+        </p>
+      )}
 
       <LanguagePicker />
 
