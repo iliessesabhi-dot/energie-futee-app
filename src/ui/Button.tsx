@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes } from 'react'
 type Variant = 'primary' | 'secondary' | 'ghost' | 'ok'
 
 const VARIANTS: Record<Variant, string> = {
-  // Action principale : orange foncé, texte blanc (4,7:1)
+  // Action principale : orange foncé, texte blanc (5,1:1)
   primary: 'bg-orange-fonce text-blanc hover:brightness-110',
   // Action secondaire : contour bleu
   secondary: 'bg-blanc text-bleu border-2 border-bleu hover:bg-bleu-clair/40',
