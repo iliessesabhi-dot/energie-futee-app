@@ -1,0 +1,14 @@
+{
+  "welcome": "Bienvenue ! Votre kit pour économiser chez vous.",
+  "subtitle": "7 équipements simples. On vous guide pas à pas.",
+  "partner": "Kit remis par : {{partner}}",
+  "housing": {
+    "title": "Votre logement",
+    "t1": "Studio / T1",
+    "t1Hint": "1 pièce principale",
+    "t2_t3": "T2 / T3",
+    "t2_t3Hint": "2 à 3 pièces",
+    "t4_plus": "T4 et plus",
+    "t4_plusHint": "4 pièces ou plus"
+  }
+}

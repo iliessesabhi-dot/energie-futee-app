@@ -1,0 +1,16 @@
+{
+  "title": "My kit",
+  "savings": {
+    "title": "Estimated saving",
+    "subtitle": "per year, based on ADEME figures"
+  },
+  "status": {
+    "installed": "Done",
+    "todo": "To install"
+  },
+  "sheet": {
+    "photoAlt": "Product photo",
+    "markInstalled": "Installed at home",
+    "markNotInstalled": "Not yet"
+  }
+}

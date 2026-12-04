@@ -1,0 +1,153 @@
+{
+  "$comment": "Arbre de dépannage par boutons (type FaqContent). Exemple complet : robinet. Les autres branches : lot F, depuis la FAQ annexe 01. Les id servent au compteur anonyme faq_views : ne jamais renommer un id publié.",
+  "entries": [
+    {
+      "id": "robinet",
+      "label": {
+        "fr": "Robinet",
+        "en": "Tap",
+        "ar": "الحنفية",
+        "tr": "Musluk"
+      },
+      "icon": "tap",
+      "start": "robinet.fuite"
+    },
+    {
+      "id": "bas-de-porte",
+      "label": {
+        "fr": "Bas de porte",
+        "en": "Door",
+        "ar": "الباب",
+        "tr": "Kapı"
+      },
+      "icon": "door",
+      "start": "bas-de-porte.decolle"
+    },
+    {
+      "id": "ampoule",
+      "label": {
+        "fr": "Ampoule",
+        "en": "Bulb",
+        "ar": "المصباح",
+        "tr": "Ampul"
+      },
+      "icon": "bulb",
+      "start": "ampoule.recyclage"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "robinet.fuite",
+      "kind": "question",
+      "equipment": "robinet",
+      "text": {
+        "fr": "Où se trouve le problème ?",
+        "en": "Where is the problem?",
+        "ar": "أين المشكلة؟",
+        "tr": "Sorun nerede?"
+      },
+      "choices": [
+        {
+          "label": {
+            "fr": "L'eau gicle sur les côtés",
+            "en": "Water sprays out the sides",
+            "ar": "الماء يرشّ من الجوانب",
+            "tr": "Su yanlardan fışkırıyor"
+          },
+          "next": "robinet.fuite.joint"
+        },
+        {
+          "label": {
+            "fr": "Il ne se visse pas",
+            "en": "It does not screw on",
+            "ar": "لا ينغلق بالبرغي",
+            "tr": "Vidalanmıyor"
+          },
+          "next": "robinet.fuite.bague"
+        },
+        {
+          "label": {
+            "fr": "Le jet est trop faible",
+            "en": "The flow is too weak",
+            "ar": "تدفق الماء ضعيف جدًا",
+            "tr": "Su akışı çok zayıf"
+          },
+          "next": "robinet.fuite.debit"
+        }
+      ]
+    },
+    {
+      "id": "robinet.fuite.joint",
+      "kind": "answer",
+      "equipment": "robinet",
+      "title": {
+        "fr": "Le joint est mal placé.",
+        "en": "The seal is badly placed.",
+        "ar": "الحلقة في غير مكانها.",
+        "tr": "Conta yanlış yerleşmiş."
+      },
+      "text": {
+        "fr": "Dévissez et vérifiez que le joint en caoutchouc est bien à plat. Si ça fuit encore, essayez le 2e joint de la pochette.",
+        "en": "Unscrew it and check the rubber seal lies flat. If it still leaks, try the second seal in the bag.",
+        "ar": "فُكّ المُهوّي وتأكد أن الحلقة المطاطية مسطّحة. إذا استمر التسرّب، جرّب الحلقة الثانية في الكيس.",
+        "tr": "Sökün ve lastik contanın düz durduğunu kontrol edin. Hâlâ sızdırıyorsa poşetteki ikinci contayı deneyin."
+      }
+    },
+    {
+      "id": "robinet.fuite.bague",
+      "kind": "answer",
+      "equipment": "robinet",
+      "title": {
+        "fr": "Mâle ou femelle ?",
+        "en": "Male or female?",
+        "ar": "ذكر أم أنثى؟",
+        "tr": "Erkek mi dişi mi?"
+      },
+      "text": {
+        "fr": "Filetage à l'extérieur du robinet : prenez la bague femelle. Filetage à l'intérieur : la bague mâle. Vissez à la main, sans pince.",
+        "en": "Thread on the outside of the tap: use the female ring. Thread on the inside: the male ring. Screw by hand, no pliers.",
+        "ar": "إذا كان اللولب خارج الحنفية فاستعمل الحلقة الأنثى، وإذا كان داخلها فاستعمل الحلقة الذكر. اربط باليد دون كمّاشة.",
+        "tr": "Diş musluğun dışındaysa dişi halkayı, içindeyse erkek halkayı kullanın. Pense kullanmadan elle sıkın."
+      }
+    },
+    {
+      "id": "robinet.fuite.debit",
+      "kind": "answer",
+      "equipment": "robinet",
+      "title": {
+        "fr": "C'est normal au début.",
+        "en": "That is normal at first.",
+        "ar": "هذا طبيعي في البداية.",
+        "tr": "Başta bu normal."
+      },
+      "text": {
+        "fr": "Le mousseur mélange de l'air à l'eau : le jet reste confortable avec 30 à 50 % d'eau en moins.",
+        "en": "The aerator mixes air with the water: the flow stays comfortable with 30 to 50 % less water.",
+        "ar": "المُهوّي يخلط الهواء بالماء: يبقى التدفق مريحًا مع ماء أقل بنسبة 30 إلى 50 ٪.",
+        "tr": "Perlatör suya hava karıştırır: akış rahat kalır, %30 ile %50 daha az su harcanır."
+      }
+    },
+    {
+      "id": "bas-de-porte.decolle",
+      "kind": "answer",
+      "equipment": "bas-de-porte",
+      "title": {
+        "fr": "Mon bas de porte se décolle"
+      },
+      "text": {
+        "fr": "Nettoyez la porte à l'alcool ménager. Laissez sécher. Recollez et appuyez 30 secondes."
+      }
+    },
+    {
+      "id": "ampoule.recyclage",
+      "kind": "answer",
+      "equipment": "ampoule",
+      "title": {
+        "fr": "Que faire de mon ancienne ampoule ?"
+      },
+      "text": {
+        "fr": "Ne la jetez pas à la poubelle. Déposez-la dans le bac de collecte de votre supermarché."
+      }
+    }
+  ]
+}

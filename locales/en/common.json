@@ -1,0 +1,18 @@
+{
+  "nav": {
+    "kit": "My kit",
+    "aide": "Help",
+    "ecogestes": "Eco tips"
+  },
+  "actions": {
+    "start": "Start",
+    "next": "Next"
+  },
+  "language": {
+    "title": "Choose your language"
+  },
+  "privacy": {
+    "noAccount": "No account, no name needed. Your answers stay anonymous."
+  },
+  "safety": "Safety"
+}

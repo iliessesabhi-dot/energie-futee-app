@@ -1,0 +1,78 @@
+-- Données de test (base locale uniquement, jamais en production).
+-- Rejoué par `npx supabase db reset`.
+
+insert into public.partners (id, code, name) values
+  ('00000000-0000-4000-a000-000000000001', 'mulhouse', 'CCAS de Mulhouse'),
+  ('00000000-0000-4000-a000-000000000002', 'demo', 'Structure de démonstration');
+
+-- Questionnaire de suivi à 3 mois (cahier des charges, écran 5), commun à tous les partenaires
+insert into public.questionnaires (id, title, status) values
+  ('00000000-0000-4000-b000-000000000001', 'Bilan à 3 mois', 'published');
+
+insert into public.questions (id, questionnaire_id, position, type, required, label, options) values
+  ('00000000-0000-4000-c000-000000000001', '00000000-0000-4000-b000-000000000001', 1, 'multiple', true,
+   '{"fr": "Quels équipements sont toujours en service chez vous ?", "en": "Which items are still in use in your home?"}',
+   '[
+     {"value": "ampoule",      "label": {"fr": "Ampoule LED", "en": "LED bulb"}},
+     {"value": "coupe-veille", "label": {"fr": "Bloc coupe-veille", "en": "Switch power strip"}},
+     {"value": "robinet",      "label": {"fr": "Kit robinet", "en": "Tap kit"}},
+     {"value": "joint",        "label": {"fr": "Joint isolant", "en": "Insulating seal"}},
+     {"value": "bas-de-porte", "label": {"fr": "Bas de porte", "en": "Door draught stopper"}},
+     {"value": "thermometre",  "label": {"fr": "Thermomètre", "en": "Thermometer"}},
+     {"value": "sablier",      "label": {"fr": "Sablier de douche", "en": "Shower timer"}}
+   ]'),
+  ('00000000-0000-4000-c000-000000000002', '00000000-0000-4000-b000-000000000001', 2, 'faces3', true,
+   '{"fr": "Avez-vous plus de confort cet hiver ?", "en": "Is your home more comfortable this winter?"}', '[]'),
+  ('00000000-0000-4000-c000-000000000003', '00000000-0000-4000-b000-000000000001', 3, 'single', true,
+   '{"fr": "Vos factures ont-elles baissé ?", "en": "Have your bills gone down?"}',
+   '[
+     {"value": "oui",     "label": {"fr": "Oui", "en": "Yes"}},
+     {"value": "non",     "label": {"fr": "Non", "en": "No"}},
+     {"value": "pas_vu",  "label": {"fr": "Pas encore vérifié", "en": "Not checked yet"}}
+   ]'),
+  ('00000000-0000-4000-c000-000000000004', '00000000-0000-4000-b000-000000000001', 4, 'text', false,
+   '{"fr": "Une remarque ou une difficulté ?", "en": "Any comment or difficulty?"}', '[]');
+
+-- 8 réponses de test pour Mulhouse (au-dessus du seuil de 5), 2 pour la démo (en dessous)
+do $$
+declare
+  i int;
+  r uuid;
+  housings public.housing_size[] := array['t1', 't2_t3', 't4_plus']::public.housing_size[];
+  faces text[] := array['bad', 'neutral', 'good'];
+  bills text[] := array['oui', 'non', 'pas_vu'];
+begin
+  for i in 1..10 loop
+    insert into public.responses (questionnaire_id, partner_id, lang, housing, submitted_on)
+    values (
+      '00000000-0000-4000-b000-000000000001',
+      case when i <= 8 then '00000000-0000-4000-a000-000000000001'::uuid
+           else '00000000-0000-4000-a000-000000000002'::uuid end,
+      (array['fr', 'fr', 'fr', 'ar', 'tr', 'en', 'sq', 'ro'])[1 + (i % 8)],
+      housings[1 + (i % 3)],
+      current_date - (i * 3)
+    ) returning id into r;
+
+    insert into public.answers (response_id, question_id, value) values
+      (r, '00000000-0000-4000-c000-000000000001',
+        case when i % 2 = 0 then '["ampoule","coupe-veille","thermometre"]'::jsonb
+             else '["ampoule","robinet","joint","sablier"]'::jsonb end),
+      (r, '00000000-0000-4000-c000-000000000002', to_jsonb(faces[1 + (i % 3)])),
+      (r, '00000000-0000-4000-c000-000000000003', to_jsonb(bills[1 + (i % 3)]));
+    if i % 4 = 0 then
+      insert into public.answers (response_id, question_id, value)
+      values (r, '00000000-0000-4000-c000-000000000004', '"Le bas de porte se décolle un peu."');
+    end if;
+  end loop;
+end $$;
+
+insert into public.faq_views (faq_node_id, lang, partner_id, viewed_on) values
+  ('robinet.fuite', 'fr', '00000000-0000-4000-a000-000000000001', current_date - 2),
+  ('robinet.fuite', 'ar', '00000000-0000-4000-a000-000000000001', current_date - 1),
+  ('bas-de-porte.decolle', 'fr', '00000000-0000-4000-a000-000000000001', current_date),
+  ('ampoule.recyclage', 'tr', null, current_date);
+
+-- Comptes du back-office : créer l'utilisateur dans Supabase Studio (Authentication > Add user),
+-- puis lui donner un rôle, par exemple :
+--   insert into public.staff (user_id, role) values ('<uuid>', 'association');
+--   insert into public.staff (user_id, role, partner_id) values ('<uuid>', 'ccas', '00000000-0000-4000-a000-000000000001');

@@ -1,0 +1,13 @@
+{
+  "welcome": "Welcome! Your kit to save energy at home.",
+  "subtitle": "7 simple items. We guide you step by step.",
+  "housing": {
+    "title": "Your home",
+    "t1": "Studio / 1 room",
+    "t1Hint": "1 main room",
+    "t2_t3": "2 to 3 rooms",
+    "t2_t3Hint": "Flat with 2 or 3 rooms",
+    "t4_plus": "4 rooms or more",
+    "t4_plusHint": "Large flat or house"
+  }
+}

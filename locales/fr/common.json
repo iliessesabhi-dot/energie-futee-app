@@ -1,0 +1,25 @@
+{
+  "appName": "Énergie Futée",
+  "slogan": "Moins dépenser, mieux vivre",
+  "nav": {
+    "kit": "Mon kit",
+    "aide": "Dépannage",
+    "ecogestes": "Écogestes"
+  },
+  "actions": {
+    "start": "Commencer",
+    "next": "Suivant",
+    "back": "Retour",
+    "close": "Fermer"
+  },
+  "language": {
+    "title": "Choisissez votre langue"
+  },
+  "privacy": {
+    "noAccount": "Aucun compte, aucun nom demandé. Vos réponses restent anonymes."
+  },
+  "safety": "Sécurité",
+  "example": "Exemple",
+  "offline": "Pas de connexion. Les fiches restent lisibles.",
+  "progressOnPhone": "Votre progression reste sur ce téléphone. Elle peut s'effacer si vous changez de téléphone."
+}

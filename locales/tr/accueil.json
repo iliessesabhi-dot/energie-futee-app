@@ -1,0 +1,13 @@
+{
+  "welcome": "Hoş geldiniz! Evde tasarruf için kitiniz.",
+  "subtitle": "7 basit ekipman. Size adım adım yol gösteriyoruz.",
+  "housing": {
+    "title": "Konutunuz",
+    "t1": "Stüdyo / 1+0",
+    "t1Hint": "Tek ana oda",
+    "t2_t3": "2 veya 3 oda",
+    "t2_t3Hint": "2-3 odalı daire",
+    "t4_plus": "4 oda ve üzeri",
+    "t4_plusHint": "Büyük daire veya ev"
+  }
+}

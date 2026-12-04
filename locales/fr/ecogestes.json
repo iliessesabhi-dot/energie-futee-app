@@ -1,0 +1,14 @@
+{
+  "title": "Écogestes",
+  "energyLabel": {
+    "title": "Lire l'étiquette énergie"
+  },
+  "top": {
+    "title": "Ce qui consomme le plus"
+  },
+  "aids": {
+    "title": "Besoin d'aide ?",
+    "open": "Ouvrir le site",
+    "call": "Appeler"
+  }
+}

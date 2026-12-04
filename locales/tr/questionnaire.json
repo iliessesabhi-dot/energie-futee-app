@@ -1,0 +1,21 @@
+{
+  "title": "Görüşünüz önemli",
+  "anonymous": "Anonim yanıtlar",
+  "multipleHint": "Uyan her şeye dokunun.",
+  "optional": "İsteğe bağlı",
+  "textPlaceholder": "Bir sorun, bir fikir…",
+  "faces": {
+    "bad": "Hayır",
+    "neutral": "Aynı",
+    "good": "Evet"
+  },
+  "skip": "Geç",
+  "previous": "Önceki soru",
+  "next": "İleri",
+  "send": "Yanıtlarımı gönder",
+  "thanks": {
+    "title": "Teşekkürler!",
+    "text": "Yanıtlarınız CCAS'ın ailelere daha iyi destek olmasına yardımcı olur."
+  },
+  "backToKit": "Kitime dön"
+}

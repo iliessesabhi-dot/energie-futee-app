@@ -1,0 +1,21 @@
+{
+  "title": "Mon kit",
+  "progress": "{{count}} posés sur {{total}}",
+  "savings": {
+    "title": "Économie estimée",
+    "subtitle": "par an, selon les repères ADEME",
+    "amount": "{{amount}} € par an"
+  },
+  "status": {
+    "installed": "Posé",
+    "todo": "À poser"
+  },
+  "sheet": {
+    "position": "{{n}} / {{total}}",
+    "photoAlt": "Photo de l'équipement",
+    "step": "Étape {{n}}",
+    "markInstalled": "Posé chez moi",
+    "markNotInstalled": "Pas encore posé",
+    "needHelp": "Un souci ? Voir le dépannage"
+  }
+}

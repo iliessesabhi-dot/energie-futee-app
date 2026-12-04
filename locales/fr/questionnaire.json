@@ -1,0 +1,26 @@
+{
+  "title": "Votre avis compte",
+  "anonymous": "Réponses anonymes",
+  "multipleHint": "Touchez tout ce qui s'applique.",
+  "optional": "Facultatif",
+  "textPlaceholder": "Une difficulté, une idée…",
+  "noPersonalData": "N'écrivez pas votre nom ni votre adresse.",
+  "faces": {
+    "bad": "Non",
+    "neutral": "Pareil",
+    "good": "Oui"
+  },
+  "skip": "Passer",
+  "previous": "Question précédente",
+  "next": "Suivant",
+  "send": "Envoyer mes réponses",
+  "progress": "Question {{n}} sur {{total}}",
+  "thanks": {
+    "title": "Merci !",
+    "text": "Vos réponses aident le CCAS à mieux accompagner les familles."
+  },
+  "backToKit": "Revenir à mon kit",
+  "alreadyAnswered": "Vous avez déjà répondu sur ce téléphone. Merci !",
+  "closed": "Le questionnaire n'est pas ouvert en ce moment.",
+  "error": "L'envoi n'a pas marché. Réessayez dans un moment."
+}

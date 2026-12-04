@@ -1,0 +1,21 @@
+{
+  "title": "Your opinion counts",
+  "anonymous": "Anonymous answers",
+  "multipleHint": "Tap all that apply.",
+  "optional": "Optional",
+  "textPlaceholder": "A problem, an idea…",
+  "faces": {
+    "bad": "No",
+    "neutral": "Same",
+    "good": "Yes"
+  },
+  "skip": "Skip",
+  "previous": "Previous question",
+  "next": "Next",
+  "send": "Send my answers",
+  "thanks": {
+    "title": "Thank you!",
+    "text": "Your answers help the CCAS support families better."
+  },
+  "backToKit": "Back to my kit"
+}

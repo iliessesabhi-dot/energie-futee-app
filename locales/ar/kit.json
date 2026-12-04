@@ -1,0 +1,16 @@
+{
+  "title": "عدّتي",
+  "savings": {
+    "title": "التوفير المقدَّر",
+    "subtitle": "في السنة، حسب أرقام ADEME"
+  },
+  "status": {
+    "installed": "مركّب",
+    "todo": "للتركيب"
+  },
+  "sheet": {
+    "photoAlt": "صورة المعدّة",
+    "markInstalled": "تم التركيب",
+    "markNotInstalled": "لم يُركّب بعد"
+  }
+}

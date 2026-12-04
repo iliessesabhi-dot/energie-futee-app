@@ -1,0 +1,104 @@
+-- Tests des règles d'accès. Lancés par `npm run test:db` (Postgres local) et en CI.
+-- Chaque bloc échoue (RAISE) si une règle ne tient pas.
+\set ON_ERROR_STOP 1
+
+insert into auth.users values
+  ('11111111-1111-4111-8111-111111111111'),
+  ('22222222-2222-4222-8222-222222222222'),
+  ('33333333-3333-4333-8333-333333333333');
+insert into public.staff values
+  ('11111111-1111-4111-8111-111111111111', 'association', null, 'Asso'),
+  ('22222222-2222-4222-8222-222222222222', 'ccas', '00000000-0000-4000-a000-000000000001', 'CCAS Mulhouse'),
+  ('33333333-3333-4333-8333-333333333333', 'ccas', '00000000-0000-4000-a000-000000000002', 'CCAS démo');
+
+create or replace function pg_temp.must_fail(sql text, label text) returns void language plpgsql as $$
+begin
+  begin
+    execute sql;
+  exception when others then
+    raise notice 'ok  % (%)', label, sqlerrm;
+    return;
+  end;
+  raise exception 'ÉCHEC : % aurait dû être refusé', label;
+end $$;
+grant execute on function pg_temp.must_fail(text, text) to anon, authenticated;
+
+-- ---------- Bénéficiaire (anon) ----------
+set role anon;
+do $$
+declare q jsonb := public.get_published_questionnaire('mulhouse');
+begin
+  assert jsonb_array_length(q -> 'questions') = 4, 'anon : 4 questions publiées';
+  assert public.submit_response(
+    '00000000-0000-4000-b000-000000000001', 'mulhouse', 'ar', 't1',
+    '[{"question_id":"00000000-0000-4000-c000-000000000001","value":["ampoule"]},
+      {"question_id":"00000000-0000-4000-c000-000000000002","value":"good"},
+      {"question_id":"00000000-0000-4000-c000-000000000003","value":"oui"},
+      {"question_id":"00000000-0000-4000-c000-000000000004","value":""}]') is not null, 'anon : envoi valide';
+  perform public.log_faq_view('robinet.fuite', 'tr', 'mulhouse');
+  assert public.keepalive_ping() is not null, 'anon : keepalive';
+  raise notice 'ok  anon : lecture questionnaire, envoi, FAQ, keepalive';
+end $$;
+select pg_temp.must_fail($$select public.submit_response('00000000-0000-4000-b000-000000000001','mulhouse','fr',null,'[{"question_id":"00000000-0000-4000-c000-000000000001","value":["piscine"]},{"question_id":"00000000-0000-4000-c000-000000000002","value":"good"},{"question_id":"00000000-0000-4000-c000-000000000003","value":"oui"}]')$$, 'anon : option inconnue');
+select pg_temp.must_fail($$select public.submit_response('00000000-0000-4000-b000-000000000001','mulhouse','fr',null,'[]')$$, 'anon : question obligatoire manquante');
+select pg_temp.must_fail($$select public.submit_response('00000000-0000-4000-b000-000000000001','mulhouse','fr',null,'[{"question_id":"00000000-0000-4000-c000-000000000001","value":["ampoule"]},{"question_id":"00000000-0000-4000-c000-000000000002","value":"good"},{"question_id":"00000000-0000-4000-c000-000000000003","value":"oui"},{"question_id":"00000000-0000-4000-c000-000000000004","value":"' || repeat('x', 281) || '"}]')$$, 'anon : texte > 280 caractères');
+select pg_temp.must_fail($$select count(*) from public.responses$$, 'anon : lecture des réponses');
+select pg_temp.must_fail($$select count(*) from public.partners$$, 'anon : lecture des partenaires');
+select pg_temp.must_fail($$insert into public.responses (questionnaire_id) values ('00000000-0000-4000-b000-000000000001')$$, 'anon : écriture directe');
+select pg_temp.must_fail($$select public.partner_stats()$$, 'anon : statistiques');
+reset role;
+
+-- ---------- CCAS Mulhouse ----------
+set role authenticated;
+set request.jwt.claim.sub = '22222222-2222-4222-8222-222222222222';
+do $$
+begin
+  assert (select count(*) from public.responses) = 0, 'ccas : aucune ligne de réponse';
+  assert (select count(*) from public.answers) = 0, 'ccas : aucune ligne de réponse détaillée';
+  assert (select string_agg(code, ',') from public.partners) = 'mulhouse', 'ccas : seulement sa structure';
+  -- même en demandant un autre partenaire, il reçoit le sien
+  assert (public.partner_stats('00000000-0000-4000-a000-000000000002') ->> 'total')::int = 9, 'ccas : stats de sa structure';
+  assert not (public.partner_stats() ->> 'below_threshold')::boolean, 'ccas : au-dessus du seuil';
+  update public.questions set required = false;
+  assert found = false, 'ccas : ne modifie pas les questions';
+  raise notice 'ok  ccas : agrégés de sa structure seulement';
+end $$;
+reset role;
+
+set role authenticated;
+set request.jwt.claim.sub = '33333333-3333-4333-8333-333333333333';
+do $$
+begin
+  assert (public.partner_stats() ->> 'below_threshold')::boolean, 'ccas démo : sous le seuil de 5';
+  assert public.partner_stats() -> 'questions' is null, 'ccas démo : aucun détail sous le seuil';
+  raise notice 'ok  ccas : rien sous le seuil de 5';
+end $$;
+reset role;
+
+-- ---------- Association ----------
+set role authenticated;
+set request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';
+do $$
+begin
+  assert (select count(*) from public.responses) = 11, 'asso : toutes les réponses';
+  assert (public.partner_stats() ->> 'total')::int = 11, 'asso : stats globales';
+  update public.questions set label = label || '{"fr":"Quels équipements utilisez-vous encore ?"}'
+    where id = '00000000-0000-4000-c000-000000000001';
+  update public.questions set active = false where id = '00000000-0000-4000-c000-000000000004';
+  raise notice 'ok  asso : lecture complète, correction de texte, désactivation';
+end $$;
+select pg_temp.must_fail($$update public.questions set type = 'single' where id = '00000000-0000-4000-c000-000000000002'$$, 'asso : changer le type d''une question répondue');
+select pg_temp.must_fail($$update public.questions set options = options - 0 where id = '00000000-0000-4000-c000-000000000001'$$, 'asso : retirer une option utilisée');
+select pg_temp.must_fail($$delete from public.questions where id = '00000000-0000-4000-c000-000000000002'$$, 'asso : supprimer une question répondue');
+select pg_temp.must_fail($$insert into public.questions (questionnaire_id, type, label) values ('00000000-0000-4000-b000-000000000001', 'text', '{"en":"no french"}')$$, 'asso : question sans français');
+reset role;
+
+set role anon;
+do $$
+begin
+  assert jsonb_array_length(public.get_published_questionnaire() -> 'questions') = 3, 'anon : question désactivée masquée';
+  raise notice 'ok  anon : question désactivée masquée';
+end $$;
+reset role;
+
+\echo 'Tous les tests de la base passent.'

@@ -1,0 +1,6 @@
+dist
+node_modules
+supabase/.temp
+src/types/db.ts
+package-lock.json
+*.md

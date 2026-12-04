@@ -1,0 +1,16 @@
+{
+  "title": "Kitim",
+  "savings": {
+    "title": "Tahmini tasarruf",
+    "subtitle": "yıllık, ADEME verilerine göre"
+  },
+  "status": {
+    "installed": "Takıldı",
+    "todo": "Takılacak"
+  },
+  "sheet": {
+    "photoAlt": "Ürün fotoğrafı",
+    "markInstalled": "Evime taktım",
+    "markNotInstalled": "Henüz takılmadı"
+  }
+}

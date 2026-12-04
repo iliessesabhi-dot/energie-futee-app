@@ -1,0 +1,42 @@
+{
+  "$comment": "Économies annuelles estimées en euros. CHIFFRES FICTIFS (maquette 1) : à remplacer par les repères ADEME en janvier, puis passer fictitious à false.",
+  "fictitious": true,
+  "source": "Valeurs d'exemple, non sourcées",
+  "perEquipment": {
+    "ampoule": {
+      "t1": 7,
+      "t2_t3": 9,
+      "t4_plus": 12
+    },
+    "coupe-veille": {
+      "t1": 28,
+      "t2_t3": 35,
+      "t4_plus": 46
+    },
+    "robinet": {
+      "t1": 22,
+      "t2_t3": 28,
+      "t4_plus": 36
+    },
+    "joint": {
+      "t1": 32,
+      "t2_t3": 40,
+      "t4_plus": 52
+    },
+    "bas-de-porte": {
+      "t1": 12,
+      "t2_t3": 15,
+      "t4_plus": 20
+    },
+    "thermometre": {
+      "t1": 36,
+      "t2_t3": 45,
+      "t4_plus": 58
+    },
+    "sablier": {
+      "t1": 30,
+      "t2_t3": 38,
+      "t4_plus": 49
+    }
+  }
+}

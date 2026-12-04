@@ -1,0 +1,18 @@
+{
+  "nav": {
+    "kit": "Kitim",
+    "aide": "Yardım",
+    "ecogestes": "Tasarruf"
+  },
+  "actions": {
+    "start": "Başla",
+    "next": "İleri"
+  },
+  "language": {
+    "title": "Dilinizi seçin"
+  },
+  "privacy": {
+    "noAccount": "Hesap yok, isim istenmez. Yanıtlarınız anonimdir."
+  },
+  "safety": "Güvenlik"
+}

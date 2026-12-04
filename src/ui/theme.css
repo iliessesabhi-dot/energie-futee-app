@@ -1,0 +1,83 @@
+/*
+ * Design tokens Énergie Futée — source unique des couleurs, polices, rayons et espacements.
+ * Couleurs : charte graphique du 26/11/2026. Mise en page : maquette 1.
+ * Contrastes vérifiés (WCAG 2.1 AA) : voir AGENTS.md, section « Design ».
+ * Règle charte : ~60 % fond clair, 30 % bleu, 10 % orange. L'orange est réservé à ce qui attire l'œil.
+ * Modifier ce fichier = demande au lot 0.
+ */
+@import 'tailwindcss';
+
+@theme {
+  /* Polices auto-hébergées (@fontsource), pas de Google Fonts (RGPD) */
+  --font-sans: 'Fira Sans', Arial, system-ui, sans-serif;
+  --font-arabic: 'Noto Sans Arabic', 'Fira Sans', Tahoma, sans-serif;
+
+  /* Couleurs principales */
+  --color-bleu: #123c5a; /* Bleu Énergie : bandeaux, titres, pied de page. Blanc dessus : 11,5:1 */
+  --color-orange: #e2621b; /* Orange Futé : accents, pastilles, gros chiffres. PAS de texte blanc < 18,7 px gras dessus (3,5:1) */
+  --color-orange-fonce: #c2520f; /* Boutons d'action (texte blanc 4,7:1) et titres orange sur blanc */
+  --color-orange-clair: #f2a060; /* Accents sur fond bleu (5,5:1) */
+  --color-bleu-clair: #cfe0ee; /* Texte secondaire sur fond bleu, encadrés d'info */
+  --color-creme: #f6f1ea; /* Fond des cartes et encadrés */
+  --color-texte: #2a2a2a; /* Texte courant */
+  --color-gris: #4a5864; /* Légendes, mentions, sources (7,3:1 sur blanc) */
+  --color-blanc: #ffffff;
+  --color-fond: #fbfaf8; /* Fond de page */
+  --color-ligne: #e4ddd2; /* Bordures, séparateurs */
+
+  /* États (maquette 1) */
+  --color-alerte: #b3362a; /* Consignes de sécurité (6:1 sur blanc) */
+  --color-alerte-fond: #fbe9e6;
+  --color-ok: #2b7a57; /* « Posé chez moi » (5,2:1) */
+  --color-ok-fond: #e3f1ea;
+
+  /* Rayons */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Tailles de texte : 16 px minimum pour le texte courant (accessibilité) */
+  --text-xs: 0.8125rem; /* 13 px, mentions seulement */
+  --text-sm: 0.9375rem; /* 15 px */
+  --text-base: 1.0625rem; /* 17 px, texte courant */
+  --text-lg: 1.25rem; /* 20 px */
+  --text-xl: 1.5rem; /* 24 px, titres d'écran */
+  --text-2xl: 2rem; /* 32 px, gros chiffres */
+
+  /* Ombres discrètes */
+  --shadow-card: 0 1px 2px rgb(18 60 90 / 0.08), 0 4px 12px rgb(18 60 90 / 0.06);
+
+  /* Cible tactile minimale (48 px) */
+  --spacing-touch: 3rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-texte);
+    background: var(--color-fond);
+    -webkit-text-size-adjust: 100%;
+  }
+  html[lang='ar'] {
+    font-family: var(--font-arabic);
+  }
+  body {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: 1.5;
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "$comment": "Écogestes et aides (type EcoContent). Exemple partiel : lot F complète. Aucun chiffre d'économie sans source ADEME vérifiée (charte).",
+  "energyLabel": {
+    "intro": {
+      "fr": "Lire l'étiquette énergie",
+      "en": "Reading the energy label",
+      "ar": "قراءة ملصق الطاقة",
+      "tr": "Enerji etiketini okumak"
+    },
+    "classes": [
+      {
+        "class": "A",
+        "text": {
+          "fr": "Un frigo A consomme environ 2 fois moins qu'un frigo E."
+        }
+      }
+    ]
+  },
+  "topConsumers": [
+    {
+      "id": "chauffage",
+      "icon": "heater",
+      "title": {
+        "fr": "Chauffage électrique",
+        "en": "Electric heating",
+        "ar": "التدفئة الكهربائية",
+        "tr": "Elektrikli ısıtma"
+      },
+      "tip": {
+        "fr": "19 °C suffisent dans les pièces de vie."
+      }
+    },
+    {
+      "id": "chauffe-eau",
+      "icon": "boiler",
+      "title": {
+        "fr": "Chauffe-eau",
+        "en": "Water heater",
+        "ar": "سخّان الماء",
+        "tr": "Termosifon"
+      },
+      "tip": {
+        "fr": "Des douches de 5 minutes avec le sablier."
+      }
+    },
+    {
+      "id": "frigo",
+      "icon": "fridge",
+      "title": {
+        "fr": "Frigo plein de givre",
+        "en": "Frosted-up fridge",
+        "ar": "ثلاجة مليئة بالجليد",
+        "tr": "Buz tutmuş buzdolabı"
+      },
+      "tip": {
+        "fr": "Dégivrez dès qu'il y a plus de 3 mm de givre."
+      }
+    }
+  ],
+  "aids": [
+    {
+      "id": "cheque-energie",
+      "title": {
+        "fr": "Chèque Énergie",
+        "en": "Chèque Énergie",
+        "ar": "شيك الطاقة",
+        "tr": "Chèque Énergie"
+      },
+      "text": {
+        "fr": "De 48 € à 277 € par an",
+        "en": "€48 to €277 per year",
+        "ar": "من 48 إلى 277 يورو في السنة",
+        "tr": "Yılda 48 € ile 277 € arası"
+      },
+      "url": "https://chequeenergie.gouv.fr"
+    },
+    {
+      "id": "fsl",
+      "title": {
+        "fr": "FSL, factures impayées",
+        "en": "FSL, unpaid bills",
+        "ar": "صندوق التضامن للسكن",
+        "tr": "FSL, ödenmemiş faturalar"
+      },
+      "text": {
+        "fr": "Via le CCAS ou votre travailleur social",
+        "en": "Through the CCAS or your social worker",
+        "ar": "عبر المركز أو مساعدك الاجتماعي",
+        "tr": "CCAS veya sosyal çalışmacınız aracılığıyla"
+      },
+      "url": "https://www.service-public.fr"
+    },
+    {
+      "id": "france-renov",
+      "title": {
+        "fr": "France Rénov' et m2A",
+        "en": "France Rénov' et m2A",
+        "ar": "France Rénov' et m2A",
+        "tr": "France Rénov' et m2A"
+      },
+      "text": {
+        "fr": "Conseils gratuits sur le logement",
+        "en": "Free advice on your home",
+        "ar": "نصائح مجانية حول السكن",
+        "tr": "Konut için ücretsiz danışmanlık"
+      },
+      "url": "https://france-renov.gouv.fr"
+    }
+  ],
+  "tips": [
+    {
+      "id": "veille",
+      "icon": "plug",
+      "text": {
+        "fr": "Le soir, éteignez le bloc coupe-veille."
+      }
+    }
+  ]
+}
