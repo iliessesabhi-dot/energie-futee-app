@@ -23,5 +23,11 @@
     "next": "Équipement suivant",
     "backToKit": "Revenir à mon kit"
   },
-  "open": "Ouvrir la fiche"
+  "open": "Ouvrir la fiche",
+  "settings": "Changer la langue et le logement",
+  "survey": {
+    "title": "Votre avis à 3 mois",
+    "text": "Vous avez le kit depuis 3 mois ? Dites-nous ce qui a changé.",
+    "action": "Donner mon avis"
+  }
 }

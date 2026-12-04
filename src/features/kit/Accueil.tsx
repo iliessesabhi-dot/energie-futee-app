@@ -5,9 +5,9 @@ import { useNavigate } from 'react-router'
 import { storage } from '../../lib/storage'
 import { ROUTES } from '../../routes'
 import { HOUSING_SIZES, type HousingSize } from '../../types/domain'
-import { Button, Header, LanguagePicker, Screen } from '../../ui'
+import { Button, Header, LanguagePicker, Notice, Screen } from '../../ui'
 import { UiIcon } from './components/icons'
-import { readHousing } from './progress'
+import { readHousing, resetKit, useKitProgress } from './progress'
 import { usePartnerName } from './usePartnerName'
 
 /** Nombre de barres « pièces » dessinées à côté de chaque taille de logement */
@@ -18,6 +18,16 @@ export default function Accueil() {
   const navigate = useNavigate()
   const [housing, setHousing] = useState<HousingSize | null>(readHousing)
   const partner = usePartnerName()
+  const { installed } = useKitProgress()
+  const [returning] = useState(() => housing !== null || installed.length > 0)
+  const [reset, setReset] = useState<'idle' | 'ask' | 'done'>('idle')
+  const canReset = housing !== null || installed.length > 0
+
+  const doReset = () => {
+    resetKit()
+    setHousing(null)
+    setReset('done')
+  }
 
   const pick = (h: HousingSize) => {
     setHousing(h)
@@ -71,8 +81,32 @@ export default function Accueil() {
       </fieldset>
 
       <Button block onClick={() => navigate(ROUTES.kit)}>
-        {t('common:actions.start')}
+        {returning && reset !== 'done' ? t('continue') : t('common:actions.start')}
       </Button>
+
+      {reset === 'ask' ? (
+        <div
+          role="group"
+          aria-label={t('reset.action')}
+          className="space-y-2 rounded-md border-2 border-alerte bg-alerte-fond p-3"
+        >
+          <p className="font-semibold text-alerte">{t('reset.question')}</p>
+          <div className="grid grid-cols-2 gap-2">
+            <Button variant="secondary" onClick={() => setReset('idle')}>
+              {t('reset.cancel')}
+            </Button>
+            <Button onClick={doReset}>{t('reset.confirm')}</Button>
+          </div>
+        </div>
+      ) : reset === 'done' ? (
+        <Notice level="ok">{t('reset.done')}</Notice>
+      ) : (
+        canReset && (
+          <Button block variant="ghost" onClick={() => setReset('ask')}>
+            {t('reset.action')}
+          </Button>
+        )
+      )}
 
       <p className="flex items-start gap-2 text-sm text-gris">
         <UiIcon name="lock" className="mt-0.5 size-4 shrink-0" />

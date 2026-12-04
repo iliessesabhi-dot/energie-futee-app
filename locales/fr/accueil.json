@@ -10,5 +10,13 @@
     "t2_t3Hint": "2 à 3 pièces",
     "t4_plus": "T4 et plus",
     "t4_plusHint": "4 pièces ou plus"
+  },
+  "continue": "Revenir à mon kit",
+  "reset": {
+    "action": "Tout recommencer",
+    "question": "Effacer le logement et les équipements cochés ?",
+    "confirm": "Oui, tout effacer",
+    "cancel": "Annuler",
+    "done": "C'est effacé. Vous pouvez recommencer."
   }
 }

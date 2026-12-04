@@ -64,6 +64,14 @@ export function writeProgress(next: KitProgress) {
   listeners.forEach((l) => l())
 }
 
+/** Tout recommencer : efface le logement et les équipements cochés (la langue et le partenaire restent). */
+export function resetKit() {
+  storage.remove('housing')
+  storage.remove('kitProgress')
+  cache = {}
+  listeners.forEach((l) => l())
+}
+
 /** Vide le cache (tests). */
 export function resetProgressCache() {
   cache = null
