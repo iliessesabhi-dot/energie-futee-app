@@ -1,16 +1,61 @@
 {
-  "$comment": "Arbre de dépannage par boutons (type FaqContent). Exemple complet : robinet. Les autres branches : lot F, depuis la FAQ annexe 01. Les id servent au compteur anonyme faq_views : ne jamais renommer un id publié.",
+  "$comment": "Arbre de dépannage par boutons (type FaqContent), depuis la FAQ annexe 01 (Q1 à Q30). Un point d'entrée par équipement, plus logement, factures et application. Les id servent au compteur anonyme faq_views : ne jamais renommer un id publié. Traductions par Claude, relecture native à prévoir.",
   "entries": [
+    {
+      "id": "ampoule",
+      "label": {
+        "fr": "Ampoule",
+        "en": "Bulb",
+        "ar": "المصباح",
+        "tr": "Ampul",
+        "sq": "Llamba",
+        "de": "Glühbirne",
+        "ro": "Bec"
+      },
+      "icon": "bulb",
+      "start": "ampoule.menu"
+    },
+    {
+      "id": "coupe-veille",
+      "label": {
+        "fr": "Bloc de prises",
+        "en": "Power strip",
+        "ar": "المقبس المتعدد",
+        "tr": "Çoklu priz",
+        "sq": "Zgjatuesi",
+        "de": "Steckdosenleiste",
+        "ro": "Prelungitor"
+      },
+      "icon": "plug",
+      "start": "coupe-veille.menu"
+    },
     {
       "id": "robinet",
       "label": {
         "fr": "Robinet",
         "en": "Tap",
         "ar": "الحنفية",
-        "tr": "Musluk"
+        "tr": "Musluk",
+        "sq": "Rubineti",
+        "de": "Wasserhahn",
+        "ro": "Robinet"
       },
       "icon": "tap",
-      "start": "robinet.fuite"
+      "start": "robinet.menu"
+    },
+    {
+      "id": "joint",
+      "label": {
+        "fr": "Fenêtre",
+        "en": "Window",
+        "ar": "النافذة",
+        "tr": "Pencere",
+        "sq": "Dritarja",
+        "de": "Fenster",
+        "ro": "Fereastră"
+      },
+      "icon": "window",
+      "start": "joint.menu"
     },
     {
       "id": "bas-de-porte",
@@ -18,24 +63,392 @@
         "fr": "Bas de porte",
         "en": "Door",
         "ar": "الباب",
-        "tr": "Kapı"
+        "tr": "Kapı",
+        "sq": "Dera",
+        "de": "Tür",
+        "ro": "Ușă"
       },
       "icon": "door",
-      "start": "bas-de-porte.decolle"
+      "start": "bas-de-porte.menu"
     },
     {
-      "id": "ampoule",
+      "id": "thermometre",
       "label": {
-        "fr": "Ampoule",
-        "en": "Bulb",
-        "ar": "المصباح",
-        "tr": "Ampul"
+        "fr": "Thermomètre",
+        "en": "Thermometer",
+        "ar": "مقياس الحرارة",
+        "tr": "Termometre",
+        "sq": "Termometri",
+        "de": "Thermometer",
+        "ro": "Termometru"
       },
-      "icon": "bulb",
-      "start": "ampoule.recyclage"
+      "icon": "thermometer",
+      "start": "thermometre.menu"
+    },
+    {
+      "id": "sablier",
+      "label": {
+        "fr": "Sablier",
+        "en": "Shower timer",
+        "ar": "الساعة الرملية",
+        "tr": "Kum saati",
+        "sq": "Ora e rërës",
+        "de": "Sanduhr",
+        "ro": "Clepsidră"
+      },
+      "icon": "hourglass",
+      "start": "sablier.menu"
+    },
+    {
+      "id": "logement",
+      "label": {
+        "fr": "Sécurité et logement",
+        "en": "Safety and home",
+        "ar": "السلامة والسكن",
+        "tr": "Güvenlik ve konut",
+        "sq": "Siguria dhe banesa",
+        "de": "Sicherheit und Wohnung",
+        "ro": "Siguranță și locuință"
+      },
+      "icon": "shield",
+      "start": "logement.menu"
+    },
+    {
+      "id": "factures",
+      "label": {
+        "fr": "Factures et aides",
+        "en": "Bills and support",
+        "ar": "الفواتير والمساعدات",
+        "tr": "Faturalar ve yardımlar",
+        "sq": "Faturat dhe ndihmat",
+        "de": "Rechnungen und Hilfen",
+        "ro": "Facturi și ajutoare"
+      },
+      "icon": "euro",
+      "start": "factures.menu"
+    },
+    {
+      "id": "appli",
+      "label": {
+        "fr": "L'application",
+        "en": "The app",
+        "ar": "التطبيق",
+        "tr": "Uygulama",
+        "sq": "Aplikacioni",
+        "de": "Die App",
+        "ro": "Aplicația"
+      },
+      "icon": "phone",
+      "start": "appli.menu"
     }
   ],
   "nodes": [
+    {
+      "id": "ampoule.menu",
+      "kind": "question",
+      "equipment": "ampoule",
+      "text": {
+        "fr": "Quelle est votre question ?",
+        "en": "What is your question?",
+        "ar": "ما هو سؤالك؟",
+        "tr": "Sorunuz nedir?",
+        "sq": "Cila është pyetja juaj?",
+        "de": "Was ist Ihre Frage?",
+        "ro": "Care este întrebarea dumneavoastră?"
+      },
+      "choices": [
+        {
+          "label": {
+            "fr": "Où mettre l'ampoule ?",
+            "en": "Where should I put the bulb?",
+            "ar": "أين أضع المصباح؟",
+            "tr": "Ampulü nereye takmalıyım?",
+            "sq": "Ku ta vendos llambën?",
+            "de": "Wo setze ich die Lampe ein?",
+            "ro": "Unde pun becul?"
+          },
+          "next": "ampoule.piece"
+        },
+        {
+          "label": {
+            "fr": "Elle ne rentre pas dans ma lampe",
+            "en": "It does not fit my lamp",
+            "ar": "لا يدخل في مصباحي",
+            "tr": "Lambama uymuyor",
+            "sq": "Nuk futet në llambën time",
+            "de": "Sie passt nicht in meine Lampe",
+            "ro": "Nu intră în lampa mea"
+          },
+          "next": "ampoule.culot"
+        },
+        {
+          "label": {
+            "fr": "Que faire de l'ancienne ampoule ?",
+            "en": "What do I do with the old bulb?",
+            "ar": "ماذا أفعل بالمصباح القديم؟",
+            "tr": "Eski ampulü ne yapmalıyım?",
+            "sq": "Çfarë të bëj me llambën e vjetër?",
+            "de": "Wohin mit der alten Lampe?",
+            "ro": "Ce fac cu becul vechi?"
+          },
+          "next": "ampoule.recyclage"
+        }
+      ]
+    },
+    {
+      "id": "ampoule.piece",
+      "kind": "answer",
+      "equipment": "ampoule",
+      "title": {
+        "fr": "Dans la pièce la plus éclairée",
+        "en": "In the room lit the longest",
+        "ar": "في الغرفة الأكثر إضاءة",
+        "tr": "En uzun süre ışığı yanan odaya",
+        "sq": "Në dhomën me më shumë dritë ndezur",
+        "de": "Im Raum, wo das Licht am längsten brennt",
+        "ro": "În camera cea mai luminată"
+      },
+      "text": {
+        "fr": "Mettez-la là où la lumière reste allumée le plus longtemps. Souvent, c'est le salon ou la cuisine. C'est là qu'elle fait le plus d'économies.",
+        "en": "Put it where the light stays on the longest. Often the living room or the kitchen. That is where it saves the most.",
+        "ar": "ضعه حيث يبقى الضوء مضاءً أطول وقت. غالبًا في الصالون أو المطبخ. هناك يوفّر أكثر.",
+        "tr": "Işığın en uzun süre yandığı yere takın. Genelde salon ya da mutfaktır. En çok tasarrufu orada sağlar.",
+        "sq": "Vendoseni aty ku drita qëndron ndezur më gjatë. Shpesh në dhomën e ndenjes ose në kuzhinë. Aty kursen më shumë.",
+        "de": "Setzen Sie sie dort ein, wo das Licht am längsten an ist. Oft im Wohnzimmer oder in der Küche. Dort spart sie am meisten.",
+        "ro": "Puneți-l acolo unde lumina stă aprinsă cel mai mult. De obicei în sufragerie sau în bucătărie. Acolo economisește cel mai mult."
+      }
+    },
+    {
+      "id": "ampoule.culot",
+      "kind": "answer",
+      "equipment": "ampoule",
+      "title": {
+        "fr": "Vérifiez le culot",
+        "en": "Check the base",
+        "ar": "تحقّق من القاعدة",
+        "tr": "Duyu kontrol edin",
+        "sq": "Kontrolloni bazën",
+        "de": "Prüfen Sie den Sockel",
+        "ro": "Verificați soclul"
+      },
+      "text": {
+        "fr": "L'ampoule a un gros culot à visser (E27). Elle ne va pas sur un petit culot (E14) ni sur deux broches (B22). Essayez le plafonnier ou une autre lampe.",
+        "en": "The bulb has a large screw base (E27). It does not fit a small base (E14) or a two-pin base (B22). Try the ceiling light or another lamp.",
+        "ar": "للمصباح قاعدة كبيرة تُربط بالتدوير (E27). لا يناسب القاعدة الصغيرة (E14) ولا القاعدة ذات المسمارين (B22). جرّبه في مصباح السقف أو في مصباح آخر.",
+        "tr": "Ampulün büyük vidalı bir duyu var (E27). Küçük duya (E14) veya iki pimli duya (B22) uymaz. Tavan lambasında ya da başka bir lambada deneyin.",
+        "sq": "Llamba ka bazë të madhe me vidë (E27). Nuk futet në bazë të vogël (E14) as në bazë me dy kunja (B22). Provojeni te llamba e tavanit ose te një llambë tjetër.",
+        "de": "Die Lampe hat einen großen Schraubsockel (E27). Sie passt nicht in einen kleinen Sockel (E14) oder einen Bajonettsockel (B22). Versuchen Sie die Deckenlampe oder eine andere Leuchte.",
+        "ro": "Becul are soclu mare cu filet (E27). Nu se potrivește la soclu mic (E14) sau cu doi pini (B22). Încercați la lustră sau la altă lampă."
+      }
+    },
+    {
+      "id": "ampoule.recyclage",
+      "kind": "answer",
+      "equipment": "ampoule",
+      "title": {
+        "fr": "Que faire de mon ancienne ampoule ?",
+        "en": "What do I do with my old bulb?",
+        "ar": "ماذا أفعل بمصباحي القديم؟",
+        "tr": "Eski ampulümü ne yapmalıyım?",
+        "sq": "Çfarë të bëj me llambën e vjetër?",
+        "de": "Wohin mit meiner alten Lampe?",
+        "ro": "Ce fac cu becul meu vechi?"
+      },
+      "text": {
+        "fr": "Ne la jetez pas à la poubelle. Déposez-la dans le bac de collecte de votre supermarché. Si elle marche encore, gardez-la en secours.",
+        "en": "Do not put it in the bin. Drop it in the collection box at your supermarket. If it still works, keep it as a spare.",
+        "ar": "لا ترمه في القمامة. ضعه في صندوق الجمع في السوبرماركت. إذا كان لا يزال يعمل، احتفظ به احتياطًا.",
+        "tr": "Çöpe atmayın. Süpermarketteki toplama kutusuna bırakın. Hâlâ çalışıyorsa yedek olarak saklayın.",
+        "sq": "Mos e hidhni në plehra. Lëreni në kutinë e grumbullimit në supermarket. Nëse punon ende, mbajeni si rezervë.",
+        "de": "Werfen Sie sie nicht in den Müll. Geben Sie sie in die Sammelbox im Supermarkt. Wenn sie noch geht, behalten Sie sie als Ersatz.",
+        "ro": "Nu-l aruncați la gunoi. Duceți-l la cutia de colectare din supermarket. Dacă mai merge, păstrați-l de rezervă."
+      }
+    },
+    {
+      "id": "coupe-veille.menu",
+      "kind": "question",
+      "equipment": "coupe-veille",
+      "text": {
+        "fr": "Quelle est votre question ?",
+        "en": "What is your question?",
+        "ar": "ما هو سؤالك؟",
+        "tr": "Sorunuz nedir?",
+        "sq": "Cila është pyetja juaj?",
+        "de": "Was ist Ihre Frage?",
+        "ro": "Care este întrebarea dumneavoastră?"
+      },
+      "choices": [
+        {
+          "label": {
+            "fr": "À quoi sert le bouton rouge ?",
+            "en": "What is the red button for?",
+            "ar": "ما فائدة الزر الأحمر؟",
+            "tr": "Kırmızı düğme ne işe yarar?",
+            "sq": "Për çfarë shërben butoni i kuq?",
+            "de": "Wozu dient der rote Knopf?",
+            "ro": "La ce folosește butonul roșu?"
+          },
+          "next": "coupe-veille.bouton"
+        },
+        {
+          "label": {
+            "fr": "Puis-je brancher un radiateur ?",
+            "en": "Can I plug in a heater?",
+            "ar": "هل يمكنني توصيل مدفأة؟",
+            "tr": "Soba takabilir miyim?",
+            "sq": "A mund të lidh një ngrohës?",
+            "de": "Darf ich ein Heizgerät anschließen?",
+            "ro": "Pot conecta un calorifer?"
+          },
+          "next": "coupe-veille.chauffage"
+        },
+        {
+          "label": {
+            "fr": "Ça sent le chaud ou le brûlé",
+            "en": "It smells hot or burnt",
+            "ar": "توجد رائحة حرارة أو احتراق",
+            "tr": "Sıcak ya da yanık kokusu var",
+            "sq": "Ka erë të nxehtë ose djegieje",
+            "de": "Es riecht heiß oder verbrannt",
+            "ro": "Miroase a cald sau a ars"
+          },
+          "next": "securite.brule"
+        }
+      ]
+    },
+    {
+      "id": "coupe-veille.bouton",
+      "kind": "answer",
+      "equipment": "coupe-veille",
+      "title": {
+        "fr": "Il coupe les veilles",
+        "en": "It cuts standby power",
+        "ar": "يقطع وضع الاستعداد",
+        "tr": "Bekleme modunu keser",
+        "sq": "Fik gjendjen në pritje",
+        "de": "Er schaltet den Standby aus",
+        "ro": "Oprește modul de așteptare"
+      },
+      "text": {
+        "fr": "Un appui éteint la télé, la box et la console d'un coup. Faites-le la nuit ou quand vous sortez. Les veilles consomment pour rien.",
+        "en": "One press switches off the TV, the internet box and the console at once. Do it at night or when you go out. Standby uses power for nothing.",
+        "ar": "ضغطة واحدة تطفئ التلفاز وجهاز الإنترنت وجهاز الألعاب معًا. افعل ذلك في الليل أو عند الخروج. وضع الاستعداد يستهلك بلا فائدة.",
+        "tr": "Tek basış televizyonu, modemi ve konsolu birden kapatır. Gece ya da dışarı çıkarken yapın. Bekleme modu boşuna elektrik harcar.",
+        "sq": "Një shtypje fik njëherësh televizorin, modemin dhe konsolën. Bëjeni natën ose kur dilni. Gjendja në pritje harxhon kot.",
+        "de": "Ein Druck schaltet Fernseher, Router und Konsole auf einmal aus. Machen Sie das nachts oder wenn Sie weggehen. Standby verbraucht Strom für nichts.",
+        "ro": "O apăsare oprește deodată televizorul, routerul și consola. Faceți asta noaptea sau când plecați. Modul de așteptare consumă degeaba."
+      }
+    },
+    {
+      "id": "coupe-veille.chauffage",
+      "kind": "answer",
+      "equipment": "coupe-veille",
+      "level": "alert",
+      "title": {
+        "fr": "Non, jamais !",
+        "en": "No, never!",
+        "ar": "لا، أبدًا!",
+        "tr": "Hayır, asla!",
+        "sq": "Jo, kurrë!",
+        "de": "Nein, niemals!",
+        "ro": "Nu, niciodată!"
+      },
+      "text": {
+        "fr": "Radiateur, bouilloire, fer à repasser, four : ils sont trop puissants. Le bloc peut fondre et prendre feu. Branchez-les toujours directement au mur.",
+        "en": "Heater, kettle, iron, oven: they are too powerful. The strip can melt and catch fire. Always plug them straight into the wall.",
+        "ar": "المدفأة والغلاية والمكواة والفرن أجهزة قوية جدًا. قد يذوب المقبس ويشتعل. وصّلها دائمًا بمقبس الحائط مباشرة.",
+        "tr": "Soba, su ısıtıcısı, ütü, fırın: bunlar çok güçlüdür. Priz eriyip yanabilir. Onları her zaman doğrudan duvara takın.",
+        "sq": "Ngrohësi, çajniku, hekuri, furra: janë shumë të fuqishëm. Zgjatuesi mund të shkrihet dhe të marrë zjarr. Lidhini gjithmonë direkt në mur.",
+        "de": "Heizgerät, Wasserkocher, Bügeleisen, Backofen: Sie sind zu stark. Die Leiste kann schmelzen und brennen. Stecken Sie sie immer direkt in die Wand.",
+        "ro": "Calorifer, fierbător, fier de călcat, cuptor: sunt prea puternice. Prelungitorul se poate topi și poate lua foc. Conectați-le mereu direct în perete."
+      }
+    },
+    {
+      "id": "securite.brule",
+      "kind": "answer",
+      "level": "alert",
+      "title": {
+        "fr": "Débranchez tout de suite",
+        "en": "Unplug it right away",
+        "ar": "افصل الكهرباء فورًا",
+        "tr": "Hemen fişi çekin",
+        "sq": "Hiqeni nga priza menjëherë",
+        "de": "Sofort den Stecker ziehen",
+        "ro": "Scoateți imediat din priză"
+      },
+      "text": {
+        "fr": "Débranchez le bloc de la prise murale. N'utilisez plus l'appareil branché dessus. Si la prise murale est abîmée, prévenez votre bailleur ou un électricien.",
+        "en": "Unplug the strip from the wall socket. Stop using the device plugged into it. If the wall socket is damaged, tell your landlord or an electrician.",
+        "ar": "افصل المقبس المتعدد عن مقبس الحائط. توقّف عن استعمال الجهاز الموصول به. إذا كان مقبس الحائط تالفًا، أخبر المؤجّر أو كهربائيًا.",
+        "tr": "Çoklu prizi duvardan çekin. Ona takılı cihazı artık kullanmayın. Duvar prizi hasarlıysa ev sahibinize ya da bir elektrikçiye haber verin.",
+        "sq": "Hiqeni zgjatuesin nga priza e murit. Mos e përdorni më pajisjen e lidhur aty. Nëse priza e murit është e dëmtuar, njoftoni pronarin ose një elektricist.",
+        "de": "Ziehen Sie die Leiste aus der Wandsteckdose. Benutzen Sie das angeschlossene Gerät nicht mehr. Ist die Wandsteckdose beschädigt, sagen Sie es dem Vermieter oder einem Elektriker.",
+        "ro": "Scoateți prelungitorul din priza de perete. Nu mai folosiți aparatul conectat la el. Dacă priza de perete e deteriorată, anunțați proprietarul sau un electrician."
+      }
+    },
+    {
+      "id": "robinet.menu",
+      "kind": "question",
+      "equipment": "robinet",
+      "text": {
+        "fr": "Quelle est votre question ?",
+        "en": "What is your question?",
+        "ar": "ما هو سؤالك؟",
+        "tr": "Sorunuz nedir?",
+        "sq": "Cila është pyetja juaj?",
+        "de": "Was ist Ihre Frage?",
+        "ro": "Care este întrebarea dumneavoastră?"
+      },
+      "choices": [
+        {
+          "label": {
+            "fr": "Comment le poser ?",
+            "en": "How do I fit it?",
+            "ar": "كيف أركّبه؟",
+            "tr": "Nasıl takılır?",
+            "sq": "Si ta vendos?",
+            "de": "Wie baue ich es ein?",
+            "ro": "Cum îl montez?"
+          },
+          "next": "robinet.pose"
+        },
+        {
+          "label": {
+            "fr": "Mon aérateur fuit ou ne rentre pas",
+            "en": "My aerator leaks or does not fit",
+            "ar": "المُهوّي يسرّب أو لا يدخل",
+            "tr": "Perlatörüm sızdırıyor ya da girmiyor",
+            "sq": "Ajruesi rrjedh ose nuk futet",
+            "de": "Mein Strahlregler tropft oder passt nicht",
+            "ro": "Aeratorul curge sau nu intră"
+          },
+          "next": "robinet.fuite"
+        }
+      ]
+    },
+    {
+      "id": "robinet.pose",
+      "kind": "answer",
+      "equipment": "robinet",
+      "title": {
+        "fr": "Poser l'aérateur",
+        "en": "Fitting the aerator",
+        "ar": "تركيب المُهوّي",
+        "tr": "Perlatörü takmak",
+        "sq": "Vendosja e ajruesit",
+        "de": "Den Strahlregler einbauen",
+        "ro": "Montarea aeratorului"
+      },
+      "text": {
+        "fr": "Dévissez à la main le bout du robinet. Un chiffon sec aide si ça glisse. Retirez l'ancien joint. Mettez l'aérateur avec le bon joint. Revissez à la main, sans pince.",
+        "en": "Unscrew the end of the tap by hand. A dry cloth helps if it slips. Remove the old seal. Put in the aerator with the right seal. Screw it back by hand, no pliers.",
+        "ar": "فُكّ طرف الحنفية باليد. استعمل قطعة قماش جافة إذا انزلقت يدك. انزع الحلقة القديمة. ضع المُهوّي مع الحلقة المناسبة. أعد الربط باليد دون كمّاشة.",
+        "tr": "Musluğun ucunu elle sökün. Kayıyorsa kuru bir bez yardımcı olur. Eski contayı çıkarın. Perlatörü doğru contayla takın. Pense kullanmadan elle sıkın.",
+        "sq": "Zhvidhosni me dorë majën e rubinetit. Një leckë e thatë ndihmon nëse rrëshqet. Hiqni guarnicionin e vjetër. Vendosni ajruesin me guarnicionin e duhur. Vidhoseni me dorë, pa pinca.",
+        "de": "Drehen Sie die Spitze des Hahns von Hand ab. Ein trockenes Tuch hilft, wenn es rutscht. Nehmen Sie die alte Dichtung heraus. Setzen Sie den Strahlregler mit der passenden Dichtung ein. Von Hand festdrehen, ohne Zange.",
+        "ro": "Deșurubați cu mâna capătul robinetului. O cârpă uscată ajută dacă alunecă. Scoateți garnitura veche. Puneți aeratorul cu garnitura potrivită. Înșurubați la loc cu mâna, fără clește."
+      }
+    },
     {
       "id": "robinet.fuite",
       "kind": "question",
@@ -44,7 +457,10 @@
         "fr": "Où se trouve le problème ?",
         "en": "Where is the problem?",
         "ar": "أين المشكلة؟",
-        "tr": "Sorun nerede?"
+        "tr": "Sorun nerede?",
+        "sq": "Ku është problemi?",
+        "de": "Wo liegt das Problem?",
+        "ro": "Unde este problema?"
       },
       "choices": [
         {
@@ -52,7 +468,10 @@
             "fr": "L'eau gicle sur les côtés",
             "en": "Water sprays out the sides",
             "ar": "الماء يرشّ من الجوانب",
-            "tr": "Su yanlardan fışkırıyor"
+            "tr": "Su yanlardan fışkırıyor",
+            "sq": "Uji spërkat anash",
+            "de": "Wasser spritzt seitlich heraus",
+            "ro": "Apa țâșnește pe lateral"
           },
           "next": "robinet.fuite.joint"
         },
@@ -61,7 +480,10 @@
             "fr": "Il ne se visse pas",
             "en": "It does not screw on",
             "ar": "لا ينغلق بالبرغي",
-            "tr": "Vidalanmıyor"
+            "tr": "Vidalanmıyor",
+            "sq": "Nuk vidhoset",
+            "de": "Es lässt sich nicht aufschrauben",
+            "ro": "Nu se înșurubează"
           },
           "next": "robinet.fuite.bague"
         },
@@ -70,7 +492,10 @@
             "fr": "Le jet est trop faible",
             "en": "The flow is too weak",
             "ar": "تدفق الماء ضعيف جدًا",
-            "tr": "Su akışı çok zayıf"
+            "tr": "Su akışı çok zayıf",
+            "sq": "Rrjedha është shumë e dobët",
+            "de": "Der Strahl ist zu schwach",
+            "ro": "Jetul e prea slab"
           },
           "next": "robinet.fuite.debit"
         }
@@ -84,13 +509,19 @@
         "fr": "Le joint est mal placé.",
         "en": "The seal is badly placed.",
         "ar": "الحلقة في غير مكانها.",
-        "tr": "Conta yanlış yerleşmiş."
+        "tr": "Conta yanlış yerleşmiş.",
+        "sq": "Guarnicioni nuk është vendosur mirë.",
+        "de": "Die Dichtung sitzt falsch.",
+        "ro": "Garnitura nu e pusă bine."
       },
       "text": {
         "fr": "Dévissez et vérifiez que le joint en caoutchouc est bien à plat. Si ça fuit encore, essayez le 2e joint de la pochette.",
         "en": "Unscrew it and check the rubber seal lies flat. If it still leaks, try the second seal in the bag.",
         "ar": "فُكّ المُهوّي وتأكد أن الحلقة المطاطية مسطّحة. إذا استمر التسرّب، جرّب الحلقة الثانية في الكيس.",
-        "tr": "Sökün ve lastik contanın düz durduğunu kontrol edin. Hâlâ sızdırıyorsa poşetteki ikinci contayı deneyin."
+        "tr": "Sökün ve lastik contanın düz durduğunu kontrol edin. Hâlâ sızdırıyorsa poşetteki ikinci contayı deneyin.",
+        "sq": "Zhvidhoseni dhe shikoni që guarnicioni prej gome të jetë i sheshtë. Nëse rrjedh ende, provoni guarnicionin e dytë në qese.",
+        "de": "Abschrauben und prüfen, ob die Gummidichtung flach liegt. Tropft es noch, nehmen Sie die zweite Dichtung aus dem Beutel.",
+        "ro": "Deșurubați și verificați că garnitura de cauciuc stă drept. Dacă tot curge, încercați a doua garnitură din pungă."
       }
     },
     {
@@ -101,13 +532,19 @@
         "fr": "Mâle ou femelle ?",
         "en": "Male or female?",
         "ar": "ذكر أم أنثى؟",
-        "tr": "Erkek mi dişi mi?"
+        "tr": "Erkek mi dişi mi?",
+        "sq": "Mashkull apo femër?",
+        "de": "Außen- oder Innengewinde?",
+        "ro": "Filet exterior sau interior?"
       },
       "text": {
         "fr": "Filetage à l'extérieur du robinet : prenez la bague femelle. Filetage à l'intérieur : la bague mâle. Vissez à la main, sans pince.",
         "en": "Thread on the outside of the tap: use the female ring. Thread on the inside: the male ring. Screw by hand, no pliers.",
         "ar": "إذا كان اللولب خارج الحنفية فاستعمل الحلقة الأنثى، وإذا كان داخلها فاستعمل الحلقة الذكر. اربط باليد دون كمّاشة.",
-        "tr": "Diş musluğun dışındaysa dişi halkayı, içindeyse erkek halkayı kullanın. Pense kullanmadan elle sıkın."
+        "tr": "Diş musluğun dışındaysa dişi halkayı, içindeyse erkek halkayı kullanın. Pense kullanmadan elle sıkın.",
+        "sq": "Filetë jashtë rubinetit: merrni unazën femër. Filetë brenda: unazën mashkull. Vidhosni me dorë, pa pinca.",
+        "de": "Gewinde außen am Hahn: Nehmen Sie den Ring mit Innengewinde. Gewinde innen: den Ring mit Außengewinde. Von Hand drehen, ohne Zange.",
+        "ro": "Filet pe exteriorul robinetului: luați inelul cu filet interior. Filet în interior: inelul cu filet exterior. Strângeți cu mâna, fără clește."
       }
     },
     {
@@ -118,35 +555,866 @@
         "fr": "C'est normal au début.",
         "en": "That is normal at first.",
         "ar": "هذا طبيعي في البداية.",
-        "tr": "Başta bu normal."
+        "tr": "Başta bu normal.",
+        "sq": "Në fillim është normale.",
+        "de": "Am Anfang ist das normal.",
+        "ro": "La început e normal."
       },
       "text": {
-        "fr": "Le mousseur mélange de l'air à l'eau : le jet reste confortable avec 30 à 50 % d'eau en moins.",
+        "fr": "L'aérateur mélange de l'air à l'eau : le jet reste confortable avec 30 à 50 % d'eau en moins.",
         "en": "The aerator mixes air with the water: the flow stays comfortable with 30 to 50 % less water.",
         "ar": "المُهوّي يخلط الهواء بالماء: يبقى التدفق مريحًا مع ماء أقل بنسبة 30 إلى 50 ٪.",
-        "tr": "Perlatör suya hava karıştırır: akış rahat kalır, %30 ile %50 daha az su harcanır."
+        "tr": "Perlatör suya hava karıştırır: akış rahat kalır, %30 ile %50 daha az su harcanır.",
+        "sq": "Ajruesi përzien ajër me ujin: rrjedha mbetet e rehatshme me 30 deri 50 % më pak ujë.",
+        "de": "Der Strahlregler mischt Luft ins Wasser: Der Strahl bleibt angenehm, mit 30 bis 50 % weniger Wasser.",
+        "ro": "Aeratorul amestecă aer cu apa: jetul rămâne confortabil, cu 30 până la 50 % mai puțină apă."
       }
+    },
+    {
+      "id": "joint.menu",
+      "kind": "question",
+      "equipment": "joint",
+      "text": {
+        "fr": "Quelle est votre question ?",
+        "en": "What is your question?",
+        "ar": "ما هو سؤالك؟",
+        "tr": "Sorunuz nedir?",
+        "sq": "Cila është pyetja juaj?",
+        "de": "Was ist Ihre Frage?",
+        "ro": "Care este întrebarea dumneavoastră?"
+      },
+      "choices": [
+        {
+          "label": {
+            "fr": "Où coller le joint ?",
+            "en": "Where do I stick the seal?",
+            "ar": "أين ألصق الشريط؟",
+            "tr": "Contayı nereye yapıştırmalıyım?",
+            "sq": "Ku ta ngjis shiritin?",
+            "de": "Wo klebe ich das Dichtband hin?",
+            "ro": "Unde lipesc garnitura?"
+          },
+          "next": "joint.ou"
+        },
+        {
+          "label": {
+            "fr": "La fenêtre ferme mal",
+            "en": "The window is hard to close",
+            "ar": "النافذة تنغلق بصعوبة",
+            "tr": "Pencere zor kapanıyor",
+            "sq": "Dritarja mbyllet me vështirësi",
+            "de": "Das Fenster schließt schwer",
+            "ro": "Fereastra se închide greu"
+          },
+          "next": "joint.ferme"
+        },
+        {
+          "label": {
+            "fr": "Et sur la grille d'aération ?",
+            "en": "What about the air vent?",
+            "ar": "وعلى فتحة التهوية؟",
+            "tr": "Havalandırma ızgarasına olur mu?",
+            "sq": "Po mbi grilën e ajrimit?",
+            "de": "Und auf das Lüftungsgitter?",
+            "ro": "Și pe grila de aerisire?"
+          },
+          "next": "joint.aeration"
+        }
+      ]
+    },
+    {
+      "id": "joint.ou",
+      "kind": "answer",
+      "equipment": "joint",
+      "title": {
+        "fr": "Sur le cadre fixe",
+        "en": "On the fixed frame",
+        "ar": "على الإطار الثابت",
+        "tr": "Sabit kasaya",
+        "sq": "Mbi kornizën fikse",
+        "de": "Auf den festen Rahmen",
+        "ro": "Pe rama fixă"
+      },
+      "text": {
+        "fr": "Collez-le sur le cadre qui ne bouge pas, côté intérieur. Là où la fenêtre ou la porte vient s'appuyer. Là où vous sentez l'air froid.",
+        "en": "Stick it on the frame that does not move, on the inside. Where the window or door presses when closed. Where you feel cold air.",
+        "ar": "ألصقه على الإطار الذي لا يتحرك، من الداخل. حيث تستند النافذة أو الباب عند الإغلاق. حيث تشعر بالهواء البارد.",
+        "tr": "Hareket etmeyen kasaya, iç tarafa yapıştırın. Pencerenin ya da kapının kapanınca dayandığı yere. Soğuk havayı hissettiğiniz yere.",
+        "sq": "Ngjiteni mbi kornizën që nuk lëviz, nga brenda. Aty ku mbështetet dritarja ose dera. Aty ku ndjeni ajër të ftohtë.",
+        "de": "Kleben Sie es auf den Rahmen, der sich nicht bewegt, innen. Dort, wo Fenster oder Tür anliegt. Dort, wo Sie kalte Luft spüren.",
+        "ro": "Lipiți-o pe rama care nu se mișcă, pe interior. Acolo unde se sprijină fereastra sau ușa. Acolo unde simțiți aer rece."
+      }
+    },
+    {
+      "id": "joint.ferme",
+      "kind": "answer",
+      "equipment": "joint",
+      "title": {
+        "fr": "C'est normal au début",
+        "en": "That is normal at first",
+        "ar": "هذا طبيعي في البداية",
+        "tr": "Başta bu normal",
+        "sq": "Në fillim është normale",
+        "de": "Am Anfang ist das normal",
+        "ro": "La început e normal"
+      },
+      "text": {
+        "fr": "La mousse neuve s'écrase après quelques fermetures. Si la poignée force trop, décollez le joint. Recollez-le un peu plus vers l'extérieur.",
+        "en": "New foam flattens after a few closings. If the handle is too stiff, peel off the seal. Stick it again a little further out.",
+        "ar": "الإسفنج الجديد ينضغط بعد عدة إغلاقات. إذا كان المقبض صعبًا جدًا، انزع الشريط. ألصقه من جديد أبعد قليلًا نحو الخارج.",
+        "tr": "Yeni köpük birkaç kapanıştan sonra ezilir. Kol çok zorlanıyorsa contayı sökün. Biraz daha dışa doğru yeniden yapıştırın.",
+        "sq": "Sfungjeri i ri shtypet pas disa mbylljesh. Nëse doreza fortësohet shumë, hiqeni shiritin. Ngjiteni përsëri pak më nga jashtë.",
+        "de": "Neuer Schaumstoff drückt sich nach ein paar Mal Schließen zusammen. Klemmt der Griff zu sehr, lösen Sie das Band. Kleben Sie es etwas weiter außen neu an.",
+        "ro": "Spuma nouă se tasează după câteva închideri. Dacă mânerul merge prea greu, dezlipiți garnitura. Lipiți-o din nou puțin mai spre exterior."
+      }
+    },
+    {
+      "id": "joint.aeration",
+      "kind": "answer",
+      "equipment": "joint",
+      "level": "alert",
+      "title": {
+        "fr": "Non, surtout pas !",
+        "en": "No, definitely not!",
+        "ar": "لا، أبدًا!",
+        "tr": "Hayır, kesinlikle olmaz!",
+        "sq": "Jo, në asnjë mënyrë!",
+        "de": "Nein, auf keinen Fall!",
+        "ro": "Nu, în niciun caz!"
+      },
+      "text": {
+        "fr": "Ne bouchez jamais une grille d'aération. L'air doit circuler contre l'humidité et la moisissure. Avec le gaz, c'est un danger de mort.",
+        "en": "Never block an air vent. Air must flow to stop damp and mould. With gas, it can kill.",
+        "ar": "لا تسدّ فتحة التهوية أبدًا. يجب أن يتحرك الهواء ضد الرطوبة والعفن. مع الغاز، الخطر قاتل.",
+        "tr": "Havalandırma ızgarasını asla kapatmayın. Nem ve küfe karşı hava dolaşmalı. Doğalgaz varsa ölümcül tehlikedir.",
+        "sq": "Mos e mbyllni kurrë grilën e ajrimit. Ajri duhet të qarkullojë kundër lagështisë dhe mykut. Me gaz, rreziku është vdekjeprurës.",
+        "de": "Kleben Sie nie ein Lüftungsgitter zu. Die Luft muss gegen Feuchtigkeit und Schimmel zirkulieren. Mit Gas besteht Lebensgefahr.",
+        "ro": "Nu astupați niciodată o grilă de aerisire. Aerul trebuie să circule contra umezelii și mucegaiului. Cu gaz, e pericol de moarte."
+      }
+    },
+    {
+      "id": "bas-de-porte.menu",
+      "kind": "question",
+      "equipment": "bas-de-porte",
+      "text": {
+        "fr": "Quelle est votre question ?",
+        "en": "What is your question?",
+        "ar": "ما هو سؤالك؟",
+        "tr": "Sorunuz nedir?",
+        "sq": "Cila është pyetja juaj?",
+        "de": "Was ist Ihre Frage?",
+        "ro": "Care este întrebarea dumneavoastră?"
+      },
+      "choices": [
+        {
+          "label": {
+            "fr": "Il ne colle pas ou se décolle",
+            "en": "It does not stick or comes off",
+            "ar": "لا يلتصق أو ينفصل",
+            "tr": "Yapışmıyor ya da kalkıyor",
+            "sq": "Nuk ngjitet ose shqitet",
+            "de": "Es klebt nicht oder löst sich",
+            "ro": "Nu se lipește sau se dezlipește"
+          },
+          "next": "bas-de-porte.decolle"
+        },
+        {
+          "label": {
+            "fr": "La bande est trop longue",
+            "en": "The strip is too long",
+            "ar": "الشريط طويل جدًا",
+            "tr": "Şerit çok uzun",
+            "sq": "Shiriti është shumë i gjatë",
+            "de": "Das Band ist zu lang",
+            "ro": "Banda e prea lungă"
+          },
+          "next": "bas-de-porte.longueur"
+        }
+      ]
     },
     {
       "id": "bas-de-porte.decolle",
       "kind": "answer",
       "equipment": "bas-de-porte",
       "title": {
-        "fr": "Mon bas de porte se décolle"
+        "fr": "Mon bas de porte se décolle",
+        "en": "My door strip is coming off",
+        "ar": "عازل الباب ينفصل",
+        "tr": "Kapı fitilim kalkıyor",
+        "sq": "Izoluesi i derës po shqitet",
+        "de": "Meine Türdichtung löst sich",
+        "ro": "Banda de la ușă se dezlipește"
       },
       "text": {
-        "fr": "Nettoyez la porte à l'alcool ménager. Laissez sécher. Recollez et appuyez 30 secondes."
+        "fr": "Nettoyez la porte à l'alcool ménager ou au vinaigre blanc. Laissez sécher 2 minutes. Recollez et appuyez fort 30 secondes.",
+        "en": "Clean the door with surgical spirit or white vinegar. Let it dry for 2 minutes. Stick it again and press hard for 30 seconds.",
+        "ar": "نظّف الباب بالكحول المنزلي أو بالخل الأبيض. اتركه يجف دقيقتين. ألصقه من جديد واضغط بقوة 30 ثانية.",
+        "tr": "Kapıyı temizlik alkolü ya da beyaz sirkeyle silin. 2 dakika kurumasını bekleyin. Yeniden yapıştırıp 30 saniye sıkıca bastırın.",
+        "sq": "Pastroni derën me alkool shtëpiak ose uthull të bardhë. Lëreni të thahet 2 minuta. Ngjiteni përsëri dhe shtypni fort 30 sekonda.",
+        "de": "Reinigen Sie die Tür mit Haushaltsalkohol oder Essig. 2 Minuten trocknen lassen. Neu ankleben und 30 Sekunden fest andrücken.",
+        "ro": "Curățați ușa cu alcool sau cu oțet alb. Lăsați să se usuce 2 minute. Lipiți din nou și apăsați tare 30 de secunde."
       }
     },
     {
-      "id": "ampoule.recyclage",
+      "id": "bas-de-porte.longueur",
       "kind": "answer",
-      "equipment": "ampoule",
+      "equipment": "bas-de-porte",
       "title": {
-        "fr": "Que faire de mon ancienne ampoule ?"
+        "fr": "Coupez avant de coller",
+        "en": "Cut before sticking",
+        "ar": "قُصّ قبل اللصق",
+        "tr": "Yapıştırmadan önce kesin",
+        "sq": "Prisni para se të ngjitni",
+        "de": "Vor dem Kleben zuschneiden",
+        "ro": "Tăiați înainte de lipire"
       },
       "text": {
-        "fr": "Ne la jetez pas à la poubelle. Déposez-la dans le bac de collecte de votre supermarché."
+        "fr": "La bande mesure 1 mètre. Mesurez la largeur de la porte. Coupez le surplus aux ciseaux. Retirez le film ensuite.",
+        "en": "The strip is 1 metre long. Measure the width of the door. Cut off the extra with scissors. Then peel off the film.",
+        "ar": "طول الشريط متر واحد. قِس عرض الباب. قصّ الزائد بالمقص. ثم انزع الغلاف.",
+        "tr": "Şerit 1 metredir. Kapının genişliğini ölçün. Fazlasını makasla kesin. Sonra filmi çıkarın.",
+        "sq": "Shiriti është 1 metër. Matni gjerësinë e derës. Prisni tepricën me gërshërë. Pastaj hiqni filmin.",
+        "de": "Das Band ist 1 Meter lang. Messen Sie die Breite der Tür. Schneiden Sie den Rest mit der Schere ab. Ziehen Sie danach die Folie ab.",
+        "ro": "Banda are 1 metru. Măsurați lățimea ușii. Tăiați ce e în plus cu foarfeca. Apoi scoateți folia."
+      }
+    },
+    {
+      "id": "thermometre.menu",
+      "kind": "question",
+      "equipment": "thermometre",
+      "text": {
+        "fr": "Quelle est votre question ?",
+        "en": "What is your question?",
+        "ar": "ما هو سؤالك؟",
+        "tr": "Sorunuz nedir?",
+        "sq": "Cila është pyetja juaj?",
+        "de": "Was ist Ihre Frage?",
+        "ro": "Care este întrebarea dumneavoastră?"
+      },
+      "choices": [
+        {
+          "label": {
+            "fr": "Où poser le thermomètre ?",
+            "en": "Where do I put the thermometer?",
+            "ar": "أين أضع مقياس الحرارة؟",
+            "tr": "Termometreyi nereye koymalıyım?",
+            "sq": "Ku ta vendos termometrin?",
+            "de": "Wo stelle ich das Thermometer hin?",
+            "ro": "Unde pun termometrul?"
+          },
+          "next": "thermometre.ou"
+        },
+        {
+          "label": {
+            "fr": "Quelle température choisir ?",
+            "en": "What temperature should I choose?",
+            "ar": "أي درجة حرارة أختار؟",
+            "tr": "Hangi sıcaklığı seçmeliyim?",
+            "sq": "Çfarë temperature të zgjedh?",
+            "de": "Welche Temperatur ist richtig?",
+            "ro": "Ce temperatură aleg?"
+          },
+          "next": "thermometre.temperature"
+        }
+      ]
+    },
+    {
+      "id": "thermometre.ou",
+      "kind": "answer",
+      "equipment": "thermometre",
+      "title": {
+        "fr": "Au milieu de la pièce",
+        "en": "In the middle of the room",
+        "ar": "في وسط الغرفة",
+        "tr": "Odanın ortasına",
+        "sq": "Në mes të dhomës",
+        "de": "In der Mitte des Raums",
+        "ro": "În mijlocul camerei"
+      },
+      "text": {
+        "fr": "Posez-le sur un meuble, à environ 1,50 m du sol. Jamais au-dessus d'un radiateur. Jamais près d'une fenêtre au soleil ou dans un courant d'air.",
+        "en": "Put it on a piece of furniture, about 1.50 m from the floor. Never above a heater. Never near a sunny window or in a draught.",
+        "ar": "ضعه على قطعة أثاث، على ارتفاع 1.50 م تقريبًا من الأرض. أبدًا فوق المدفأة. أبدًا قرب نافذة مشمسة أو في تيار هواء.",
+        "tr": "Yerden yaklaşık 1,50 m yükseklikte bir mobilyanın üstüne koyun. Asla kaloriferin üstüne koymayın. Asla güneşli pencerenin yanına ya da hava akımına koymayın.",
+        "sq": "Vendoseni mbi një mobilje, rreth 1,50 m nga dyshemeja. Kurrë mbi kalorifer. Kurrë pranë dritares me diell ose në rrymë ajri.",
+        "de": "Stellen Sie es auf ein Möbelstück, etwa 1,50 m über dem Boden. Nie über einen Heizkörper. Nie an ein sonniges Fenster oder in den Luftzug.",
+        "ro": "Puneți-l pe o mobilă, la aproximativ 1,50 m de podea. Niciodată deasupra caloriferului. Niciodată lângă o fereastră însorită sau în curent."
+      }
+    },
+    {
+      "id": "thermometre.temperature",
+      "kind": "answer",
+      "equipment": "thermometre",
+      "title": {
+        "fr": "19 °C le jour, 17 °C pour dormir",
+        "en": "19 °C by day, 17 °C for sleeping",
+        "ar": "19 درجة في النهار، و17 للنوم",
+        "tr": "Gündüz 19 °C, uyurken 17 °C",
+        "sq": "19 °C ditën, 17 °C për gjumë",
+        "de": "19 °C am Tag, 17 °C zum Schlafen",
+        "ro": "19 °C ziua, 17 °C pentru somn"
+      },
+      "text": {
+        "fr": "19 °C dans le salon et la salle à manger. 17 °C dans les chambres. Chaque degré en moins fait baisser la facture de chauffage.",
+        "en": "19 °C in the living and dining room. 17 °C in bedrooms. Every degree less lowers the heating bill.",
+        "ar": "19 درجة في الصالون وغرفة الطعام. 17 درجة في غرف النوم. كل درجة أقل تخفّض فاتورة التدفئة.",
+        "tr": "Salonda ve yemek odasında 19 °C. Yatak odalarında 17 °C. Her bir derece daha az, ısınma faturasını düşürür.",
+        "sq": "19 °C në dhomën e ndenjes dhe të ngrënies. 17 °C në dhomat e gjumit. Çdo gradë më pak ul faturën e ngrohjes.",
+        "de": "19 °C im Wohn- und Esszimmer. 17 °C in den Schlafzimmern. Jedes Grad weniger senkt die Heizkosten.",
+        "ro": "19 °C în camera de zi și în sufragerie. 17 °C în dormitoare. Fiecare grad mai puțin scade factura la încălzire."
+      }
+    },
+    {
+      "id": "sablier.menu",
+      "kind": "question",
+      "equipment": "sablier",
+      "text": {
+        "fr": "Quelle est votre question ?",
+        "en": "What is your question?",
+        "ar": "ما هو سؤالك؟",
+        "tr": "Sorunuz nedir?",
+        "sq": "Cila është pyetja juaj?",
+        "de": "Was ist Ihre Frage?",
+        "ro": "Care este întrebarea dumneavoastră?"
+      },
+      "choices": [
+        {
+          "label": {
+            "fr": "Pourquoi 5 minutes ?",
+            "en": "Why 5 minutes?",
+            "ar": "لماذا 5 دقائق؟",
+            "tr": "Neden 5 dakika?",
+            "sq": "Pse 5 minuta?",
+            "de": "Warum 5 Minuten?",
+            "ro": "De ce 5 minute?"
+          },
+          "next": "sablier.pourquoi"
+        },
+        {
+          "label": {
+            "fr": "La ventouse ne tient pas",
+            "en": "The suction cup does not hold",
+            "ar": "القرص اللاصق لا يثبت",
+            "tr": "Vantuz tutmuyor",
+            "sq": "Vendosësi thithës nuk mban",
+            "de": "Der Saugnapf hält nicht",
+            "ro": "Ventuza nu ține"
+          },
+          "next": "sablier.ventouse"
+        }
+      ]
+    },
+    {
+      "id": "sablier.pourquoi",
+      "kind": "answer",
+      "equipment": "sablier",
+      "title": {
+        "fr": "L'eau chaude coûte cher",
+        "en": "Hot water is expensive",
+        "ar": "الماء الساخن مكلف",
+        "tr": "Sıcak su pahalıdır",
+        "sq": "Uji i ngrohtë kushton shtrenjtë",
+        "de": "Warmwasser ist teuer",
+        "ro": "Apa caldă e scumpă"
+      },
+      "text": {
+        "fr": "Chauffer l'eau pèse lourd sur la facture. Une douche de 5 minutes économise beaucoup d'eau chaude chaque mois.",
+        "en": "Heating water weighs heavily on the bill. A 5-minute shower saves a lot of hot water every month.",
+        "ar": "تسخين الماء يثقل الفاتورة. دُشّ لمدة 5 دقائق يوفّر الكثير من الماء الساخن كل شهر.",
+        "tr": "Suyu ısıtmak faturada çok yer tutar. 5 dakikalık duş her ay çok sıcak su tasarrufu sağlar.",
+        "sq": "Ngrohja e ujit rëndon shumë në faturë. Një dush 5 minuta kursen shumë ujë të ngrohtë çdo muaj.",
+        "de": "Wasser heizen kostet viel. Eine Dusche von 5 Minuten spart jeden Monat viel Warmwasser.",
+        "ro": "Încălzirea apei costă mult pe factură. Un duș de 5 minute economisește multă apă caldă în fiecare lună."
+      }
+    },
+    {
+      "id": "sablier.ventouse",
+      "kind": "answer",
+      "equipment": "sablier",
+      "title": {
+        "fr": "Nettoyez et mouillez",
+        "en": "Clean and wet it",
+        "ar": "نظّف وبلّل",
+        "tr": "Temizleyin ve ıslatın",
+        "sq": "Pastroni dhe lagni",
+        "de": "Reinigen und anfeuchten",
+        "ro": "Curățați și udați"
+      },
+      "text": {
+        "fr": "Enlevez le savon et le calcaire du carrelage. Mouillez très peu la ventouse. Appuyez fort sur une surface bien lisse.",
+        "en": "Remove soap and limescale from the tiles. Wet the suction cup very slightly. Press hard on a very smooth surface.",
+        "ar": "أزل الصابون والكلس عن البلاط. بلّل القرص اللاصق قليلًا جدًا. اضغط بقوة على سطح أملس تمامًا.",
+        "tr": "Fayanstaki sabun ve kireci temizleyin. Vantuzu çok az ıslatın. Tamamen pürüzsüz bir yüzeye sıkıca bastırın.",
+        "sq": "Hiqni sapunin dhe gëlqeren nga pllakat. Lagni shumë pak vendosësin. Shtypeni fort mbi një sipërfaqe të lëmuar.",
+        "de": "Entfernen Sie Seife und Kalk von den Fliesen. Saugnapf ganz leicht anfeuchten. Fest auf eine glatte Fläche drücken.",
+        "ro": "Îndepărtați săpunul și calcarul de pe faianță. Udați foarte puțin ventuza. Apăsați tare pe o suprafață foarte netedă."
+      }
+    },
+    {
+      "id": "logement.menu",
+      "kind": "question",
+      "text": {
+        "fr": "Quelle est votre question ?",
+        "en": "What is your question?",
+        "ar": "ما هو سؤالك؟",
+        "tr": "Sorunuz nedir?",
+        "sq": "Cila është pyetja juaj?",
+        "de": "Was ist Ihre Frage?",
+        "ro": "Care este întrebarea dumneavoastră?"
+      },
+      "choices": [
+        {
+          "label": {
+            "fr": "Je suis locataire, j'ai le droit ?",
+            "en": "I rent my home. Am I allowed?",
+            "ar": "أنا مستأجر، هل يحق لي؟",
+            "tr": "Kiracıyım, hakkım var mı?",
+            "sq": "Jam me qira, a kam të drejtë?",
+            "de": "Ich bin Mieter. Darf ich das?",
+            "ro": "Stau cu chirie. Am voie?"
+          },
+          "next": "logement.locataire"
+        },
+        {
+          "label": {
+            "fr": "Je déménage",
+            "en": "I am moving out",
+            "ar": "سأنتقل من السكن",
+            "tr": "Taşınıyorum",
+            "sq": "Po lëviz nga shtëpia",
+            "de": "Ich ziehe um",
+            "ro": "Mă mut"
+          },
+          "next": "logement.demenagement"
+        },
+        {
+          "label": {
+            "fr": "Ça sent le chaud ou le brûlé",
+            "en": "It smells hot or burnt",
+            "ar": "توجد رائحة حرارة أو احتراق",
+            "tr": "Sıcak ya da yanık kokusu var",
+            "sq": "Ka erë të nxehtë ose djegieje",
+            "de": "Es riecht heiß oder verbrannt",
+            "ro": "Miroase a cald sau a ars"
+          },
+          "next": "securite.brule"
+        }
+      ]
+    },
+    {
+      "id": "logement.locataire",
+      "kind": "answer",
+      "title": {
+        "fr": "Oui, sans rien demander",
+        "en": "Yes, no need to ask",
+        "ar": "نعم، دون طلب إذن",
+        "tr": "Evet, izin gerekmez",
+        "sq": "Po, pa kërkuar leje",
+        "de": "Ja, ohne zu fragen",
+        "ro": "Da, fără să cereți voie"
+      },
+      "text": {
+        "fr": "Tout le kit se pose sans percer et s'enlève sans abîmer. Vous n'avez pas besoin de l'accord du propriétaire ou du bailleur.",
+        "en": "The whole kit goes on without drilling and comes off without damage. You do not need your landlord's permission.",
+        "ar": "كل العدّة تُركّب دون ثقب وتُنزع دون ضرر. لا تحتاج إلى موافقة المالك أو المؤجّر.",
+        "tr": "Kitin tamamı delmeden takılır ve zarar vermeden sökülür. Ev sahibinin iznine gerek yoktur.",
+        "sq": "I gjithë kiti vendoset pa shpuar dhe hiqet pa dëmtuar. Nuk ju duhet leja e pronarit.",
+        "de": "Das ganze Set wird ohne Bohren montiert und ohne Schaden entfernt. Sie brauchen keine Erlaubnis vom Vermieter.",
+        "ro": "Tot kitul se montează fără găurire și se scoate fără deteriorări. Nu aveți nevoie de acordul proprietarului."
+      }
+    },
+    {
+      "id": "logement.demenagement",
+      "kind": "answer",
+      "title": {
+        "fr": "Le kit est à vous",
+        "en": "The kit is yours",
+        "ar": "العدّة ملكك",
+        "tr": "Kit sizindir",
+        "sq": "Kiti është juaji",
+        "de": "Das Set gehört Ihnen",
+        "ro": "Kitul este al dumneavoastră"
+      },
+      "text": {
+        "fr": "Vous pouvez l'emporter. Avant de partir, remettez les anciens embouts sur les robinets.",
+        "en": "You can take it with you. Before leaving, put the old tap ends back on.",
+        "ar": "يمكنك أخذه معك. قبل المغادرة، أعد تركيب أطراف الحنفيات القديمة.",
+        "tr": "Yanınızda götürebilirsiniz. Çıkmadan önce musluklara eski uçlarını geri takın.",
+        "sq": "Mund ta merrni me vete. Para se të ikni, vendosni përsëri majat e vjetra të rubinetave.",
+        "de": "Sie dürfen es mitnehmen. Setzen Sie vor dem Auszug die alten Strahlregler wieder ein.",
+        "ro": "Îl puteți lua cu dumneavoastră. Înainte de plecare, puneți la loc capetele vechi ale robinetelor."
+      }
+    },
+    {
+      "id": "factures.menu",
+      "kind": "question",
+      "text": {
+        "fr": "Quelle est votre question ?",
+        "en": "What is your question?",
+        "ar": "ما هو سؤالك؟",
+        "tr": "Sorunuz nedir?",
+        "sq": "Cila është pyetja juaj?",
+        "de": "Was ist Ihre Frage?",
+        "ro": "Care este întrebarea dumneavoastră?"
+      },
+      "choices": [
+        {
+          "label": {
+            "fr": "Qu'est-ce qui consomme le plus ?",
+            "en": "What uses the most energy?",
+            "ar": "ما الذي يستهلك أكثر؟",
+            "tr": "En çok ne tüketir?",
+            "sq": "Çfarë harxhon më shumë?",
+            "de": "Was verbraucht am meisten?",
+            "ro": "Ce consumă cel mai mult?"
+          },
+          "next": "factures.postes"
+        },
+        {
+          "label": {
+            "fr": "Aérer en hiver, c'est utile ?",
+            "en": "Is airing in winter useful?",
+            "ar": "هل التهوية في الشتاء مفيدة؟",
+            "tr": "Kışın havalandırmak işe yarar mı?",
+            "sq": "A ia vlen të ajrosni në dimër?",
+            "de": "Lüften im Winter, ist das sinnvoll?",
+            "ro": "E util să aerisesc iarna?"
+          },
+          "next": "factures.aerer"
+        },
+        {
+          "label": {
+            "fr": "Le Chèque Énergie",
+            "en": "The Chèque Énergie",
+            "ar": "شيك الطاقة",
+            "tr": "Chèque Énergie (enerji çeki)",
+            "sq": "Chèque Énergie (çeku i energjisë)",
+            "de": "Der Chèque Énergie (Energiescheck)",
+            "ro": "Chèque Énergie (cecul energetic)"
+          },
+          "next": "factures.cheque"
+        },
+        {
+          "label": {
+            "fr": "Je n'arrive plus à payer",
+            "en": "I cannot pay my bills",
+            "ar": "لم أعد أستطيع الدفع",
+            "tr": "Faturalarımı ödeyemiyorum",
+            "sq": "Nuk arrij të paguaj",
+            "de": "Ich kann nicht mehr zahlen",
+            "ro": "Nu mai pot plăti"
+          },
+          "next": "factures.impayes"
+        },
+        {
+          "label": {
+            "fr": "Conseils gratuits sur mon logement",
+            "en": "Free advice on my home",
+            "ar": "نصائح مجانية حول سكني",
+            "tr": "Evim için ücretsiz danışmanlık",
+            "sq": "Këshilla falas për banesën",
+            "de": "Kostenlose Beratung zur Wohnung",
+            "ro": "Sfaturi gratuite despre locuință"
+          },
+          "next": "factures.conseils"
+        }
+      ]
+    },
+    {
+      "id": "factures.postes",
+      "kind": "answer",
+      "title": {
+        "fr": "Chauffage, eau chaude, frigo",
+        "en": "Heating, hot water, fridge",
+        "ar": "التدفئة، الماء الساخن، الثلاجة",
+        "tr": "Isıtma, sıcak su, buzdolabı",
+        "sq": "Ngrohja, uji i ngrohtë, frigoriferi",
+        "de": "Heizung, Warmwasser, Kühlschrank",
+        "ro": "Încălzirea, apa caldă, frigiderul"
+      },
+      "text": {
+        "fr": "1. Le chauffage électrique, surtout les vieux radiateurs. 2. Le chauffe-eau électrique. 3. Le frigo plein de givre : dégivrez-le dès 3 mm de glace.",
+        "en": "1. Electric heating, especially old heaters. 2. The electric water heater. 3. A frosted-up fridge: defrost it once the ice is 3 mm thick.",
+        "ar": "1. التدفئة الكهربائية، خاصة المدافئ القديمة. 2. سخّان الماء الكهربائي. 3. الثلاجة المليئة بالجليد: أذِب الجليد عندما يصل سمكه إلى 3 مم.",
+        "tr": "1. Elektrikli ısıtma, özellikle eski radyatörler. 2. Elektrikli termosifon. 3. Buz tutmuş buzdolabı: buz 3 mm olunca buzunu çözün.",
+        "sq": "1. Ngrohja elektrike, sidomos kaloriferët e vjetër. 2. Bojleri elektrik. 3. Frigoriferi plot akull: shkrijeni kur akulli arrin 3 mm.",
+        "de": "1. Elektroheizung, vor allem alte Heizgeräte. 2. Der elektrische Boiler. 3. Ein vereister Kühlschrank: ab 3 mm Eis abtauen.",
+        "ro": "1. Încălzirea electrică, mai ales caloriferele vechi. 2. Boilerul electric. 3. Frigiderul plin de gheață: dezghețați-l de la 3 mm de gheață."
+      }
+    },
+    {
+      "id": "factures.aerer",
+      "kind": "answer",
+      "title": {
+        "fr": "Oui, si c'est rapide",
+        "en": "Yes, if it is quick",
+        "ar": "نعم، إذا كانت سريعة",
+        "tr": "Evet, kısa sürerse",
+        "sq": "Po, nëse është e shpejtë",
+        "de": "Ja, wenn es kurz ist",
+        "ro": "Da, dacă e rapid"
+      },
+      "text": {
+        "fr": "Coupez le chauffage. Ouvrez grand 5 à 10 minutes par jour. L'air humide sort, l'air neuf chauffe plus vite.",
+        "en": "Turn off the heating. Open wide for 5 to 10 minutes a day. Damp air goes out, fresh air warms up faster.",
+        "ar": "أطفئ التدفئة. افتح النوافذ على مصراعيها 5 إلى 10 دقائق يوميًا. يخرج الهواء الرطب، والهواء الجديد يسخن أسرع.",
+        "tr": "Isıtmayı kapatın. Her gün 5 ila 10 dakika pencereleri sonuna kadar açın. Nemli hava çıkar, temiz hava daha çabuk ısınır.",
+        "sq": "Fikni ngrohjen. Hapni plotësisht 5 deri 10 minuta në ditë. Ajri i lagësht del, ajri i ri ngrohet më shpejt.",
+        "de": "Heizung ausschalten. 5 bis 10 Minuten am Tag weit öffnen. Feuchte Luft geht raus, frische Luft wird schneller warm.",
+        "ro": "Opriți căldura. Deschideți larg 5–10 minute pe zi. Aerul umed iese, aerul proaspăt se încălzește mai repede."
+      }
+    },
+    {
+      "id": "factures.cheque",
+      "kind": "answer",
+      "title": {
+        "fr": "Une aide de l'État chaque année",
+        "en": "Yearly support from the State",
+        "ar": "مساعدة سنوية من الدولة",
+        "tr": "Devletten yıllık yardım",
+        "sq": "Ndihmë vjetore nga shteti",
+        "de": "Jährliche Hilfe vom Staat",
+        "ro": "Un ajutor anual de la stat"
+      },
+      "text": {
+        "fr": "De 48 € à 277 € par an, pour les foyers modestes. Il sert à payer les factures d'énergie. Vérifiez si vous y avez droit sur le site.",
+        "en": "€48 to €277 a year for low-income households. It helps pay energy bills. Check on the website if you are eligible.",
+        "ar": "من 48 إلى 277 يورو في السنة للأسر ذات الدخل المحدود. يُستعمل لدفع فواتير الطاقة. تحقّق من حقّك على الموقع.",
+        "tr": "Düşük gelirli hanelere yılda 48 € ile 277 € arası. Enerji faturalarını ödemeye yarar. Hak sahibi olup olmadığınızı sitede kontrol edin.",
+        "sq": "Nga 48 € deri 277 € në vit, për familjet me të ardhura të ulëta. Shërben për të paguar faturat e energjisë. Kontrolloni në faqe nëse keni të drejtë.",
+        "de": "48 € bis 277 € pro Jahr für Haushalte mit wenig Geld. Er hilft, Energierechnungen zu zahlen. Prüfen Sie auf der Website, ob Sie Anspruch haben.",
+        "ro": "Între 48 € și 277 € pe an, pentru familiile cu venituri mici. Ajută la plata facturilor la energie. Verificați pe site dacă aveți dreptul."
+      },
+      "link": {
+        "label": {
+          "fr": "chequeenergie.gouv.fr",
+          "en": "chequeenergie.gouv.fr",
+          "ar": "chequeenergie.gouv.fr",
+          "tr": "chequeenergie.gouv.fr",
+          "sq": "chequeenergie.gouv.fr",
+          "de": "chequeenergie.gouv.fr",
+          "ro": "chequeenergie.gouv.fr"
+        },
+        "url": "https://chequeenergie.gouv.fr"
+      }
+    },
+    {
+      "id": "factures.impayes",
+      "kind": "answer",
+      "title": {
+        "fr": "Demandez de l'aide vite",
+        "en": "Ask for help quickly",
+        "ar": "اطلب المساعدة بسرعة",
+        "tr": "Hemen yardım isteyin",
+        "sq": "Kërkoni ndihmë shpejt",
+        "de": "Holen Sie schnell Hilfe",
+        "ro": "Cereți ajutor repede"
+      },
+      "text": {
+        "fr": "Appelez votre fournisseur pour étaler les paiements. Le CCAS ou votre travailleur social peut demander le FSL. Pendant la trêve d'hiver, on ne peut pas vous couper pour impayé.",
+        "en": "Call your supplier to spread the payments. The CCAS or your social worker can apply for the FSL fund. During the winter truce, you cannot be cut off for unpaid bills.",
+        "ar": "اتصل بالمورّد لتقسيط الدفع. يمكن للمركز (CCAS) أو لمساعدك الاجتماعي طلب صندوق التضامن للسكن (FSL). خلال الهدنة الشتوية، لا يمكن قطع الطاقة عنك بسبب عدم الدفع.",
+        "tr": "Ödemeleri bölmek için tedarikçinizi arayın. CCAS veya sosyal çalışmacınız FSL fonuna başvurabilir. Kış ateşkesi süresince ödenmemiş fatura için enerjiniz kesilemez.",
+        "sq": "Telefononi furnizuesin për të ndarë pagesat. CCAS ose punonjësi social mund të kërkojë fondin FSL. Gjatë armëpushimit të dimrit, nuk ju ndërpresin energjinë për mospagesë.",
+        "de": "Rufen Sie Ihren Anbieter an, um in Raten zu zahlen. Das CCAS oder Ihr Sozialarbeiter kann den FSL beantragen. Während der Winterpause darf man Ihnen wegen Schulden nichts abstellen.",
+        "ro": "Sunați furnizorul ca să plătiți în rate. CCAS sau asistentul social poate cere fondul FSL. În perioada de protecție de iarnă, nu vi se poate tăia curentul pentru neplată."
+      },
+      "link": {
+        "label": {
+          "fr": "Le FSL sur service-public.fr",
+          "en": "The FSL on service-public.fr",
+          "ar": "صندوق FSL على service-public.fr",
+          "tr": "service-public.fr'de FSL",
+          "sq": "FSL në service-public.fr",
+          "de": "Der FSL auf service-public.fr",
+          "ro": "FSL pe service-public.fr"
+        },
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1334"
+      }
+    },
+    {
+      "id": "factures.conseils",
+      "kind": "answer",
+      "title": {
+        "fr": "France Rénov' et m2A",
+        "en": "France Rénov' and m2A",
+        "ar": "France Rénov' و m2A",
+        "tr": "France Rénov' ve m2A",
+        "sq": "France Rénov' dhe m2A",
+        "de": "France Rénov' und m2A",
+        "ro": "France Rénov' și m2A"
+      },
+      "text": {
+        "fr": "Les conseillers France Rénov' sont gratuits. À Mulhouse, contactez aussi l'espace conseil habitat de m2A.",
+        "en": "France Rénov' advisers are free. In Mulhouse, you can also contact the m2A housing advice centre.",
+        "ar": "مستشارو France Rénov' مجانيون. في ميلوز، يمكنك أيضًا التواصل مع مكتب استشارات السكن التابع لـ m2A.",
+        "tr": "France Rénov' danışmanları ücretsizdir. Mulhouse'da m2A konut danışma merkezine de başvurabilirsiniz.",
+        "sq": "Këshilltarët e France Rénov' janë falas. Në Mulhouse, kontaktoni edhe zyrën e këshillimit për banesën të m2A.",
+        "de": "Die Berater von France Rénov' sind kostenlos. In Mulhouse hilft auch die Wohnberatung von m2A.",
+        "ro": "Consilierii France Rénov' sunt gratuiți. În Mulhouse, contactați și centrul de consiliere pentru locuințe m2A."
+      },
+      "link": {
+        "label": {
+          "fr": "france-renov.gouv.fr",
+          "en": "france-renov.gouv.fr",
+          "ar": "france-renov.gouv.fr",
+          "tr": "france-renov.gouv.fr",
+          "sq": "france-renov.gouv.fr",
+          "de": "france-renov.gouv.fr",
+          "ro": "france-renov.gouv.fr"
+        },
+        "url": "https://france-renov.gouv.fr"
+      }
+    },
+    {
+      "id": "appli.menu",
+      "kind": "question",
+      "text": {
+        "fr": "Quelle est votre question ?",
+        "en": "What is your question?",
+        "ar": "ما هو سؤالك؟",
+        "tr": "Sorunuz nedir?",
+        "sq": "Cila është pyetja juaj?",
+        "de": "Was ist Ihre Frage?",
+        "ro": "Care este întrebarea dumneavoastră?"
+      },
+      "choices": [
+        {
+          "label": {
+            "fr": "Mes réponses sont-elles anonymes ?",
+            "en": "Are my answers anonymous?",
+            "ar": "هل إجاباتي مجهولة الهوية؟",
+            "tr": "Cevaplarım anonim mi?",
+            "sq": "A janë përgjigjet e mia anonime?",
+            "de": "Sind meine Antworten anonym?",
+            "ro": "Răspunsurile mele sunt anonime?"
+          },
+          "next": "appli.anonyme"
+        },
+        {
+          "label": {
+            "fr": "À quoi sert le 2e QR code ?",
+            "en": "What is the second QR code for?",
+            "ar": "ما فائدة رمز QR الثاني؟",
+            "tr": "İkinci QR kod ne işe yarar?",
+            "sq": "Për çfarë shërben kodi i dytë QR?",
+            "de": "Wozu dient der zweite QR-Code?",
+            "ro": "La ce folosește al doilea cod QR?"
+          },
+          "next": "appli.qr"
+        },
+        {
+          "label": {
+            "fr": "Faut-il télécharger une appli ?",
+            "en": "Do I need to download an app?",
+            "ar": "هل يجب تنزيل تطبيق؟",
+            "tr": "Uygulama indirmem gerekiyor mu?",
+            "sq": "A duhet të shkarkoj një aplikacion?",
+            "de": "Muss ich eine App herunterladen?",
+            "ro": "Trebuie să descarc o aplicație?"
+          },
+          "next": "appli.telecharger"
+        },
+        {
+          "label": {
+            "fr": "Ça marche sans internet ?",
+            "en": "Does it work without internet?",
+            "ar": "هل يعمل دون إنترنت؟",
+            "tr": "İnternetsiz çalışır mı?",
+            "sq": "A punon pa internet?",
+            "de": "Geht es ohne Internet?",
+            "ro": "Merge fără internet?"
+          },
+          "next": "appli.hors-ligne"
+        }
+      ]
+    },
+    {
+      "id": "appli.anonyme",
+      "kind": "answer",
+      "title": {
+        "fr": "Oui, à 100 %",
+        "en": "Yes, 100 %",
+        "ar": "نعم، 100 ٪",
+        "tr": "Evet, %100",
+        "sq": "Po, 100 %",
+        "de": "Ja, zu 100 %",
+        "ro": "Da, 100 %"
+      },
+      "text": {
+        "fr": "On ne vous demande jamais votre nom, votre téléphone ni votre adresse. Aucune donnée personnelle n'est gardée.",
+        "en": "We never ask for your name, phone number or address. No personal data is kept.",
+        "ar": "لا نطلب منك أبدًا اسمك ولا هاتفك ولا عنوانك. لا تُحفظ أي بيانات شخصية.",
+        "tr": "Adınız, telefonunuz ya da adresiniz asla sorulmaz. Hiçbir kişisel veri saklanmaz.",
+        "sq": "Nuk ju kërkojmë kurrë emrin, telefonin ose adresën. Nuk ruhet asnjë e dhënë personale.",
+        "de": "Wir fragen nie nach Name, Telefon oder Adresse. Es werden keine persönlichen Daten gespeichert.",
+        "ro": "Nu vă cerem niciodată numele, telefonul sau adresa. Nu se păstrează nicio dată personală."
+      }
+    },
+    {
+      "id": "appli.qr",
+      "kind": "answer",
+      "title": {
+        "fr": "Donner votre avis à 3 mois",
+        "en": "Give your opinion after 3 months",
+        "ar": "إبداء رأيك بعد 3 أشهر",
+        "tr": "3 ay sonra görüşünüzü bildirin",
+        "sq": "Jepni mendimin pas 3 muajsh",
+        "de": "Ihre Meinung nach 3 Monaten",
+        "ro": "Spuneți-vă părerea după 3 luni"
+      },
+      "text": {
+        "fr": "Il ouvre un questionnaire de moins d'une minute. Vos réponses aident le CCAS à savoir si le kit est utile.",
+        "en": "It opens a questionnaire that takes less than a minute. Your answers help the CCAS know if the kit is useful.",
+        "ar": "يفتح استبيانًا يستغرق أقل من دقيقة. تساعد إجاباتك المركز (CCAS) على معرفة فائدة العدّة.",
+        "tr": "Bir dakikadan kısa süren bir anket açar. Cevaplarınız CCAS'ın kitin işe yarayıp yaramadığını anlamasına yardım eder.",
+        "sq": "Hap një pyetësor që zgjat më pak se një minutë. Përgjigjet tuaja ndihmojnë CCAS të dijë nëse kiti është i dobishëm.",
+        "de": "Er öffnet einen Fragebogen, der weniger als eine Minute dauert. Ihre Antworten zeigen dem CCAS, ob das Set nützlich ist.",
+        "ro": "Deschide un chestionar de mai puțin de un minut. Răspunsurile ajută CCAS să afle dacă kitul este util."
+      }
+    },
+    {
+      "id": "appli.telecharger",
+      "kind": "answer",
+      "title": {
+        "fr": "Non, rien à télécharger",
+        "en": "No, nothing to download",
+        "ar": "لا، لا شيء للتنزيل",
+        "tr": "Hayır, indirilecek bir şey yok",
+        "sq": "Jo, asgjë për të shkarkuar",
+        "de": "Nein, nichts herunterladen",
+        "ro": "Nu, nimic de descărcat"
+      },
+      "text": {
+        "fr": "Le QR code ouvre une page internet légère. Elle ne prend presque pas de place sur votre téléphone.",
+        "en": "The QR code opens a light web page. It takes almost no space on your phone.",
+        "ar": "رمز QR يفتح صفحة إنترنت خفيفة. لا تأخذ تقريبًا أي مساحة على هاتفك.",
+        "tr": "QR kod hafif bir internet sayfası açar. Telefonunuzda neredeyse hiç yer kaplamaz.",
+        "sq": "Kodi QR hap një faqe interneti të lehtë. Pothuajse nuk zë vend në telefon.",
+        "de": "Der QR-Code öffnet eine leichte Internetseite. Sie braucht fast keinen Platz auf dem Handy.",
+        "ro": "Codul QR deschide o pagină de internet ușoară. Nu ocupă aproape deloc loc pe telefon."
+      }
+    },
+    {
+      "id": "appli.hors-ligne",
+      "kind": "answer",
+      "title": {
+        "fr": "Oui, après la 1re visite",
+        "en": "Yes, after the first visit",
+        "ar": "نعم، بعد الزيارة الأولى",
+        "tr": "Evet, ilk ziyaretten sonra",
+        "sq": "Po, pas vizitës së parë",
+        "de": "Ja, nach dem ersten Besuch",
+        "ro": "Da, după prima vizită"
+      },
+      "text": {
+        "fr": "Il faut la 4G ou le wifi la première fois. Ensuite, les fiches restent lisibles sans connexion. Le questionnaire, lui, a besoin d'internet.",
+        "en": "You need 4G or wifi the first time. After that, the sheets stay readable offline. The questionnaire needs internet.",
+        "ar": "تحتاج إلى 4G أو الواي فاي في المرة الأولى. بعدها تبقى البطاقات مقروءة دون اتصال. أما الاستبيان فيحتاج إلى الإنترنت.",
+        "tr": "İlk seferde 4G ya da wifi gerekir. Sonra kartlar internetsiz de okunur. Anket için internet gerekir.",
+        "sq": "Herën e parë ju duhet 4G ose wifi. Pastaj fletët lexohen pa lidhje. Pyetësori ka nevojë për internet.",
+        "de": "Beim ersten Mal brauchen Sie 4G oder WLAN. Danach sind die Anleitungen auch offline lesbar. Der Fragebogen braucht Internet.",
+        "ro": "Prima dată aveți nevoie de 4G sau wifi. Apoi fișele se pot citi fără internet. Chestionarul are nevoie de internet."
       }
     }
   ]
