@@ -21,28 +21,26 @@ const BAR: Record<EnergyClass, string> = {
 
 export function EnergyLabel({ content, lang }: { content: EcoContent['energyLabel']; lang: Lang }) {
   const { t } = useTranslation('ecogestes')
-  // L'intro est une phrase d'explication ; on ne répète pas le titre si le contenu le reprend
+  // Une seule phrase courte à côté des barres (maquette 1). Si le contenu reprend le titre, on prend l'échelle.
   const intro = tr(content.intro, lang)
-  const showIntro = intro && intro !== t('energyLabel.title')
-  const explained = content.classes.filter((c) => tr(c.text, lang))
+  const sentence = intro && intro !== t('energyLabel.title') ? intro : t('energyLabel.scale')
+  const textOf = (c: EnergyClass) => tr(content.classes.find((x) => x.class === c)?.text, lang)
   return (
-    <div className="space-y-3">
-      {showIntro && <p>{intro}</p>}
-      <ul aria-label={t('energyLabel.scale')} className="space-y-1" dir="ltr">
+    <div className="grid grid-cols-2 items-center gap-3">
+      <ul className="space-y-1" dir="ltr">
         {ENERGY_CLASSES.map((c, i) => (
           <li
             key={c}
-            className={`flex h-8 items-center rounded-e-pill ps-3 text-xl font-bold ${BAR[c]}`}
-            style={{ width: `${46 + i * 8}%` }}
+            className={`flex h-7 items-center rounded-e-pill ps-2 text-lg font-bold ${BAR[c]}`}
+            style={{ width: `${46 + i * 9}%` }}
           >
             {c}
+            {/* Phrase de chaque classe : lue par les lecteurs d'écran, pas affichée (une idée par écran) */}
+            {textOf(c) && <span className="sr-only">{` : ${textOf(c)}`}</span>}
           </li>
         ))}
       </ul>
-      <p className="text-sm text-gris">{t('energyLabel.scale')}</p>
-      {explained.map((c) => (
-        <p key={c.class}>{tr(c.text, lang)}</p>
-      ))}
+      <p className="text-base">{sentence}</p>
     </div>
   )
 }
