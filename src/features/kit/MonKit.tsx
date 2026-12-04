@@ -21,6 +21,7 @@ export default function MonKit() {
 
   return (
     <Screen
+      wide
       header={
         <Header
           title={t('title')}
@@ -41,78 +42,84 @@ export default function MonKit() {
       }
       footer={<TabBar />}
     >
-      <section className="space-y-3 rounded-lg bg-creme p-4">
-        {/* Les 7 cases de la boîte (décor) : on coche depuis la liste, aux cibles tactiles de 48 px */}
-        <div aria-hidden className="grid grid-cols-7 gap-1.5">
+      <div className="space-y-4 md:grid md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:gap-6 md:space-y-0">
+        <section className="md:col-start-1 md:row-start-1 space-y-3 rounded-lg bg-creme p-4">
+          {/* Les 7 cases de la boîte (décor) : on coche depuis la liste, aux cibles tactiles de 48 px */}
+          <div aria-hidden className="grid grid-cols-7 gap-1.5">
+            {equipements.map((e) => {
+              const on = isInstalled(e.id)
+              return (
+                <span
+                  key={e.id}
+                  className={`relative grid aspect-[3/4] place-items-center rounded-sm border-2 ${
+                    on ? 'border-bleu bg-bleu text-blanc' : 'border-ligne bg-blanc text-bleu'
+                  }`}
+                >
+                  <EquipmentIcon id={e.id} />
+                  {on && (
+                    <span className="absolute -end-1 -top-1 size-3 rounded-pill border-2 border-creme bg-orange" />
+                  )}
+                </span>
+              )
+            })}
+          </div>
+          <Gauge value={installed.length} max={total} label={t('progress', { count: installed.length, total })} />
+          <Savings installed={installed} housing={housing ?? 't2_t3'} />
+        </section>
+
+        <ul className="md:col-start-2 md:row-span-3 md:row-start-1 divide-y divide-ligne rounded-lg border border-ligne bg-blanc">
           {equipements.map((e) => {
             const on = isInstalled(e.id)
             return (
-              <span
-                key={e.id}
-                className={`relative grid aspect-[3/4] place-items-center rounded-sm border-2 ${
-                  on ? 'border-bleu bg-bleu text-blanc' : 'border-ligne bg-blanc text-bleu'
-                }`}
-              >
-                <EquipmentIcon id={e.id} />
-                {on && <span className="absolute -end-1 -top-1 size-3 rounded-pill border-2 border-creme bg-orange" />}
-              </span>
+              <li key={e.id} className="flex items-center gap-3 p-3">
+                <Link to={ficheUrl(e.id)} className="flex min-h-touch min-w-0 flex-1 items-center gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-md bg-creme text-bleu">
+                    <EquipmentIcon id={e.id} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block leading-tight font-semibold text-bleu">{tr(e.title, lang)}</span>
+                    <span className="block text-sm text-gris">{tr(e.specs, lang)}</span>
+                    {e.notice.level === 'alert' && (
+                      <span className="inline-flex items-center gap-1 text-sm font-bold text-alerte">
+                        <UiIcon name="warn" className="size-4" />
+                        {t('common:safety')}
+                      </span>
+                    )}
+                  </span>
+                </Link>
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  aria-label={`${tr(e.title, lang)} : ${on ? t('status.installed') : t('status.todo')}`}
+                  onClick={() => toggle(e.id)}
+                  className={`inline-flex min-h-touch shrink-0 items-center gap-1 rounded-md border-2 px-3 text-sm font-bold ${
+                    on ? 'border-ok bg-ok text-blanc' : 'border-ligne bg-fond text-gris'
+                  }`}
+                >
+                  {on && <UiIcon name="check" className="size-4" />}
+                  {on ? t('status.installed') : t('status.todo')}
+                </button>
+              </li>
             )
           })}
+        </ul>
+
+        <div className="md:col-start-1 md:row-start-2">
+          <Notice level="info">{t('common:progressOnPhone')}</Notice>
         </div>
-        <Gauge value={installed.length} max={total} label={t('progress', { count: installed.length, total })} />
-        <Savings installed={installed} housing={housing ?? 't2_t3'} />
-      </section>
 
-      <ul className="divide-y divide-ligne rounded-lg border border-ligne bg-blanc">
-        {equipements.map((e) => {
-          const on = isInstalled(e.id)
-          return (
-            <li key={e.id} className="flex items-center gap-3 p-3">
-              <Link to={ficheUrl(e.id)} className="flex min-h-touch min-w-0 flex-1 items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-md bg-creme text-bleu">
-                  <EquipmentIcon id={e.id} />
-                </span>
-                <span className="min-w-0">
-                  <span className="block leading-tight font-semibold text-bleu">{tr(e.title, lang)}</span>
-                  <span className="block text-sm text-gris">{tr(e.specs, lang)}</span>
-                  {e.notice.level === 'alert' && (
-                    <span className="inline-flex items-center gap-1 text-sm font-bold text-alerte">
-                      <UiIcon name="warn" className="size-4" />
-                      {t('common:safety')}
-                    </span>
-                  )}
-                </span>
-              </Link>
-              <button
-                type="button"
-                aria-pressed={on}
-                aria-label={`${tr(e.title, lang)} : ${on ? t('status.installed') : t('status.todo')}`}
-                onClick={() => toggle(e.id)}
-                className={`inline-flex min-h-touch shrink-0 items-center gap-1 rounded-md border-2 px-3 text-sm font-bold ${
-                  on ? 'border-ok bg-ok text-blanc' : 'border-ligne bg-fond text-gris'
-                }`}
-              >
-                {on && <UiIcon name="check" className="size-4" />}
-                {on ? t('status.installed') : t('status.todo')}
-              </button>
-            </li>
-          )
-        })}
-      </ul>
-
-      <Notice level="info">{t('common:progressOnPhone')}</Notice>
-
-      <section className="space-y-2 rounded-lg border border-ligne bg-blanc p-4">
-        <h2 className="text-lg font-bold text-bleu">{t('survey.title')}</h2>
-        <p>{t('survey.text')}</p>
-        <Link
-          to={ROUTES.questionnaire}
-          className="flex min-h-touch items-center justify-center gap-2 rounded-md border-2 border-bleu bg-blanc px-5 text-lg font-semibold text-bleu"
-        >
-          {t('survey.action')}
-          <UiIcon name="next" className="size-5 rtl:-scale-x-100" />
-        </Link>
-      </section>
+        <section className="space-y-2 rounded-lg md:col-start-1 md:row-start-3 md:self-start border border-ligne bg-blanc p-4">
+          <h2 className="text-lg font-bold text-bleu">{t('survey.title')}</h2>
+          <p>{t('survey.text')}</p>
+          <Link
+            to={ROUTES.questionnaire}
+            className="flex min-h-touch items-center justify-center gap-2 rounded-md border-2 border-bleu bg-blanc px-5 text-lg font-semibold text-bleu"
+          >
+            {t('survey.action')}
+            <UiIcon name="next" className="size-5 rtl:-scale-x-100" />
+          </Link>
+        </section>
+      </div>
     </Screen>
   )
 }
