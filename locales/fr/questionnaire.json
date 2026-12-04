@@ -22,5 +22,8 @@
   "backToKit": "Revenir à mon kit",
   "alreadyAnswered": "Vous avez déjà répondu sur ce téléphone. Merci !",
   "closed": "Le questionnaire n'est pas ouvert en ce moment.",
-  "error": "L'envoi n'a pas marché. Réessayez dans un moment."
+  "error": "L'envoi n'a pas marché. Réessayez dans un moment.",
+  "loading": "Chargement…",
+  "retry": "Réessayer",
+  "loadError": "Le questionnaire ne s'est pas chargé. Vérifiez la connexion."
 }
