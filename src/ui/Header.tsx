@@ -2,8 +2,10 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 /**
- * Bandeau bleu (charte) : logo dans un cartouche blanc, titre blanc, sur-titre orange clair.
- * `onBack` affiche une flèche retour (inversée automatiquement en arabe).
+ * En-tête clair (maquette 1) : fond de page, titre bleu en gras sur 2 lignes au plus.
+ * - Sans `title` : en-tête d'accueil, fin liseré bleu en haut, logo et nom de l'app.
+ * - `onBack` : bouton retour carré bordé (flèche inversée automatiquement en arabe).
+ * - `end` : petite info à droite (« 2 / 7 », « T2 / T3 »), affichée en gris.
  */
 export function Header({
   title,
@@ -17,29 +19,45 @@ export function Header({
   end?: ReactNode
 }) {
   const { t } = useTranslation()
+  const home = !title
   return (
-    <header className="sticky top-0 z-10 flex items-center gap-3 bg-bleu px-4 py-3 text-blanc">
-      {onBack ? (
+    <header
+      className={`sticky top-0 z-10 flex items-center gap-3 border-b border-ligne bg-fond/95 px-4 py-3 backdrop-blur ${
+        home ? 'border-t-4 border-t-bleu' : ''
+      }`}
+    >
+      {onBack && (
         <button
           type="button"
           onClick={onBack}
           aria-label={t('actions.back')}
-          className="flex size-touch items-center justify-center rounded-md hover:bg-blanc/10"
+          className="flex size-touch shrink-0 items-center justify-center rounded-md border border-ligne bg-blanc text-bleu hover:border-bleu"
         >
-          <span aria-hidden className="text-2xl rtl:-scale-x-100">
-            ←
-          </span>
+          <svg
+            aria-hidden
+            viewBox="0 0 24 24"
+            className="size-5 rtl:-scale-x-100"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
         </button>
-      ) : (
-        <span className="rounded-md bg-blanc p-1">
-          <img src="/img/logo.webp" alt={t('appName')} className="h-10 w-auto" />
-        </span>
       )}
+      {home && <img src="/img/logo.webp" alt="" className="h-10 w-auto" />}
       <div className="min-w-0 flex-1">
-        {kicker && <p className="text-sm font-semibold text-orange-clair">{kicker}</p>}
-        {title && <h1 className="truncate text-xl font-bold">{title}</h1>}
+        {kicker && <p className="text-sm font-semibold text-orange-fonce">{kicker}</p>}
+        {home ? (
+          <p className="text-lg font-bold text-bleu">{t('appName')}</p>
+        ) : (
+          <h1 className="line-clamp-2 text-xl leading-tight font-bold text-bleu">{title}</h1>
+        )}
       </div>
-      {end}
+      {/* Les lots passaient du texte clair pour l'ancien bandeau bleu : on force le gris. */}
+      {end && <div className="shrink-0 text-sm font-semibold text-gris *:text-gris!">{end}</div>}
     </header>
   )
 }
