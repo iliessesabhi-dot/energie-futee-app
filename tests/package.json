@@ -1,0 +1,18 @@
+{
+  "name": "energie-futee-tests",
+  "private": true,
+  "type": "module",
+  "description": "Tests de bout en bout (lot G) : parcours, accessibilité, hors connexion, arabe RTL",
+  "scripts": {
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
+    "e2e:report": "playwright show-report",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^26.6.6",
+    "playwright-core": "1.63.0"
+  }
+}
