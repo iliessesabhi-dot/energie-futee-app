@@ -2,7 +2,7 @@
 // Une classe ml-, mr-, left-, right-, text-left… casse la mise en page en arabe. Ce test lit le code de src/.
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 const RACINE = join(import.meta.dirname, '..', '..')
 const INTERDITES =
