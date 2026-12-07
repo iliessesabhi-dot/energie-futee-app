@@ -2,6 +2,7 @@
 // Stockée sur le téléphone (clé kitProgress), jamais envoyée au serveur.
 import { useSyncExternalStore } from 'react'
 import { storage } from '../../lib/storage'
+import { trackEvent } from '../../lib/track'
 import { EQUIPMENT_IDS, HOUSING_SIZES, type EquipmentId, type HousingSize, type KitProgress } from '../../types/domain'
 
 const isEquipmentId = (v: string): v is EquipmentId => (EQUIPMENT_IDS as readonly string[]).includes(v)
@@ -31,6 +32,11 @@ export function setInstalled(p: KitProgress, id: EquipmentId, installed: boolean
 /** Équipements posés, dans l'ordre du kit. */
 export function installedIds(p: KitProgress): EquipmentId[] {
   return EQUIPMENT_IDS.filter((id) => p[id]?.installed)
+}
+
+/** Les 7 équipements sont posés (écran « Bravo »). */
+export function isComplete(p: KitProgress): boolean {
+  return EQUIPMENT_IDS.every((id) => p[id]?.installed)
 }
 
 // ---------------------------------------------------------------- Magasin local
@@ -64,9 +70,10 @@ export function writeProgress(next: KitProgress) {
   listeners.forEach((l) => l())
 }
 
-/** Tout recommencer : efface le logement et les équipements cochés (la langue et le partenaire restent). */
+/** Tout recommencer : efface le logement, le chauffage et les équipements cochés (la langue et le partenaire restent). */
 export function resetKit() {
   storage.remove('housing')
+  storage.remove('heating')
   storage.remove('kitProgress')
   cache = {}
   listeners.forEach((l) => l())
@@ -77,14 +84,27 @@ export function resetProgressCache() {
   cache = null
 }
 
+/**
+ * Pose ou retire un équipement. Ne compte (installed / uninstalled) et n'écrit que si la valeur change.
+ * Renvoie true si ce changement amène à 7 sur 7 (l'appelant ouvre alors l'écran Bravo).
+ */
+function apply(id: EquipmentId, value: boolean): boolean {
+  const before = read()
+  if (!!before[id]?.installed === value) return false
+  const next = setInstalled(before, id, value)
+  writeProgress(next)
+  trackEvent(value ? 'installed' : 'uninstalled', { equipment: id })
+  return value && isComplete(next)
+}
+
 export function useKitProgress() {
   const progress = useSyncExternalStore(subscribe, read, read)
   return {
     progress,
     installed: installedIds(progress),
     isInstalled: (id: EquipmentId) => !!progress[id]?.installed,
-    set: (id: EquipmentId, value: boolean) => writeProgress(setInstalled(read(), id, value)),
-    toggle: (id: EquipmentId) => writeProgress(setInstalled(read(), id, !read()[id]?.installed)),
+    set: apply,
+    toggle: (id: EquipmentId) => apply(id, !read()[id]?.installed),
   }
 }
 
