@@ -1,13 +1,16 @@
 // Écran 2 (maquette 1) : le plateau reprend les 7 cases de la boîte du kit.
 // Toucher une case ou « À poser » coche l'équipement ; toucher la ligne ouvre la fiche.
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
+import { readHeating } from '../../lib/heating'
 import { equipements } from '../../lib/content'
 import { tr } from '../../lib/i18n'
 import { ficheUrl, ROUTES } from '../../routes'
 import type { Lang } from '../../types/domain'
 import { Gauge, Header, Notice, Screen, TabBar } from '../../ui'
 import { EquipmentIcon, UiIcon } from './components/icons'
+import { EffortLine, TwoPeopleBadge } from './components/EquipmentMeta'
+import { ReminderLink } from './components/ReminderLink'
 import { Savings } from './components/Savings'
 import { LANGUAGE_INFO } from '../../lib/languages'
 import { readHousing, useKitProgress } from './progress'
@@ -16,7 +19,10 @@ export default function MonKit() {
   const { t, i18n } = useTranslation(['kit', 'accueil', 'common'])
   const lang = i18n.language as Lang
   const { installed, isInstalled, toggle } = useKitProgress()
+  const navigate = useNavigate()
   const housing = readHousing()
+  const heating = readHeating()
+  const easyDone = equipements.slice(0, 4).every((e) => isInstalled(e.id))
   const total = equipements.length
 
   return (
@@ -63,46 +69,57 @@ export default function MonKit() {
               )
             })}
           </div>
-          <Gauge value={installed.length} max={total} label={t('progress', { count: installed.length, total })} />
-          <Savings installed={installed} housing={housing ?? 't2_t3'} />
+          <Gauge
+            value={installed.length}
+            max={total}
+            start={t('received')}
+            label={t('progress', { count: installed.length, total })}
+          />
+          <Savings installed={installed} housing={housing ?? 't2_t3'} heating={heating} />
         </section>
 
-        <ul className="md:col-start-2 md:row-span-3 md:row-start-1 divide-y divide-ligne rounded-lg border border-ligne bg-blanc">
-          {equipements.map((e) => {
-            const on = isInstalled(e.id)
-            return (
-              <li key={e.id} className="flex items-center gap-3 p-3">
-                <Link to={ficheUrl(e.id)} className="flex min-h-touch min-w-0 flex-1 items-center gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-md bg-surface text-bleu">
-                    <EquipmentIcon id={e.id} />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block leading-tight font-semibold text-bleu">{tr(e.title, lang)}</span>
-                    <span className="block text-sm text-gris">{tr(e.specs, lang)}</span>
-                    {e.notice.level === 'alert' && (
-                      <span className="inline-flex items-center gap-1 text-sm font-semibold text-alerte">
-                        <UiIcon name="warn" className="size-4" />
-                        {t('common:safety')}
-                      </span>
-                    )}
-                  </span>
-                </Link>
-                <button
-                  type="button"
-                  aria-pressed={on}
-                  aria-label={`${tr(e.title, lang)} : ${on ? t('status.installed') : t('status.todo')}`}
-                  onClick={() => toggle(e.id)}
-                  className={`inline-flex min-h-touch shrink-0 items-center gap-1 rounded-md border px-3 text-sm font-semibold transition-colors ${
-                    on ? 'border-ok bg-ok text-blanc' : 'border-ligne bg-blanc text-bleu hover:border-bleu'
-                  }`}
-                >
-                  {on && <UiIcon name="check" className="size-4" />}
-                  {on ? t('status.installed') : t('status.todo')}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
+        <div className="md:col-start-2 md:row-span-3 md:row-start-1 space-y-2">
+          {!easyDone && <p className="text-lg font-semibold text-bleu">{t('easyFirst')}</p>}
+          <ul className="divide-y divide-ligne rounded-lg border border-ligne bg-blanc">
+            {equipements.map((e) => {
+              const on = isInstalled(e.id)
+              return (
+                <li key={e.id} className="flex items-center gap-3 p-3">
+                  <Link to={ficheUrl(e.id)} className="flex min-h-touch min-w-0 flex-1 items-center gap-3">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-md bg-surface text-bleu">
+                      <EquipmentIcon id={e.id} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block leading-tight font-semibold text-bleu">{tr(e.title, lang)}</span>
+                      <EffortLine equipment={e} lang={lang} className="block text-sm text-gris" />
+                      {e.twoPeople && <TwoPeopleBadge className="me-2" />}
+                      {e.notice.level === 'alert' && (
+                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-alerte">
+                          <UiIcon name="warn" className="size-4" />
+                          {t('common:safety')}
+                        </span>
+                      )}
+                    </span>
+                  </Link>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    aria-label={`${tr(e.title, lang)} : ${on ? t('status.installed') : t('status.todo')}`}
+                    onClick={() => {
+                      if (toggle(e.id)) navigate(ROUTES.bravo)
+                    }}
+                    className={`inline-flex min-h-touch shrink-0 items-center gap-1 rounded-md border px-3 text-sm font-semibold transition-colors ${
+                      on ? 'border-ok bg-ok text-blanc' : 'border-ligne bg-blanc text-bleu hover:border-bleu'
+                    }`}
+                  >
+                    {on && <UiIcon name="check" className="size-4" />}
+                    {on ? t('status.installed') : t('status.todo')}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
 
         <div className="md:col-start-1 md:row-start-2">
           <Notice level="info">{t('common:progressOnPhone')}</Notice>
@@ -118,6 +135,8 @@ export default function MonKit() {
             {t('survey.action')}
             <UiIcon name="next" className="size-5 rtl:-scale-x-100" />
           </Link>
+          <ReminderLink />
+          <p className="text-sm text-gris">{t('reminder.hint')}</p>
         </section>
       </div>
     </Screen>
