@@ -1,10 +1,19 @@
 {
   "title": "My kit",
   "progress": "{{count}} installed out of {{total}}",
+  "received": "Kit received",
+  "easyFirst": "Start with the 4 easiest",
+  "duration": "About {{n}} min",
+  "noTool": "No tools",
+  "twoPeople": "Install with two people",
   "savings": {
     "title": "Estimated saving",
     "subtitle": "per year, based on ADEME figures",
-    "amount": "€{{amount}} per year"
+    "amount": "€{{amount}} per year",
+    "exampleHint": "Example figures, while we wait for ADEME figures.",
+    "empty": "Install a first item: we work out your savings.",
+    "emptyCollective": "Install an item for water or electricity: we work out your savings.",
+    "titleCollective": "Estimated saving on water and electricity"
   },
   "status": {
     "installed": "Done",
@@ -16,6 +25,34 @@
     "step": "Step {{n}}",
     "markInstalled": "Installed at home",
     "markNotInstalled": "Not yet installed",
-    "needHelp": "A problem? See the help"
+    "needHelp": "A problem? See the help",
+    "gain": "What you gain",
+    "next": "Next item",
+    "backToKit": "Back to my kit",
+    "listen": "Listen",
+    "stopListening": "Stop",
+    "video": "Watch the video",
+    "videoLabel": "Installation video, no sound"
+  },
+  "open": "Open the sheet",
+  "settings": "Change language and home",
+  "survey": {
+    "title": "Your opinion after 3 months",
+    "text": "Have you had the kit for 3 months? Tell us what has changed.",
+    "action": "Give my opinion"
+  },
+  "bravo": {
+    "title": "Well done!",
+    "text": "All 7 items are installed.",
+    "next": "What now?",
+    "habit": "In the evening, one click on the power strip.",
+    "tips": "See the tips",
+    "back": "Back to my kit"
+  },
+  "reminder": {
+    "action": "Add a reminder to my calendar",
+    "hint": "In 3 months, your phone will remind you to give your opinion.",
+    "summary": "Énergie Futée: your opinion after 3 months",
+    "description": "Tell us what has changed with the kit: {{url}}"
   }
 }

@@ -1,6 +1,15 @@
 {
   "title": "Help",
+  "intro": "Choose a topic",
+  "otherTopic": "Other item",
   "notSolved": "My problem is not solved",
   "restart": "Start again",
-  "contactCcas": "Contact the CCAS"
+  "seeAids": "See available help",
+  "notFound": "This page does not exist.",
+  "backToList": "Back to help",
+  "showScreen": "Show this screen to your adviser",
+  "equipment": "Item",
+  "problem": "Problem",
+  "whoCanHelp": "Who can help you?",
+  "noContact": "Keep your kit. Your social worker can help you."
 }
