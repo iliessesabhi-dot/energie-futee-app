@@ -5,7 +5,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { tr } from '../../lib/i18n'
+import { readHeating } from '../../lib/heating'
 import { isLang } from '../../lib/languages'
+import { usePartnerPublic } from '../../lib/partner'
+import { trackEvent } from '../../lib/track'
 import { ROUTES } from '../../routes'
 import { DEFAULT_LANG, type PublicQuestionnaire } from '../../types/domain'
 import { Button, Gauge, Header, Notice, Screen } from '../../ui'
@@ -41,6 +44,7 @@ export default function QuestionnaireRoutes() {
   const [values, setValues] = useState<Values>({})
   const [sending, setSending] = useState(false)
   const [sendError, setSendError] = useState(false)
+  const partner = usePartnerPublic()
 
   const load = useCallback(() => {
     setState({ step: 'loading' })
@@ -54,6 +58,12 @@ export default function QuestionnaireRoutes() {
   }, [])
 
   useEffect(load, [load])
+
+  // Compteur anonyme : la première question s'affiche (une fois par ouverture de l'app).
+  const asking = state.step === 'asking'
+  useEffect(() => {
+    if (asking) trackEvent('survey_open', { once: true })
+  }, [asking])
 
   // Lecteur d'écran : à chaque nouvelle question, le focus va sur son titre.
   const firstQuestion = useRef(true)
@@ -94,6 +104,7 @@ export default function QuestionnaireRoutes() {
             </p>
             <h2 className="text-xl font-semibold text-bleu">{t('thanks.title')}</h2>
             <p>{t('thanks.text')}</p>
+            {partner && <p className="text-gris">{t('thanks.partner', { partner: partner.name })}</p>}
           </div>
         )}
         {state.step !== 'loading' && state.step !== 'loadError' && (
@@ -128,9 +139,11 @@ export default function QuestionnaireRoutes() {
         partnerCode: readPartner(),
         lang,
         housing: readHousing(),
+        heating: readHeating(),
         answers: buildAnswers(questions, values),
       })
       markSent(questionnaire.id)
+      trackEvent('survey_sent')
       setState({ step: 'thanks' })
     } catch (error) {
       if (toSubmitError(error) === 'questionnaire_closed') setState({ step: 'closed' })

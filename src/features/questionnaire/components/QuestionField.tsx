@@ -1,8 +1,18 @@
 // Lot C — champ de réponse d'une question, selon son type.
 import { useTranslation } from 'react-i18next'
 import { tr } from '../../../lib/i18n'
-import type { AnswerValue, Faces3Value, Lang, Question } from '../../../types/domain'
+import {
+  EQUIPMENT_IDS,
+  type AnswerValue,
+  type EquipmentId,
+  type Faces3Value,
+  type Lang,
+  type Question,
+} from '../../../types/domain'
+import { EquipmentIcon } from '../../../ui'
 import { toggleOption } from '../logic'
+
+const isEquipmentId = (v: string): v is EquipmentId => (EQUIPMENT_IDS as readonly string[]).includes(v)
 
 const FACES: { value: Faces3Value; emoji: string }[] = [
   { value: 'bad', emoji: '🙁' },
@@ -111,6 +121,7 @@ export function QuestionField({
             className={choiceClass(selected)}
           >
             <Mark selected={selected} round={!multiple} />
+            {isEquipmentId(o.value) && <EquipmentIcon id={o.value} className="size-7 shrink-0 text-bleu" />}
             <span>{tr(o.label, lang)}</span>
           </button>
         )

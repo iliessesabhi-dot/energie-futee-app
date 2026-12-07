@@ -1,7 +1,7 @@
 // Lot C — appels aux RPC publiques du questionnaire (contrat du lot 0, voir AGENTS.md).
 import { supabase } from '../../lib/supabase'
 import type { Json } from '../../types/db'
-import type { AnswerInput, HousingSize, Lang, PublicQuestionnaire } from '../../types/domain'
+import type { AnswerInput, HeatingType, HousingSize, Lang, PublicQuestionnaire } from '../../types/domain'
 import { parseQuestionnaire } from './logic'
 
 /** Questionnaire publié pour ce partenaire (ou le questionnaire commun). null s'il n'y en a pas. */
@@ -17,6 +17,7 @@ export async function sendResponse(input: {
   partnerCode: string | null
   lang: Lang
   housing: HousingSize | null
+  heating: HeatingType | null
   answers: AnswerInput[]
 }): Promise<string> {
   const { data, error } = await supabase.rpc('submit_response', {
@@ -24,6 +25,7 @@ export async function sendResponse(input: {
     p_partner_code: input.partnerCode,
     p_lang: input.lang,
     p_housing: input.housing,
+    p_heating: input.heating,
     // AnswerInput est du JSON pur (chaînes et tableaux de chaînes)
     p_answers: input.answers as unknown as Json,
   })
