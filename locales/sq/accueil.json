@@ -10,5 +10,20 @@
     "t2_t3Hint": "Apartament me 2 ose 3 dhoma",
     "t4_plus": "4 dhoma ose më shumë",
     "t4_plusHint": "Apartament i madh ose shtëpi"
+  },
+  "heating": {
+    "title": "Ngrohja juaj",
+    "electric": "Kaloriferë elektrikë",
+    "boiler": "Kaldajë në shtëpinë time",
+    "collective": "Ngrohja e ndërtesës",
+    "dont_know": "Nuk e di"
+  },
+  "continue": "Kthehu te kiti im",
+  "reset": {
+    "action": "Fillo nga e para",
+    "question": "Të fshihen banesa, ngrohja dhe pajisjet e shënuara?",
+    "confirm": "Po, fshiji të gjitha",
+    "cancel": "Anulo",
+    "done": "U fshi. Mund të filloni përsëri."
   }
 }

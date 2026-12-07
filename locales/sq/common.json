@@ -4,7 +4,7 @@
   "nav": {
     "kit": "Kiti im",
     "aide": "Ndihmë",
-    "ecogestes": "Këshilla për kursim",
+    "ecogestes": "Këshilla",
     "label": "Menyja kryesore"
   },
   "actions": {
@@ -22,5 +22,11 @@
   "safety": "Siguria",
   "example": "Shembull",
   "offline": "Nuk ka lidhje. Fletët lexohen ende.",
-  "progressOnPhone": "Përparimi juaj mbetet në këtë telefon. Mund të fshihet nëse ndërroni telefon."
+  "progressOnPhone": "Përparimi juaj mbetet në këtë telefon. Mund të fshihet nëse ndërroni telefon.",
+  "about": "Rreth nesh",
+  "contact": {
+    "call": "Telefono",
+    "hours": "Orari",
+    "place": "Adresa"
+  }
 }

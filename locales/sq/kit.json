@@ -1,10 +1,19 @@
 {
   "title": "Kiti im",
   "progress": "{{count}} të vendosura nga {{total}}",
+  "received": "Kiti u mor",
+  "easyFirst": "Filloni me 4 më të lehtat",
+  "duration": "Rreth {{n}} min",
+  "noTool": "Pa vegla",
+  "twoPeople": "Vendoset me dy veta",
   "savings": {
     "title": "Kursimi i vlerësuar",
     "subtitle": "në vit, sipas shifrave të ADEME",
-    "amount": "{{amount}} € në vit"
+    "amount": "{{amount}} € në vit",
+    "exampleHint": "Shifra shembull, derisa të vijnë shifrat e ADEME.",
+    "empty": "Vendosni një pajisje të parë: ne llogarisim kursimet tuaja.",
+    "emptyCollective": "Vendosni një pajisje për ujin ose energjinë elektrike: ne llogarisim kursimet tuaja.",
+    "titleCollective": "Kursimi i vlerësuar për ujin dhe energjinë elektrike"
   },
   "status": {
     "installed": "Vendosur",
@@ -16,6 +25,34 @@
     "step": "Hapi {{n}}",
     "markInstalled": "E vendosa në shtëpi",
     "markNotInstalled": "Ende e pavendosur",
-    "needHelp": "Ndonjë problem? Shihni ndihmën"
+    "needHelp": "Ndonjë problem? Shihni ndihmën",
+    "gain": "Çfarë fitoni",
+    "next": "Pajisja tjetër",
+    "backToKit": "Kthehu te kiti im",
+    "listen": "Dëgjo",
+    "stopListening": "Ndalo",
+    "video": "Shiko videon",
+    "videoLabel": "Video e vendosjes, pa zë"
+  },
+  "open": "Hap fletën",
+  "settings": "Ndrysho gjuhën dhe banesën",
+  "survey": {
+    "title": "Mendimi juaj pas 3 muajsh",
+    "text": "E keni kitin prej 3 muajsh? Na tregoni çfarë ka ndryshuar.",
+    "action": "Jep mendimin tim"
+  },
+  "bravo": {
+    "title": "Bravo!",
+    "text": "Të 7 pajisjet janë vendosur.",
+    "next": "Po tani?",
+    "habit": "Në mbrëmje, një klik te zgjatuesi.",
+    "tips": "Shiko këshillat",
+    "back": "Kthehu te kiti im"
+  },
+  "reminder": {
+    "action": "Shto një përkujtues në kalendarin tim",
+    "hint": "Pas 3 muajsh, telefoni do t'ju kujtojë të jepni mendimin.",
+    "summary": "Énergie Futée: mendimi juaj pas 3 muajsh",
+    "description": "Na tregoni çfarë ndryshoi me kitin: {{url}}"
   }
 }

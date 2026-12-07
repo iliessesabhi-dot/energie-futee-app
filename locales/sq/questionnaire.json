@@ -17,10 +17,14 @@
   "progress": "Pyetja {{n}} nga {{total}}",
   "thanks": {
     "title": "Faleminderit!",
-    "text": "Përgjigjet tuaja ndihmojnë CCAS të mbështesë më mirë familjet."
+    "text": "Përgjigjet tuaja ndihmojnë të përmirësohet kiti për familjet.",
+    "partner": "Rezultatet anonime ndahen me: {{partner}}"
   },
   "backToKit": "Kthehu te kiti im",
   "alreadyAnswered": "Keni përgjigjur tashmë nga ky telefon. Faleminderit!",
   "closed": "Pyetësori nuk është i hapur tani.",
-  "error": "Dërgimi nuk funksionoi. Provoni pas pak."
+  "error": "Dërgimi nuk funksionoi. Provoni pas pak.",
+  "loading": "Po ngarkohet…",
+  "retry": "Provo përsëri",
+  "loadError": "Pyetësori nuk u ngarkua. Kontrolloni lidhjen."
 }

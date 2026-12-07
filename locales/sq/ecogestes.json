@@ -1,10 +1,17 @@
 {
-  "title": "Këshilla për kursim",
+  "title": "Këshilla",
+  "weekly": {
+    "title": "Këshilla e javës"
+  },
   "energyLabel": {
-    "title": "Si të lexoni etiketën e energjisë"
+    "title": "Si të lexoni etiketën e energjisë",
+    "scale": "A harxhon më pak. G harxhon më shumë."
   },
   "top": {
     "title": "Çfarë harxhon më shumë"
+  },
+  "tips": {
+    "title": "Zakone të mira"
   },
   "aids": {
     "title": "Keni nevojë për ndihmë?",
