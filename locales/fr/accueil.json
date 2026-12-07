@@ -11,10 +11,17 @@
     "t4_plus": "T4 et plus",
     "t4_plusHint": "4 pièces ou plus"
   },
+  "heating": {
+    "title": "Votre chauffage",
+    "electric": "Radiateurs électriques",
+    "boiler": "Chaudière chez moi",
+    "collective": "Chauffage de l'immeuble",
+    "dont_know": "Je ne sais pas"
+  },
   "continue": "Revenir à mon kit",
   "reset": {
     "action": "Repartir de zéro",
-    "question": "Effacer le logement et les équipements cochés ?",
+    "question": "Effacer le logement, le chauffage et les équipements cochés ?",
     "confirm": "Oui, tout effacer",
     "cancel": "Annuler",
     "done": "C'est effacé. Vous pouvez recommencer."

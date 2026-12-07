@@ -12,6 +12,10 @@ export interface StorageSchema {
   kitProgress: string
   /** Ids des questionnaires déjà envoyés depuis ce téléphone (lot C), JSON string[] */
   surveysSent: string
+  /** Chauffage du foyer choisi à l'accueil (lot A), une valeur de HeatingType */
+  heating: string
+  /** Nom et contact publics du partenaire du QR, gardés pour le hors connexion, JSON de { code, info: PartnerPublic } */
+  partnerInfo: string
 }
 
 const PREFIX = 'ef:'

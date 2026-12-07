@@ -3,7 +3,8 @@
   "equipements": [
     {
       "id": "ampoule",
-      "order": 1,
+      "order": 4,
+      "minutes": 5,
       "title": {
         "fr": "Ampoule LED filament",
         "en": "LED filament bulb",
@@ -92,7 +93,8 @@
     },
     {
       "id": "coupe-veille",
-      "order": 2,
+      "order": 3,
+      "minutes": 5,
       "title": {
         "fr": "Bloc 4 prises coupe-veille",
         "en": "4-socket power strip",
@@ -158,6 +160,12 @@
           }
         }
       ],
+      "extra": {
+        "level": "alert",
+        "text": {
+          "fr": "Ne branchez pas la box si elle sert à une téléassistance, un téléphone fixe ou une alarme."
+        }
+      },
       "gain": {
         "fr": "Les appareils éteints ne consomment plus rien la nuit.",
         "en": "Switched-off devices use nothing at night.",
@@ -181,7 +189,8 @@
     },
     {
       "id": "robinet",
-      "order": 3,
+      "order": 5,
+      "minutes": 5,
       "title": {
         "fr": "Kit robinet",
         "en": "Tap kit",
@@ -270,7 +279,13 @@
     },
     {
       "id": "joint",
-      "order": 4,
+      "order": 7,
+      "minutes": 20,
+      "tools": {
+        "fr": "Ciseaux et un chiffon"
+      },
+      "twoPeople": true,
+      "heating": true,
       "title": {
         "fr": "Joint portes et fenêtres",
         "en": "Door and window seal",
@@ -359,7 +374,13 @@
     },
     {
       "id": "bas-de-porte",
-      "order": 5,
+      "order": 6,
+      "minutes": 10,
+      "tools": {
+        "fr": "Ciseaux et alcool ménager"
+      },
+      "twoPeople": true,
+      "heating": true,
       "title": {
         "fr": "Bas de porte adhésif",
         "en": "Door draught stopper",
@@ -448,7 +469,9 @@
     },
     {
       "id": "thermometre",
-      "order": 6,
+      "order": 1,
+      "minutes": 1,
+      "heating": true,
       "title": {
         "fr": "Thermomètre intérieur",
         "en": "Room thermometer",
@@ -514,6 +537,13 @@
           }
         }
       ],
+      "extra": {
+        "level": "info",
+        "text": {
+          "fr": "Moins de 18 °C dans la pièce de vie ? C'est trop froid pour la santé (repère OMS). Parlez-en à votre bailleur ou à votre conseiller."
+        },
+        "contact": true
+      },
       "gain": {
         "fr": "Un degré de moins, une facture plus légère.",
         "en": "One degree less, a lighter bill.",
@@ -522,6 +552,9 @@
         "sq": "Një gradë më pak, një faturë më e lehtë.",
         "de": "Ein Grad weniger, eine niedrigere Rechnung.",
         "ro": "Un grad mai puțin, o factură mai mică."
+      },
+      "gainCollective": {
+        "fr": "19 °C : le bon repère pour le confort et la santé."
       },
       "image": "/img/thermometre.webp",
       "imageAlt": {
@@ -537,7 +570,8 @@
     },
     {
       "id": "sablier",
-      "order": 7,
+      "order": 2,
+      "minutes": 2,
       "title": {
         "fr": "Sablier de douche",
         "en": "Shower timer",

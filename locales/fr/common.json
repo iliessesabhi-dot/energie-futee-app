@@ -4,7 +4,7 @@
   "nav": {
     "kit": "Mon kit",
     "aide": "Dépannage",
-    "ecogestes": "Écogestes",
+    "ecogestes": "Astuces",
     "label": "Menu principal"
   },
   "actions": {
@@ -22,5 +22,11 @@
   "safety": "Sécurité",
   "example": "Exemple",
   "offline": "Pas de connexion. Les fiches restent lisibles.",
-  "progressOnPhone": "Votre progression reste sur ce téléphone. Elle peut s'effacer si vous changez de téléphone."
+  "progressOnPhone": "Votre progression reste sur ce téléphone. Elle peut s'effacer si vous changez de téléphone.",
+  "about": "Qui sommes-nous ?",
+  "contact": {
+    "call": "Appeler",
+    "hours": "Horaires",
+    "place": "Adresse"
+  }
 }

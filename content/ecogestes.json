@@ -245,7 +245,8 @@
         "sq": "Në mbrëmje, fikni zgjatuesin.",
         "de": "Abends die Steckdosenleiste ausschalten.",
         "ro": "Seara, opriți prelungitorul."
-      }
+      },
+      "equipment": "coupe-veille"
     },
     {
       "id": "lumiere",
@@ -271,7 +272,8 @@
         "sq": "Ajrosni 5 deri 10 minuta në ditë, me ngrohjen fikur.",
         "de": "Täglich 5 bis 10 Minuten lüften, Heizung aus.",
         "ro": "Aerisiți 5–10 minute pe zi, cu căldura oprită."
-      }
+      },
+      "season": "winter"
     },
     {
       "id": "volets",
@@ -284,7 +286,8 @@
         "sq": "Natën, mbyllni grilat dhe perdet.",
         "de": "Nachts Rollläden und Vorhänge schließen.",
         "ro": "Noaptea, închideți obloanele și draperiile."
-      }
+      },
+      "season": "winter"
     },
     {
       "id": "radiateur",
@@ -297,7 +300,8 @@
         "sq": "Mos i mbuloni kaloriferët, as për të tharë rrobat.",
         "de": "Heizkörper nicht abdecken, auch nicht mit Wäsche.",
         "ro": "Nu acoperiți caloriferele, nici ca să uscați rufe."
-      }
+      },
+      "season": "winter"
     },
     {
       "id": "nuit",
@@ -310,7 +314,9 @@
         "sq": "Ulni ngrohjen natën dhe kur dilni.",
         "de": "Heizung nachts und beim Weggehen herunterdrehen.",
         "ro": "Dați căldura mai încet noaptea și când plecați."
-      }
+      },
+      "season": "winter",
+      "heatingControl": true
     },
     {
       "id": "couvercle",
@@ -350,6 +356,39 @@
         "de": "Wasser zudrehen beim Einseifen oder Zähneputzen.",
         "ro": "Închideți robinetul când vă săpuniți sau vă spălați pe dinți."
       }
+    },
+    {
+      "id": "volets-ete",
+      "icon": "curtain",
+      "text": {
+        "fr": "En été, fermez volets et rideaux le jour."
+      },
+      "season": "summer"
+    },
+    {
+      "id": "aerer-nuit",
+      "icon": "window",
+      "text": {
+        "fr": "En été, aérez la nuit, quand l'air est plus frais."
+      },
+      "season": "summer"
+    },
+    {
+      "id": "thermometre",
+      "icon": "thermometer",
+      "text": {
+        "fr": "Regardez le thermomètre : 19 °C, c'est le repère."
+      },
+      "season": "winter",
+      "equipment": "thermometre"
+    },
+    {
+      "id": "sablier",
+      "icon": "hourglass",
+      "text": {
+        "fr": "Douche : retournez le sablier. 5 minutes, c'est un repère."
+      },
+      "equipment": "sablier"
     }
   ]
 }

@@ -17,7 +17,8 @@
   "progress": "Question {{n}} sur {{total}}",
   "thanks": {
     "title": "Merci !",
-    "text": "Vos réponses aident le CCAS à mieux accompagner les familles."
+    "text": "Vos réponses aident à améliorer le kit pour les familles.",
+    "partner": "Résultats anonymes partagés avec : {{partner}}"
   },
   "backToKit": "Revenir à mon kit",
   "alreadyAnswered": "Vous avez déjà répondu sur ce téléphone. Merci !",

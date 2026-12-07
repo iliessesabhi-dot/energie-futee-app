@@ -40,7 +40,7 @@ Un lot = un dossier = une branche = des petites PR. **Ne modifiez pas les dossie
 | C. Questionnaire public | une question par écran, envoi anonyme, une réponse par téléphone | `src/features/questionnaire/` | `lot-c/*` |
 | D. Tableau de bord | connexion par mot de passe, rôles, indicateurs, filtres, export Excel, bilan PDF | `src/features/admin/tableau/` | `lot-d/*` |
 | E. Éditeur, partenaires | questions (modifier, ajouter, désactiver, réordonner), aperçu, publication, partenaires, QR, écran « Créer un compte » | `src/features/admin/editeur/` | `lot-e/*` |
-| F. Contenus | textes des fiches, FAQ, écogestes, chiffres fictifs, traductions, images | `content/`, `locales/` (sauf `common.json`), `public/img/` | `lot-f/*` |
+| F. Contenus | textes des fiches, FAQ, écogestes, chiffres fictifs, traductions, images, page « Qui sommes-nous » | `content/`, `locales/` (sauf `common.json`), `public/img/`, `public/video/`, `src/features/apropos/` | `lot-f/*` |
 | G. Qualité | Playwright, accessibilité, hors connexion, téléphone lent | `tests/` | `lot-g/*` |
 
 Code partagé à l'intérieur d'un lot : sous-dossiers libres dans votre dossier (`components/`, `hooks/`…).
@@ -57,24 +57,32 @@ sur ses URL (voir `src/routes.ts`). Il gère ses sous-routes avec `<Routes>` de 
 
 | Table | Contenu | Écrit par | Lu par |
 | --- | --- | --- | --- |
-| `partners` | structure, `code` du QR (`mulhouse`) | association | association, CCAS (la sienne) |
+| `partners` | structure, `code` du QR (`mulhouse`), contact pour les familles (`contact_phone`, `contact_hours` multilingue, `contact_place`) | association | association, CCAS (la sienne) ; public : nom et contact par `get_partner_public` |
 | `questionnaires` | titre, partenaire (null = tous), statut `draft/published/closed`, dates | association | public si publié |
 | `questions` | type, `label` en JSON multilingue, `options`, ordre, obligatoire, actif | association | public si actif et publié |
-| `responses` | questionnaire, partenaire, langue, logement, **jour** d'envoi | RPC `submit_response` | association |
+| `responses` | questionnaire, partenaire, langue, logement, chauffage (`heating`), **jour** d'envoi | RPC `submit_response` | association |
 | `answers` | valeur d'une réponse | RPC `submit_response` | association |
 | `faq_views` | nœud FAQ vu, langue, partenaire, jour | RPC `log_faq_view` | association |
+| `app_events` | compteur de parcours : événement (`AppEvent`), équipement, langue, partenaire, jour | RPC `log_app_event` | association |
 | `staff` | compte back-office, rôle `association` / `partner`, partenaire, `is_superadmin` | base (à la 1re connexion) ; admin | chacun sa ligne ; association |
 | `staff_invites` | comptes créés depuis l'écran « Créer un compte » (e-mail, rôle, partenaire) | admin association | association |
 
 RPC (appel : `supabase.rpc('nom', {...})`) :
 
 - `get_partner_name(p_code)` → nom de la structure ou null (public, pour « Kit remis par »)
+- `get_partner_public(p_code)` → `PartnerPublic | null` : nom et contact d'aide de la structure (public).
+  Côté app : `usePartnerPublic()` de `src/lib/partner.ts` (gardé sur le téléphone pour le hors connexion) et le
+  composant `PartnerContact`. Afficher seulement si `hasContact(partner)`.
 - `get_published_questionnaire(p_partner_code)` → `PublicQuestionnaire | null` (public)
-- `submit_response(p_questionnaire_id, p_partner_code, p_lang, p_housing, p_answers)` → id (public).
+- `submit_response(p_questionnaire_id, p_partner_code, p_lang, p_housing, p_answers, p_heating?)` → id (public).
+  `p_heating` : `HeatingType` choisi à l'accueil, ou null ; une valeur inconnue est ignorée.
   Erreurs : voir `SubmitError` dans `src/types/domain.ts`.
 - `log_faq_view(p_node_id, p_lang, p_partner_code)` (public)
+- `log_app_event(p_event, p_equipment, p_lang, p_partner_code)` (public) : côté app, toujours par `trackEvent()` de
+  `src/lib/track.ts` (langue et partenaire ajoutés tout seuls, rien hors connexion, option `once`).
+  Équipement obligatoire pour `fiche_open`, `installed`, `uninstalled`, interdit pour les autres.
 - `partner_stats(p_partner_id, p_from, p_to)` → `PartnerStats` (back-office ; partenaire : sa structure seulement,
-  `below_threshold` sous 5 réponses ; jamais de texte libre)
+  `below_threshold` sous 5 réponses ; jamais de texte libre ; `by_heating` depuis la migration 0400)
 - `keepalive_ping()` : anti-pause, appelé par le cron.
 
 Comptes du back-office : **aucun e-mail**. L'écran « Créer un compte » (lot E) appelle la fonction Supabase
@@ -102,7 +110,9 @@ Textes libres : 280 caractères maximum.
 
 ### Langues — `locales/<langue>/<écran>.json`
 
-- Espaces de noms : `common`, `accueil`, `kit`, `aide`, `ecogestes`, `questionnaire`.
+- Espaces de noms : `common`, `accueil`, `kit`, `aide`, `ecogestes`, `questionnaire`, `apropos`.
+- Première visite : l'app s'ouvre dans la langue du téléphone si elle la connaît (`detectLang`), sinon en français.
+  Le choix de la personne (sélecteur de l'accueil) est gardé et passe devant.
   `useTranslation('kit')` puis `t('sheet.markInstalled')`, ou `t('common:actions.next')`.
 - Le français est la référence : toute clé existe d'abord dans `locales/fr/`. Les autres langues peuvent
   manquer une clé (repli automatique sur le français) mais ne doivent pas en inventer.
@@ -129,7 +139,9 @@ Textes libres : 280 caractères maximum.
   logo ; `end` s'affiche en gris, ne pas lui donner de couleur), `Gauge`, `Notice` (alerte sécurité en
   rouge), `LanguagePicker` (7 langues : nom + code gris, sans drapeau), `Screen` (colonne 480 px max, 960 px à partir de md avec `wide` ; fond
   crème autour sur ordinateur), `TabBar` (onglets du bas Mon kit / Dépannage / Écogestes, à passer en
-  `footer` de `Screen`). Pas de bandeau bleu plein en haut des écrans : la règle « bandeau bleu » de la
+  `footer` de `Screen`), `EquipmentIcon` (pictogrammes des 7 équipements, aussi dans le questionnaire),
+  `PartnerContact` (nom, bouton d'appel, horaires, lieu ; données de `usePartnerPublic()`), `Gauge` avec `start`
+  (« Kit reçu » : la barre part d'un premier pas rempli). Pas de bandeau bleu plein en haut des écrans : la règle « bandeau bleu » de la
   charte vaut pour l'imprimé (revue design du 4 déc.).
 - Mise en page de référence : maquette 1 (`maquettes/maquettes-energie-futee.html` du projet).
 
@@ -138,27 +150,39 @@ Textes libres : 280 caractères maximum.
 Formats typés dans `src/types/domain.ts`, chargés par `src/lib/content.ts`, vérifiés par
 `src/lib/content.test.ts` (un contenu invalide fait échouer la CI).
 
-- `equipements.json` : les 7 fiches (`Equipment`), exactement 3 étapes chacune. Exemple complet : `coupe-veille`.
-  Les autres ont `"À rédiger (lot F)"`.
+- `equipements.json` : les 7 fiches (`Equipment`), exactement 3 étapes chacune. `order` = ordre d'affichage, du plus
+  facile au plus long (thermomètre, sablier, bloc de prises, ampoule, robinet, bas de porte, joint) ; `minutes`
+  (estimation à chronométrer), `tools` (absent = sans outil), `twoPeople`, `heating` (lié au chauffage : hors de
+  l'économie en euros en chauffage collectif, `gainCollective` remplace `gain`), `extra` (deuxième consigne sous les
+  étapes ; `contact` = montrer le contact du partenaire), `video` (`/video/<id>.mp4`, chargée à la demande).
+  `EQUIPMENT_IDS` garde l'ordre du devis et sert de clé partout.
 - `faq.json` : arbre de boutons (`FaqContent`) ; `entries` = points d'entrée, `nodes` = questions/réponses.
   Exemple complet : `robinet.fuite`. **Ne jamais renommer un id publié** (il sert au compteur `faq_views`).
   Clic « Mon problème n'est pas réglé » : compté dans `faq_views` sous l'id `<entrée>.non-regle`
   (ex. `robinet.non-regle`), qui n'existe pas dans `faq.json` (convention lot B, à lire par le lot D).
-- `ecogestes.json` : étiquette énergie, 3 postes énergivores, aides, écogestes (`EcoContent`).
+- `ecogestes.json` : étiquette énergie, 3 postes énergivores, aides, écogestes (`EcoContent`). Chaque geste peut
+  porter `season` (`winter` octobre-avril, `summer` mai-septembre), `equipment` (proposé une fois posé) et
+  `heatingControl` (écarté en chauffage collectif) : ils servent au « geste de la semaine ».
+- `apropos.json` : photos réelles de la page « Qui sommes-nous » (kit, ESAT, remise), vide tant qu'il n'y en a pas.
 - `economies.json` : euros par équipement et par logement. **Chiffres fictifs** (`fictitious: true`) :
   l'app affiche « Exemple » tant que c'est vrai.
 - Images : `public/img/<id-equipement>.webp` (images générées ; remplacées en janvier par les photos
   EQWERGY au même nom, sans toucher au code). Jamais de photo prise sur le net.
+- Vidéos de pose : `public/video/<id>.mp4` (10 à 20 s, sans paroles, moins de 2 Mo), hors du cache hors connexion.
+  Mode d'emploi du tournage : `docs/videos-de-pose.md`.
 
 ### Stockage sur le téléphone — `src/lib/storage.ts`
 
-Clés : `lang`, `housing`, `partner`, `kitProgress` (lot A), `surveysSent` (lot C). Toujours via `storage`
-(résiste à la navigation privée). Rien n'est envoyé au serveur.
+Clés : `lang`, `housing`, `heating` (lot A, lu avec `readHeating()` de `src/lib/heating.ts`), `partner`,
+`partnerInfo` (contact public du partenaire, `src/lib/partner.ts`), `kitProgress` (lot A), `surveysSent` (lot C).
+Toujours via `storage` (résiste à la navigation privée). Rien de ce stockage n'est envoyé au serveur, sauf le
+logement et le chauffage, joints au questionnaire anonyme.
 
 ### URL — `src/routes.ts`
 
-`/` accueil, `/b/<partenaire>` QR du kit, `/kit`, `/kit/<équipement>`, `/aide`, `/aide/<entrée>`,
-`/ecogestes`, `/q` et `/q/<partenaire>` questionnaire, `/admin…` back-office.
+`/` accueil, `/b/<partenaire>` QR du kit, `/kit`, `/kit/<équipement>`, `/kit/bravo` (7 sur 7), `/aide`,
+`/aide/<entrée>`, `/ecogestes` (onglet « Astuces »), `/q` et `/q/<partenaire>` questionnaire,
+`/qui-sommes-nous`, `/admin…` back-office. Les QR `/b/…` et `/q/…` sont comptés (`qr_kit`, `qr_survey`).
 
 ## Façon de travailler
 

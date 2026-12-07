@@ -1326,6 +1326,12 @@
             "ro": "Merge fără internet?"
           },
           "next": "appli.hors-ligne"
+        },
+        {
+          "label": {
+            "fr": "Que compte l'application ?"
+          },
+          "next": "appli.compteur"
         }
       ]
     },
@@ -1364,13 +1370,7 @@
         "ro": "Spuneți-vă părerea după 3 luni"
       },
       "text": {
-        "fr": "Il ouvre un questionnaire de moins d'une minute. Vos réponses aident le CCAS à savoir si le kit est utile.",
-        "en": "It opens a questionnaire that takes less than a minute. Your answers help the CCAS know if the kit is useful.",
-        "ar": "يفتح استبيانًا يستغرق أقل من دقيقة. تساعد إجاباتك المركز (CCAS) على معرفة فائدة العدّة.",
-        "tr": "Bir dakikadan kısa süren bir anket açar. Cevaplarınız CCAS'ın kitin işe yarayıp yaramadığını anlamasına yardım eder.",
-        "sq": "Hap një pyetësor që zgjat më pak se një minutë. Përgjigjet tuaja ndihmojnë CCAS të dijë nëse kiti është i dobishëm.",
-        "de": "Er öffnet einen Fragebogen, der weniger als eine Minute dauert. Ihre Antworten zeigen dem CCAS, ob das Set nützlich ist.",
-        "ro": "Deschide un chestionar de mai puțin de un minut. Răspunsurile ajută CCAS să afle dacă kitul este util."
+        "fr": "Il ouvre un questionnaire de moins d'une minute. Vos réponses aident à savoir si le kit est utile."
       }
     },
     {
@@ -1415,6 +1415,16 @@
         "sq": "Herën e parë ju duhet 4G ose wifi. Pastaj fletët lexohen pa lidhje. Pyetësori ka nevojë për internet.",
         "de": "Beim ersten Mal brauchen Sie 4G oder WLAN. Danach sind die Anleitungen auch offline lesbar. Der Fragebogen braucht Internet.",
         "ro": "Prima dată aveți nevoie de 4G sau wifi. Apoi fișele se pot citi fără internet. Chestionarul are nevoie de internet."
+      }
+    },
+    {
+      "id": "appli.compteur",
+      "kind": "answer",
+      "title": {
+        "fr": "Des clics, sans savoir qui vous êtes"
+      },
+      "text": {
+        "fr": "L'app compte les QR scannés, les fiches ouvertes et les équipements cochés. Sans nom, sans identifiant, sans cookie. Ces chiffres aident à améliorer le kit."
       }
     }
   ]

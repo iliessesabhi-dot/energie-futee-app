@@ -1,9 +1,10 @@
 -- Données de test (base locale uniquement, jamais en production).
 -- Rejoué par `npx supabase db reset`.
 
-insert into public.partners (id, code, name) values
-  ('00000000-0000-4000-a000-000000000001', 'mulhouse', 'CCAS de Mulhouse'),
-  ('00000000-0000-4000-a000-000000000002', 'demo', 'Structure de démonstration');
+insert into public.partners (id, code, name, contact_phone, contact_hours, contact_place) values
+  ('00000000-0000-4000-a000-000000000001', 'mulhouse', 'CCAS de Mulhouse', '03 89 00 00 00',
+   '{"fr": "Du lundi au vendredi, 9 h à 12 h", "en": "Monday to Friday, 9 am to 12 pm"}', 'Accueil du CCAS (adresse fictive)'),
+  ('00000000-0000-4000-a000-000000000002', 'demo', 'Structure de démonstration', null, null, null);
 
 -- Questionnaire de suivi à 3 mois (cahier des charges, écran 5), commun à tous les partenaires
 insert into public.questionnaires (id, title, status) values
