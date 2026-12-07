@@ -21,7 +21,7 @@ export default function Accueil() {
   const [heating, setHeating] = useState<HeatingType | null>(readHeating)
   const partner = usePartnerPublic()?.name
   const { installed } = useKitProgress()
-  const [returning] = useState(() => housing !== null || installed.length > 0)
+  const [returning] = useState(() => housing !== null || heating !== null || installed.length > 0)
   const [reset, setReset] = useState<'idle' | 'ask' | 'done'>('idle')
   const canReset = returning && (housing !== null || heating !== null || installed.length > 0)
 

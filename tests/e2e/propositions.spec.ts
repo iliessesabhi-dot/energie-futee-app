@@ -45,7 +45,7 @@ test.describe('chauffage (proposition 5)', () => {
   })
 })
 
-test.describe('écran Bravo (proposition 2)', () => {
+test.describe('écran Bravo (proposition 4)', () => {
   test('les 7 cochés ouvrent Bravo ; décocher puis recocher le rouvre ; à 6 sur 7 on revient au kit', async ({
     page,
   }) => {
@@ -96,7 +96,7 @@ test.describe('écran Bravo (proposition 2)', () => {
   })
 })
 
-test.describe('rappel agenda (proposition 3)', () => {
+test.describe('rappel agenda (proposition 8.2)', () => {
   /** Date à J+90 au format AAAAMMJJ, jour de Paris (le fuseau du téléphone simulé). */
   function jourPlus90() {
     const [a, m, j] = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' }).split('-').map(Number)
@@ -132,7 +132,7 @@ test.describe('rappel agenda (proposition 3)', () => {
   })
 })
 
-test.describe('langue du téléphone (proposition 4)', () => {
+test.describe('langue du téléphone (proposition 12)', () => {
   const cas = [
     { locale: 'ar-MA', lang: 'ar', dir: 'rtl' },
     { locale: 'sq-AL', lang: 'sq', dir: 'ltr' },
