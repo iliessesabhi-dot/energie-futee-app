@@ -12,6 +12,7 @@
     "amount": "{{amount}} € par an",
     "exampleHint": "Chiffres d'exemple, en attendant les repères ADEME.",
     "empty": "Posez un premier équipement : on calcule vos économies.",
+    "emptyCollective": "Posez un équipement pour l'eau ou l'électricité : on calcule vos économies.",
     "titleCollective": "Économie estimée sur l'eau et l'électricité"
   },
   "status": {
