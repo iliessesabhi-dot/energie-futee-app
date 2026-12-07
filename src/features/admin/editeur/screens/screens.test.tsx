@@ -41,7 +41,8 @@ const api = vi.hoisted(() => ({
   listPendingInvites: vi.fn(),
   updateQuestion: vi.fn(),
   replaceQuestion: vi.fn(),
-  inviteStaff: vi.fn(),
+  createStaffAccount: vi.fn(),
+  resetStaffPassword: vi.fn(),
 }))
 vi.mock('../lib/api', () => api)
 
@@ -132,15 +133,30 @@ describe('Créer un compte', () => {
     expect((screen.getByLabelText('Admin association') as HTMLInputElement).disabled).toBe(true)
     fireEvent.change(screen.getByLabelText('Adresse e-mail'), { target: { value: 'ccas@mulhouse.fr' } })
     fireEvent.change(screen.getByLabelText('Structure'), { target: { value: 'p1' } })
-    api.inviteStaff.mockResolvedValue({ emailSent: true })
+    fireEvent.change(screen.getByLabelText('Mot de passe provisoire'), { target: { value: 'Provisoire2026' } })
+    api.createStaffAccount.mockResolvedValue(undefined)
     fireEvent.click(screen.getByRole('button', { name: 'Créer le compte' }))
     await waitFor(() =>
-      expect(api.inviteStaff).toHaveBeenCalledWith(
-        { email: 'ccas@mulhouse.fr', display_name: null, role: 'partner', partner_id: 'p1' },
-        'u1',
-      ),
+      expect(api.createStaffAccount).toHaveBeenCalledWith({
+        email: 'ccas@mulhouse.fr',
+        display_name: null,
+        role: 'partner',
+        partner_id: 'p1',
+        password: 'Provisoire2026',
+      }),
     )
-    await screen.findByText(/a reçu un lien de connexion/)
+    await screen.findByText(/Mot de passe provisoire : Provisoire2026/)
+  })
+
+  it('refuse un mot de passe provisoire trop court', async () => {
+    renderAccounts(false)
+    await screen.findByText(/\(vous\)/)
+    fireEvent.change(screen.getByLabelText('Adresse e-mail'), { target: { value: 'ccas@mulhouse.fr' } })
+    fireEvent.change(screen.getByLabelText('Structure'), { target: { value: 'p1' } })
+    fireEvent.change(screen.getByLabelText('Mot de passe provisoire'), { target: { value: 'court' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Créer le compte' }))
+    await screen.findByText(/au moins 10 caractères/)
+    expect(api.createStaffAccount).not.toHaveBeenCalled()
   })
 
   it('le super-admin peut créer un admin association', async () => {

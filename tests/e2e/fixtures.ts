@@ -89,7 +89,7 @@ export class FausseBase {
     this.appels.push({ nom, corps })
     if (rpc && this.gestionnaires[rpc]) return this.gestionnaires[rpc](corps)
     // Session admin : personne n'est connecté
-    if (chemin.startsWith('/auth/v1/otp')) return { body: {} }
+    if (chemin.startsWith('/auth/v1/token')) return { status: 400, body: { message: 'Invalid login credentials' } }
     if (chemin.startsWith('/auth/v1/')) return { status: 401, body: { message: 'not signed in' } }
     return { body: [] }
   }

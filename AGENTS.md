@@ -38,7 +38,7 @@ Un lot = un dossier = une branche = des petites PR. **Ne modifiez pas les dossie
 | A. Parcours kit | accueil, mon kit, 7 fiches, jauge, économies, progression locale | `src/features/kit/` | `lot-a/*` |
 | B. Dépannage, écogestes | arbre FAQ, étiquette énergie, aides, compteur FAQ | `src/features/aide/` | `lot-b/*` |
 | C. Questionnaire public | une question par écran, envoi anonyme, une réponse par téléphone | `src/features/questionnaire/` | `lot-c/*` |
-| D. Tableau de bord | connexion par lien e-mail, rôles, indicateurs, filtres, export Excel, bilan PDF | `src/features/admin/tableau/` | `lot-d/*` |
+| D. Tableau de bord | connexion par mot de passe, rôles, indicateurs, filtres, export Excel, bilan PDF | `src/features/admin/tableau/` | `lot-d/*` |
 | E. Éditeur, partenaires | questions (modifier, ajouter, désactiver, réordonner), aperçu, publication, partenaires, QR, écran « Créer un compte » | `src/features/admin/editeur/` | `lot-e/*` |
 | F. Contenus | textes des fiches, FAQ, écogestes, chiffres fictifs, traductions, images | `content/`, `locales/` (sauf `common.json`), `public/img/` | `lot-f/*` |
 | G. Qualité | Playwright, accessibilité, hors connexion, téléphone lent | `tests/` | `lot-g/*` |
@@ -77,11 +77,15 @@ RPC (appel : `supabase.rpc('nom', {...})`) :
   `below_threshold` sous 5 réponses ; jamais de texte libre)
 - `keepalive_ping()` : anti-pause, appelé par le cron.
 
-Comptes du back-office : l'écran « Créer un compte » (lot E) insère une ligne dans `staff_invites`
-(profil **admin association** ou **partenaire** + structure), puis envoie le lien de connexion
-(`supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } })`). À la première connexion,
-un trigger crée la ligne `staff`. Un compte sans invitation n'a accès à rien. Un admin association crée des
-comptes partenaires ; seul le **super-admin** crée ou modifie des admins association.
+Comptes du back-office : **aucun e-mail**. L'écran « Créer un compte » (lot E) appelle la fonction Supabase
+`staff-accounts` (`supabase/functions/`, clé service_role côté serveur), qui crée le compte avec un
+**mot de passe provisoire** (e-mail confirmé d'office) et l'invitation `staff_invites` (profil **admin association**
+ou **partenaire** + structure) ; le trigger crée la ligne `staff`. L'admin transmet lui-même l'identifiant et le mot de
+passe. Le compte porte `app_metadata.must_change_password`: tant qu'il est là, l'app affiche l'écran « Choisissez
+votre mot de passe » (`src/features/admin/auth/`) et la base refuse tout accès back-office (`is_association`,
+`my_partner_id`, `is_superadmin`). Le drapeau tombe quand la personne change son mot de passe. « Mot de passe oublié »
+= l'admin génère un nouveau provisoire. Connexion : `signInWithPassword`. Un compte sans ligne `staff` n'a accès à
+rien. Un admin association crée des comptes partenaires ; seul le **super-admin** crée ou modifie des admins association.
 
 Règles de l'éditeur imposées par la base : une question qui a des réponses ne change ni de type ni de
 questionnaire, on ne retire pas une option déjà choisie, on ne la supprime pas (on la désactive, ou on crée

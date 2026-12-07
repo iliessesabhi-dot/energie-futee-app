@@ -6,7 +6,9 @@
 //   /admin/partenaires               structures et QR codes
 //   /admin/partenaires/comptes       « Créer un compte » et accès
 import { Link, Route, Routes, useLocation } from 'react-router'
+import { supabase } from '../../../lib/supabase'
 import { ROUTES } from '../../../routes'
+import { ChangePasswordScreen } from '../auth/ChangePasswordScreen'
 import { AdminShell } from './components/AdminShell'
 import { useStaff } from './lib/useStaff'
 import { Accounts } from './screens/Accounts'
@@ -23,6 +25,12 @@ export default function EditeurRoutes() {
     return (
       <AdminShell title="Back-office">
         <p>Chargement…</p>
+      </AdminShell>
+    )
+  if (staff.status === 'must-change-password')
+    return (
+      <AdminShell title="Mot de passe provisoire">
+        <ChangePasswordScreen email={staff.email} onSignOut={() => void supabase.auth.signOut()} />
       </AdminShell>
     )
   if (staff.status !== 'ready' || staff.me.role !== 'association')

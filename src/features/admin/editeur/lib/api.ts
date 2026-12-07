@@ -227,21 +227,35 @@ export async function listPendingInvites(): Promise<InviteRow[]> {
   )
 }
 
+/** Appelle la fonction serveur « staff-accounts » (clé service_role côté Supabase, jamais dans le navigateur). */
+async function callStaffAccounts(body: Record<string, unknown>): Promise<void> {
+  const { error } = await supabase.functions.invoke('staff-accounts', { body })
+  if (!error) return
+  const context = (error as { context?: unknown }).context
+  if (context instanceof Response) {
+    const detail = (await context.json().catch(() => null)) as { error?: string } | null
+    if (detail?.error) throw new Error(detail.error)
+  }
+  throw new Error('Le serveur ne répond pas. Réessayez dans un instant.')
+}
+
 /**
- * Crée le compte : ligne staff_invites, puis lien de connexion envoyé par e-mail.
- * Renvoie emailSent=false si l'invitation est enregistrée mais que l'e-mail n'est pas parti
- * (la personne pourra demander un lien depuis la page de connexion).
+ * Crée le compte avec un mot de passe provisoire, sans e-mail. L'admin transmet lui-même
+ * l'adresse et le mot de passe ; la personne devra en choisir un autre à sa première connexion.
  */
-export async function inviteStaff(
-  v: { email: string; display_name: string | null; role: StaffRole; partner_id: string | null },
-  invitedBy: string,
-): Promise<{ emailSent: boolean; emailError?: string }> {
-  ok(await supabase.from('staff_invites').insert({ ...v, is_superadmin: false, invited_by: invitedBy }))
-  const { error } = await supabase.auth.signInWithOtp({
-    email: v.email,
-    options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/admin` },
-  })
-  return error ? { emailSent: false, emailError: error.message } : { emailSent: true }
+export async function createStaffAccount(v: {
+  email: string
+  display_name: string | null
+  role: StaffRole
+  partner_id: string | null
+  password: string
+}) {
+  await callStaffAccounts({ action: 'create', ...v })
+}
+
+/** Mot de passe oublié : nouveau mot de passe provisoire, à changer à la prochaine connexion. */
+export async function resetStaffPassword(userId: string, password: string) {
+  await callStaffAccounts({ action: 'reset', user_id: userId, password })
 }
 
 export async function deleteInvite(email: string) {
