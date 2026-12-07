@@ -4,7 +4,7 @@
   "nav": {
     "kit": "My kit",
     "aide": "Help",
-    "ecogestes": "Eco tips",
+    "ecogestes": "Tips",
     "label": "Main menu"
   },
   "actions": {
@@ -22,5 +22,11 @@
   "safety": "Safety",
   "example": "Example",
   "offline": "No connection. The sheets are still readable.",
-  "progressOnPhone": "Your progress stays on this phone. It may be lost if you change phones."
+  "progressOnPhone": "Your progress stays on this phone. It may be lost if you change phones.",
+  "about": "About us",
+  "contact": {
+    "call": "Call",
+    "hours": "Opening hours",
+    "place": "Address"
+  }
 }

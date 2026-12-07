@@ -1,0 +1,27 @@
+{
+  "title": "About us",
+  "project": {
+    "title": "A project born in Mulhouse",
+    "text": "Énergie Futée was created by students of the University of Haute-Alsace. The team includes a social worker."
+  },
+  "kit": {
+    "title": "Your kit",
+    "text": "7 simple items to spend less at home. The kit is free for you.",
+    "esat": "The boxes are prepared by an ESAT. An ESAT employs people with disabilities."
+  },
+  "partner": {
+    "title": "Who gave you the kit?",
+    "none": "A partner organisation: CCAS, landlord or association."
+  },
+  "answers": {
+    "title": "Your answers",
+    "anonymous": "Anonymous: no name, no phone, no address.",
+    "france": "Kept on a server in France.",
+    "use": "They are used to assess the kit. The organisation that gave it to you sees this assessment.",
+    "counters": "The app also counts clicks, without knowing who you are."
+  },
+  "noAds": "No ads, no trackers, nothing to sell.",
+  "contact": {
+    "title": "Any questions?"
+  }
+}

@@ -5,7 +5,7 @@ import { isLang, isRtl } from './languages'
 import { storage } from './storage'
 
 /** Espaces de noms : un fichier JSON par écran dans locales/<langue>/<ns>.json */
-export const NAMESPACES = ['common', 'accueil', 'kit', 'aide', 'ecogestes', 'questionnaire'] as const
+export const NAMESPACES = ['common', 'accueil', 'kit', 'aide', 'ecogestes', 'questionnaire', 'apropos'] as const
 export type Namespace = (typeof NAMESPACES)[number]
 
 const files = import.meta.glob<Record<string, unknown>>('../../locales/*/*.json', { eager: true, import: 'default' })
@@ -24,8 +24,22 @@ export function applyDocumentLang(lang: Lang) {
   document.documentElement.dir = isRtl(lang) ? 'rtl' : 'ltr'
 }
 
+/**
+ * Première langue du téléphone que l'app connaît (navigator.languages : « ar-MA » → « ar »), sinon le français.
+ * Sert seulement tant que la personne n'a pas choisi : son choix est gardé et passe devant (proposition 12).
+ */
+export function detectLang(languages: readonly string[] | undefined | null): Lang {
+  for (const l of languages ?? []) {
+    const code = typeof l === 'string' ? l.toLowerCase().split(/[-_]/)[0] : ''
+    if (isLang(code)) return code
+  }
+  return DEFAULT_LANG
+}
+
 const saved = storage.get('lang')
-const initial: Lang = isLang(saved) ? saved : DEFAULT_LANG
+const initial: Lang = isLang(saved)
+  ? saved
+  : detectLang(typeof navigator !== 'undefined' ? (navigator.languages ?? [navigator.language]) : [])
 
 void i18n.use(initReactI18next).init({
   resources,

@@ -4,12 +4,14 @@ import {
   checkDraft,
   checkInvite,
   checkPartner,
+  checkPartnerContact,
   cleanI18n,
   creatableRoles,
   errorMessage,
   move,
   positionChanges,
   publishProblems,
+  toPartnerContact,
   slugify,
   uniqueValue,
   type QuestionDraft,
@@ -165,5 +167,50 @@ describe('errorMessage', () => {
     expect(errorMessage({ message: 'question_has_answers: type cannot change' })).toMatch(/nouvelle question/)
     expect(errorMessage({ message: 'new row violates row-level security policy' })).toMatch(/droit/)
     expect(errorMessage(null)).toBe('Erreur inconnue.')
+  })
+})
+
+describe('contact du partenaire', () => {
+  const ok = { phone: '03 89 33 78 00', hours: { fr: 'Lundi au vendredi, 9 h à 12 h' }, place: 'Accueil du CCAS' }
+
+  it('accepte un contact complet, ou vide', () => {
+    expect(checkPartnerContact(ok)).toEqual([])
+    expect(checkPartnerContact({ phone: '', hours: {}, place: '' })).toEqual([])
+    expect(checkPartnerContact({ ...ok, phone: '+33 3 89 33 78 00' })).toEqual([])
+    expect(checkPartnerContact({ ...ok, phone: '03.89.33.78.00' })).toEqual([])
+    expect(checkPartnerContact({ ...ok, phone: '03-89-33-78-00' })).toEqual([])
+  })
+
+  it('refuse un téléphone invalide', () => {
+    const msg = 'Numéro de téléphone invalide : chiffres, espaces, points ou tirets.'
+    for (const phone of ['abc', '03 89 (33)', '12345', '+', '0'.repeat(25)])
+      expect(checkPartnerContact({ ...ok, phone })).toEqual([msg])
+  })
+
+  it('limite le lieu à 200 et les horaires à 280 caractères', () => {
+    expect(checkPartnerContact({ ...ok, place: 'x'.repeat(200) })).toEqual([])
+    expect(checkPartnerContact({ ...ok, place: 'x'.repeat(201) })).toHaveLength(1)
+    expect(checkPartnerContact({ ...ok, hours: { fr: 'x'.repeat(280) } })).toEqual([])
+    expect(checkPartnerContact({ ...ok, hours: { fr: 'x'.repeat(281) } })).toHaveLength(1)
+  })
+
+  it('exige le français dès qu’une traduction des horaires est remplie', () => {
+    expect(checkPartnerContact({ ...ok, hours: { fr: '', sq: 'E hënë' } })).toHaveLength(1)
+    expect(checkPartnerContact({ ...ok, hours: { fr: ' ', sq: '  ' } })).toEqual([])
+  })
+
+  it('nettoie : champs vides en null, traductions vides retirées', () => {
+    expect(
+      toPartnerContact({ phone: ' 03 89 33 78 00 ', hours: { fr: ' Lundi ', sq: ' ', ar: '' }, place: ' Accueil ' }),
+    ).toEqual({
+      contact_phone: '03 89 33 78 00',
+      contact_hours: { fr: 'Lundi' },
+      contact_place: 'Accueil',
+    })
+    expect(toPartnerContact({ phone: ' ', hours: { fr: '' }, place: '' })).toEqual({
+      contact_phone: null,
+      contact_hours: null,
+      contact_place: null,
+    })
   })
 })

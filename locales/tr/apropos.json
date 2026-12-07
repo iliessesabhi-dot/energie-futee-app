@@ -1,0 +1,27 @@
+{
+  "title": "Hakkımızda",
+  "project": {
+    "title": "Mulhouse'da doğan bir proje",
+    "text": "Énergie Futée, Haute-Alsace Üniversitesi öğrencileri tarafından kuruldu. Ekipte bir sosyal çalışmacı bulunuyor."
+  },
+  "kit": {
+    "title": "Kitiniz",
+    "text": "Evde daha az harcamanız için 7 basit ekipman. Kit sizin için ücretsiz.",
+    "esat": "Kutuları bir ESAT hazırlar. ESAT, engelli kişileri çalıştıran bir iş yeridir."
+  },
+  "partner": {
+    "title": "Kiti size kim verdi?",
+    "none": "Ortak bir kurum: CCAS, ev sahibi veya dernek."
+  },
+  "answers": {
+    "title": "Yanıtlarınız",
+    "anonymous": "Anonim: ad yok, telefon yok, adres yok.",
+    "france": "Fransa'daki bir sunucuda saklanır.",
+    "use": "Kitin değerlendirmesi için kullanılır. Kiti size veren kurum bu değerlendirmeyi görür.",
+    "counters": "Uygulama, kim olduğunuzu bilmeden tıklamaları da sayar."
+  },
+  "noAds": "Reklam yok, takip yok, satılacak bir şey yok.",
+  "contact": {
+    "title": "Bir sorunuz mu var?"
+  }
+}

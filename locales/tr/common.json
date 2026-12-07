@@ -4,7 +4,7 @@
   "nav": {
     "kit": "Kitim",
     "aide": "Yardım",
-    "ecogestes": "Tasarruf",
+    "ecogestes": "İpuçları",
     "label": "Ana menü"
   },
   "actions": {
@@ -22,5 +22,11 @@
   "safety": "Güvenlik",
   "example": "Örnek",
   "offline": "Bağlantı yok. Kartlar okunmaya devam eder.",
-  "progressOnPhone": "İlerlemeniz bu telefonda kalır. Telefon değiştirirseniz silinebilir."
+  "progressOnPhone": "İlerlemeniz bu telefonda kalır. Telefon değiştirirseniz silinebilir.",
+  "about": "Hakkımızda",
+  "contact": {
+    "call": "Ara",
+    "hours": "Çalışma saatleri",
+    "place": "Adres"
+  }
 }

@@ -46,3 +46,20 @@ describe('locales', () => {
     expect(true).toBe(true)
   })
 })
+
+describe('detectLang (langue du téléphone, proposition 12)', () => {
+  it('prend la première langue connue de l’app, sans la région', async () => {
+    const { detectLang } = await import('./i18n')
+    expect(detectLang(['ar-MA', 'fr-FR'])).toBe('ar')
+    expect(detectLang(['es-ES', 'tr-TR'])).toBe('tr')
+    expect(detectLang(['sq'])).toBe('sq')
+    expect(detectLang(['de_CH'])).toBe('de')
+    expect(detectLang(['RO-ro'])).toBe('ro')
+  })
+  it('revient au français si aucune langue ne convient', async () => {
+    const { detectLang } = await import('./i18n')
+    expect(detectLang(['es-ES', 'it'])).toBe('fr')
+    expect(detectLang([])).toBe('fr')
+    expect(detectLang(undefined)).toBe('fr')
+  })
+})

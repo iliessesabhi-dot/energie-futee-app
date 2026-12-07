@@ -10,5 +10,20 @@
     "t2_t3Hint": "Flat with 2 or 3 rooms",
     "t4_plus": "4 rooms or more",
     "t4_plusHint": "Large flat or house"
+  },
+  "heating": {
+    "title": "Your heating",
+    "electric": "Electric heaters",
+    "boiler": "My own boiler",
+    "collective": "The building's heating",
+    "dont_know": "I don't know"
+  },
+  "continue": "Back to my kit",
+  "reset": {
+    "action": "Start over",
+    "question": "Erase your home size, heating and ticked items?",
+    "confirm": "Yes, erase everything",
+    "cancel": "Cancel",
+    "done": "It is erased. You can start again."
   }
 }

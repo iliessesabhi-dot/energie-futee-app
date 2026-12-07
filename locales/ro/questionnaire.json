@@ -17,10 +17,14 @@
   "progress": "Întrebarea {{n}} din {{total}}",
   "thanks": {
     "title": "Mulțumim!",
-    "text": "Răspunsurile ajută CCAS să sprijine mai bine familiile."
+    "text": "Răspunsurile ajută la îmbunătățirea kitului pentru familii.",
+    "partner": "Rezultatele anonime sunt împărtășite cu: {{partner}}"
   },
   "backToKit": "Înapoi la kitul meu",
   "alreadyAnswered": "Ați răspuns deja de pe acest telefon. Mulțumim!",
   "closed": "Chestionarul nu este deschis acum.",
-  "error": "Trimiterea nu a mers. Încercați din nou puțin mai târziu."
+  "error": "Trimiterea nu a mers. Încercați din nou puțin mai târziu.",
+  "loading": "Se încarcă…",
+  "retry": "Încercați din nou",
+  "loadError": "Chestionarul nu s-a încărcat. Verificați conexiunea."
 }

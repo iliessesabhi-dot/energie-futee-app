@@ -1,5 +1,8 @@
 {
-  "title": "Écogestes",
+  "title": "Astuces",
+  "weekly": {
+    "title": "Le geste de la semaine"
+  },
   "energyLabel": {
     "title": "Lire l'étiquette énergie",
     "scale": "A consomme le moins. G consomme le plus."

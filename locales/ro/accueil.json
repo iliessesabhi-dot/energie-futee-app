@@ -10,5 +10,20 @@
     "t2_t3Hint": "Apartament cu 2 sau 3 camere",
     "t4_plus": "4 camere sau mai multe",
     "t4_plusHint": "Apartament mare sau casă"
+  },
+  "heating": {
+    "title": "Încălzirea dumneavoastră",
+    "electric": "Calorifere electrice",
+    "boiler": "Centrală proprie",
+    "collective": "Încălzirea blocului",
+    "dont_know": "Nu știu"
+  },
+  "continue": "Înapoi la kitul meu",
+  "reset": {
+    "action": "Începeți de la zero",
+    "question": "Ștergeți locuința, încălzirea și echipamentele bifate?",
+    "confirm": "Da, ștergeți tot",
+    "cancel": "Anulați",
+    "done": "S-a șters. Puteți începe din nou."
   }
 }

@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
 import type { PartnerStats, StaffMember } from '../../../../types/domain'
-import { fetchFaqViews, fetchQuestionMetas, fetchStats } from './api'
+import { fetchAppEvents, fetchFaqViews, fetchQuestionMetas, fetchStats } from './api'
 import { dateRange, readFilters, writeFilters, type Filters } from './filters'
-import { splitFaqViews, type QuestionMeta } from './stats'
+import { journeyStats, splitFaqViews, type JourneyStats, type QuestionMeta } from './stats'
 import { useAsync } from './useAsync'
 
 /** Filtres lus et écrits dans l'URL. Un compte partenaire est toujours limité à sa structure. */
@@ -23,6 +23,8 @@ export interface DashboardData {
   metas: QuestionMeta[]
   /** Association seulement */
   faq: { top: FaqCount[]; unresolved: FaqCount[] } | null
+  /** Association seulement */
+  journey: JourneyStats | null
 }
 
 export interface FaqCount {
@@ -37,10 +39,16 @@ export function useDashboard(staff: StaffMember, filters: Filters, range: { from
   return useAsync<DashboardData>(JSON.stringify([isAssoc, partnerId, from, to]), async () => {
     const stats = await fetchStats(partnerId, from, to)
     const ids = (stats.questions ?? []).map((q) => q.question_id)
-    const [metas, faqRows] = await Promise.all([
+    const [metas, faqRows, eventRows] = await Promise.all([
       fetchQuestionMetas(ids),
       isAssoc ? fetchFaqViews({ partnerId, from, to }) : Promise.resolve(null),
+      isAssoc ? fetchAppEvents({ partnerId, from, to }) : Promise.resolve(null),
     ])
-    return { stats, metas, faq: faqRows ? splitFaqViews(faqRows) : null }
+    return {
+      stats,
+      metas,
+      faq: faqRows ? splitFaqViews(faqRows) : null,
+      journey: eventRows ? journeyStats(eventRows) : null,
+    }
   })
 }

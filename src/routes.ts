@@ -6,12 +6,16 @@ export const ROUTES = {
   qrKit: '/b/:partner',
   kit: '/kit',
   fiche: '/kit/:equipmentId',
+  /** Écran « Bravo » quand les 7 équipements sont posés (lot A) */
+  bravo: '/kit/bravo',
   aide: '/aide',
   aideEntree: '/aide/:entryId',
   ecogestes: '/ecogestes',
   /** QR n°2 (suivi à 3 mois) */
   questionnaire: '/q',
   qrQuestionnaire: '/q/:partner',
+  /** Page « Qui sommes-nous » (lot F) */
+  apropos: '/qui-sommes-nous',
   admin: '/admin',
   adminEditeur: '/admin/questionnaires',
   adminPartenaires: '/admin/partenaires',

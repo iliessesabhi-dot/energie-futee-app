@@ -4,7 +4,7 @@ import { supabase } from '../../../../lib/supabase'
 import { faq, getFaqNode } from '../../../../lib/content'
 import type { I18nText, Partner, PartnerStats, QuestionOption, StaffMember } from '../../../../types/domain'
 import type { AnswerRow, ResponseRow } from './exportSheets'
-import { isUnresolved, UNRESOLVED_SUFFIX, type QuestionMeta } from './stats'
+import { isUnresolved, UNRESOLVED_SUFFIX, type AppEventRow, type QuestionMeta } from './stats'
 
 const PAGE = 1000
 
@@ -71,7 +71,7 @@ interface Scope {
 /** Réponses détaillées (association seulement : la RLS renvoie zéro ligne à un partenaire). */
 export async function fetchResponses({ partnerId, from, to }: Scope): Promise<ResponseRow[]> {
   return allPages<ResponseRow>((a, b) => {
-    let q = supabase.from('responses').select('id, questionnaire_id, partner_id, lang, housing, submitted_on')
+    let q = supabase.from('responses').select('id, questionnaire_id, partner_id, lang, housing, heating, submitted_on')
     if (partnerId) q = q.eq('partner_id', partnerId)
     if (from) q = q.gte('submitted_on', from)
     if (to) q = q.lte('submitted_on', to)
@@ -123,6 +123,17 @@ export async function fetchFaqViews({ partnerId, from, to }: Scope): Promise<{ f
     if (partnerId) q = q.eq('partner_id', partnerId)
     if (from) q = q.gte('viewed_on', from)
     if (to) q = q.lte('viewed_on', to)
+    return q.order('id').range(a, b)
+  })
+}
+
+/** Compteurs de parcours (association seulement : la RLS renvoie zéro ligne à un partenaire). Aucun identifiant. */
+export async function fetchAppEvents({ partnerId, from, to }: Scope): Promise<AppEventRow[]> {
+  return allPages<AppEventRow>((a, b) => {
+    let q = supabase.from('app_events').select('event, equipment, happened_on')
+    if (partnerId) q = q.eq('partner_id', partnerId)
+    if (from) q = q.gte('happened_on', from)
+    if (to) q = q.lte('happened_on', to)
     return q.order('id').range(a, b)
   })
 }

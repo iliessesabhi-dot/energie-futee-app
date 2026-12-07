@@ -1,8 +1,17 @@
 // Contenu de l'export Excel de l'association : synthèse, une ligne par réponse, FAQ consultée.
 // Aucune donnée personnelle : la base n'en contient pas (jour d'envoi seulement, pas d'heure).
 import type { PartnerStats } from '../../../../types/domain'
-import { fr, frDate, housingLabel, langLabel, valueLabel } from './labels'
-import { housingBars, langBars, questionBlocks, type QuestionMeta } from './stats'
+import { getEquipment } from '../../../../lib/content'
+import { EVENT_LABELS, fr, frDate, heatingLabel, housingLabel, langLabel, valueLabel } from './labels'
+import {
+  hasJourney,
+  heatingBars,
+  housingBars,
+  langBars,
+  questionBlocks,
+  type JourneyStats,
+  type QuestionMeta,
+} from './stats'
 import type { Cell, Sheet } from './xlsx'
 
 export interface ResponseRow {
@@ -11,6 +20,7 @@ export interface ResponseRow {
   partner_id: string | null
   lang: string
   housing: string | null
+  heating: string | null
   submitted_on: string
 }
 
@@ -30,6 +40,8 @@ export interface ExportInput {
   answers: AnswerRow[]
   partners: { id: string; name: string }[]
   questionnaires: { id: string; title: string }[]
+  /** Compteurs de parcours (association) ; sans événement, pas de feuille « Parcours » */
+  journey?: JourneyStats | null
   faq: { id: string; label: string; count: number; unresolved: boolean }[]
 }
 
@@ -63,6 +75,9 @@ export function buildExportSheets(input: ExportInput): Sheet[] {
     ['Logement', 'Réponses', '%'],
     ...housingBars(stats).map((b) => [b.label, b.count, b.pct]),
     [],
+    ['Chauffage', 'Réponses', '%'],
+    ...heatingBars(stats).map((b) => [b.label, b.count, b.pct]),
+    [],
     ['Langue', 'Réponses', '%'],
     ...langBars(stats).map((b) => [b.label, b.count, b.pct]),
   ]
@@ -91,6 +106,7 @@ export function buildExportSheets(input: ExportInput): Sheet[] {
     ...(multiQn ? ['Questionnaire'] : []),
     'Langue',
     'Logement',
+    'Chauffage',
     ...cols.map((c) => fr(c.label)),
   ]
   const sorted = [...input.responses].sort((a, b) => a.submitted_on.localeCompare(b.submitted_on))
@@ -102,6 +118,7 @@ export function buildExportSheets(input: ExportInput): Sheet[] {
       ...(multiQn ? [qnTitle.get(r.questionnaire_id) ?? ''] : []),
       langLabel(r.lang),
       housingLabel(r.housing),
+      heatingLabel(r.heating),
       ...cols.map((c) => answerText(metaById.get(c.id), ans?.get(c.id))),
     ]
   })
@@ -112,14 +129,31 @@ export function buildExportSheets(input: ExportInput): Sheet[] {
     ...input.faq.map((f) => [f.label, f.unresolved ? 'Problème non réglé' : 'Question consultée', f.id, f.count]),
   ]
 
-  return [
+  const sheets: Sheet[] = [
     { name: 'Synthèse', rows: syn, widths: [48, 22, 22] },
     {
       name: 'Réponses',
       rows: [header, ...rows],
       header: true,
-      widths: [12, 22, ...(multiQn ? [22] : []), 16, 14, ...cols.map((c) => (c.type === 'text' ? 50 : 30))],
+      widths: [12, 22, ...(multiQn ? [22] : []), 16, 14, 24, ...cols.map((c) => (c.type === 'text' ? 50 : 30))],
     },
     { name: 'Dépannage', rows: faq, header: true, widths: [50, 20, 28, 10] },
   ]
+
+  // ---------------------------------------------------------------- Parcours (association, s'il y a des événements)
+  const j = input.journey
+  if (hasJourney(j)) {
+    const rows: Cell[][] = [
+      ['Parcours dans l’app (compteur anonyme)', 'Nombre'],
+      ...(Object.keys(EVENT_LABELS) as (keyof typeof EVENT_LABELS)[]).map((e) => [EVENT_LABELS[e], j.totals[e]]),
+      [],
+      ['Équipement', 'Fiches ouvertes', 'Poses cochées', 'Poses décochées'],
+      ...j.byEquipment.map((e) => [getEquipment(e.id)?.title.fr ?? e.id, e.fiche_open, e.installed, e.uninstalled]),
+      [],
+      ['Semaine', 'Poses cochées', 'QR du kit scannés'],
+      ...j.weeks.map((w) => [`Semaine du ${frDate(w.week)}`, w.installed, w.qr_kit]),
+    ]
+    sheets.push({ name: 'Parcours', rows, widths: [48, 18, 18, 18] })
+  }
+  return sheets
 }

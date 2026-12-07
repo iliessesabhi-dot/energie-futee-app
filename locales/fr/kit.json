@@ -1,12 +1,19 @@
 {
   "title": "Mon kit",
   "progress": "{{count}} posés sur {{total}}",
+  "received": "Kit reçu",
+  "easyFirst": "Commencez par les 4 plus faciles",
+  "duration": "Environ {{n}} min",
+  "noTool": "Sans outil",
+  "twoPeople": "À poser à deux",
   "savings": {
     "title": "Économie estimée",
     "subtitle": "par an, selon les repères ADEME",
     "amount": "{{amount}} € par an",
     "exampleHint": "Chiffres d'exemple, en attendant les repères ADEME.",
-    "empty": "Posez un premier équipement : on calcule vos économies."
+    "empty": "Posez un premier équipement : on calcule vos économies.",
+    "emptyCollective": "Posez un équipement pour l'eau ou l'électricité : on calcule vos économies.",
+    "titleCollective": "Économie estimée sur l'eau et l'électricité"
   },
   "status": {
     "installed": "Posé",
@@ -21,7 +28,11 @@
     "needHelp": "Un souci ? Voir le dépannage",
     "gain": "Ce que vous gagnez",
     "next": "Équipement suivant",
-    "backToKit": "Revenir à mon kit"
+    "backToKit": "Revenir à mon kit",
+    "listen": "Écouter",
+    "stopListening": "Arrêter",
+    "video": "Voir la vidéo",
+    "videoLabel": "Vidéo de pose, sans son"
   },
   "open": "Ouvrir la fiche",
   "settings": "Changer la langue et le logement",
@@ -29,5 +40,19 @@
     "title": "Votre avis à 3 mois",
     "text": "Vous avez le kit depuis 3 mois ? Dites-nous ce qui a changé.",
     "action": "Donner mon avis"
+  },
+  "bravo": {
+    "title": "Bravo !",
+    "text": "Les 7 équipements sont posés.",
+    "next": "Et maintenant ?",
+    "habit": "Le soir, un clic sur le bloc de prises.",
+    "tips": "Voir les astuces",
+    "back": "Revenir à mon kit"
+  },
+  "reminder": {
+    "action": "Ajouter un rappel à mon agenda",
+    "hint": "Dans 3 mois, votre téléphone vous rappellera de donner votre avis.",
+    "summary": "Énergie Futée : votre avis à 3 mois",
+    "description": "Dites-nous ce qui a changé avec le kit : {{url}}"
   }
 }

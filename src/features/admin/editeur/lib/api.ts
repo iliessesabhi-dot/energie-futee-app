@@ -5,6 +5,7 @@ import type { Json } from '../../../../types/db'
 import type {
   I18nText,
   Partner,
+  PartnerContact,
   QuestionOption,
   QuestionnaireStatus,
   QuestionType,
@@ -193,8 +194,28 @@ export async function savePositions(changes: { id: string; position: number }[])
 
 // ---------------------------------------------------------------- Partenaires
 
-export async function listPartners(): Promise<Partner[]> {
-  return list(await supabase.from('partners').select('id, code, name, active').order('name'))
+export async function listPartners(): Promise<(Partner & PartnerContact)[]> {
+  const rows = list(
+    await supabase
+      .from('partners')
+      .select('id, code, name, active, contact_phone, contact_hours, contact_place')
+      .order('name'),
+  )
+  return rows.map((r) => ({ ...r, contact_hours: r.contact_hours as unknown as I18nText | null }))
+}
+
+/** Contact montré aux familles (téléphone, horaires, lieu). Association seulement (RLS). */
+export async function updatePartnerContact(id: string, c: PartnerContact) {
+  ok(
+    await supabase
+      .from('partners')
+      .update({
+        contact_phone: c.contact_phone,
+        contact_hours: c.contact_hours as unknown as Json,
+        contact_place: c.contact_place,
+      })
+      .eq('id', id),
+  )
 }
 
 export async function createPartner(name: string, code: string) {

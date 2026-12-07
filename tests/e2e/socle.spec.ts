@@ -29,8 +29,18 @@ test('le manifeste PWA est installable', async ({ request }) => {
 
 test('chaque adresse du plan de l’app répond', async ({ page }) => {
   const erreurs = surveillerErreurs(page)
-  for (const url of ['/', '/kit', '/kit/coupe-veille', '/aide', '/ecogestes', '/q', '/admin']) {
-    await page.goto(url)
+  for (const url of [
+    '/',
+    '/kit',
+    '/kit/coupe-veille',
+    '/aide',
+    '/ecogestes',
+    '/qui-sommes-nous',
+    '/kit/bravo',
+    '/q',
+    '/admin',
+  ]) {
+    await page.goto(url) // /kit/bravo renvoie vers /kit tant que les 7 équipements ne sont pas posés
     await expect(page.getByRole('heading', { level: 1 }), url).toBeVisible()
   }
   expect(erreurs).toEqual([])

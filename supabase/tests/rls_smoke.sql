@@ -191,4 +191,64 @@ do $$ begin
   raise notice 'ok  reset par l''admin : drapeau posé avec le nouveau mot de passe';
 end $$;
 
+-- ---------- Contact du partenaire, compteurs de parcours, chauffage (migration 0400) ----------
+reset role;
+set role anon;
+do $$
+declare p jsonb := public.get_partner_public('mulhouse');
+begin
+  assert p ->> 'name' = 'CCAS de Mulhouse', 'anon : nom public du partenaire';
+  assert p ->> 'phone' = '03 89 00 00 00', 'anon : téléphone du partenaire';
+  assert p -> 'hours' ->> 'fr' like 'Du lundi%', 'anon : horaires du partenaire';
+  assert public.get_partner_public('inconnu') is null, 'anon : code inconnu';
+  perform public.log_app_event('qr_kit', null, 'ar', 'mulhouse');
+  perform public.log_app_event('fiche_open', 'joint', 'tr', 'mulhouse');
+  perform public.log_app_event('installed', 'joint', 'xx', null);
+  assert public.submit_response(
+    '00000000-0000-4000-b000-000000000001', 'mulhouse', 'fr', 't1',
+    '[{"question_id":"00000000-0000-4000-c000-000000000001","value":["joint"]},
+      {"question_id":"00000000-0000-4000-c000-000000000002","value":"good"},
+      {"question_id":"00000000-0000-4000-c000-000000000003","value":"oui"}]', 'collective') is not null,
+    'anon : envoi avec le chauffage';
+  assert public.submit_response(
+    '00000000-0000-4000-b000-000000000001', 'mulhouse', 'fr', 't1',
+    '[{"question_id":"00000000-0000-4000-c000-000000000001","value":["joint"]},
+      {"question_id":"00000000-0000-4000-c000-000000000002","value":"good"},
+      {"question_id":"00000000-0000-4000-c000-000000000003","value":"oui"}]', 'piscine') is not null,
+    'anon : chauffage inconnu ignoré';
+  raise notice 'ok  anon : contact public, compteurs de parcours, envoi avec chauffage';
+end $$;
+select pg_temp.must_fail($$select count(*) from public.app_events$$, 'anon : lecture des compteurs');
+select pg_temp.must_fail($$insert into public.app_events (event) values ('qr_kit')$$, 'anon : écriture directe des compteurs');
+select pg_temp.must_fail($$select public.log_app_event('cookie', null, 'fr', null)$$, 'anon : événement inconnu');
+select pg_temp.must_fail($$select public.log_app_event('installed', null, 'fr', null)$$, 'anon : pose sans équipement');
+select pg_temp.must_fail($$select public.log_app_event('fiche_open', 'piscine', 'fr', null)$$, 'anon : équipement inconnu');
+reset role;
+
+set role authenticated;
+set request.jwt.claim.sub = '22222222-2222-4222-8222-222222222222';
+do $$
+begin
+  assert (select count(*) from public.app_events) = 0, 'ccas : pas de lecture directe des compteurs';
+  raise notice 'ok  ccas : compteurs réservés à l''association';
+end $$;
+reset role;
+
+set role authenticated;
+set request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';
+do $$
+declare s jsonb := public.partner_stats();
+begin
+  assert (select count(*) from public.app_events) = 3, 'asso : lit les compteurs';
+  assert (select lang from public.app_events where event = 'installed') = 'fr', 'asso : langue inconnue ramenée au français';
+  assert (select partner_id from public.app_events where event = 'installed') is null, 'asso : sans partenaire';
+  assert (s -> 'by_heating' ->> 'collective')::int = 1, 'asso : bilan par chauffage';
+  assert (s -> 'by_heating' ->> 'unknown')::int >= 1, 'asso : chauffage non renseigné compté à part';
+  update public.partners set contact_phone = '+33 3 89 11 22 33' where code = 'mulhouse';
+  raise notice 'ok  asso : compteurs, bilan par chauffage, contact modifiable';
+end $$;
+select pg_temp.must_fail($$update public.partners set contact_phone = 'appelez-nous' where code = 'mulhouse'$$, 'asso : téléphone invalide');
+select pg_temp.must_fail($$update public.partners set contact_hours = '{"en":"9-12"}' where code = 'mulhouse'$$, 'asso : horaires sans français');
+reset role;
+
 \echo 'Tous les tests de la base passent.'

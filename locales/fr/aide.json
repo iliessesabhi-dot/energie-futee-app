@@ -3,10 +3,13 @@
   "intro": "Choisissez un sujet",
   "otherTopic": "Autre équipement",
   "notSolved": "Mon problème n'est pas réglé",
-  "notSolvedText": "Gardez votre kit. Le CCAS ou votre travailleur social peut vous aider.",
   "restart": "Recommencer",
-  "contactCcas": "Contactez le CCAS",
   "seeAids": "Voir les aides",
   "notFound": "Cette page n'existe pas.",
-  "backToList": "Retour au dépannage"
+  "backToList": "Retour au dépannage",
+  "showScreen": "Montrez cet écran à votre conseiller",
+  "equipment": "Équipement",
+  "problem": "Problème",
+  "whoCanHelp": "Qui peut vous aider ?",
+  "noContact": "Gardez votre kit. Votre travailleur social peut vous aider."
 }

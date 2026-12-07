@@ -17,10 +17,14 @@
   "progress": "Question {{n}} of {{total}}",
   "thanks": {
     "title": "Thank you!",
-    "text": "Your answers help the CCAS support families better."
+    "text": "Your answers help improve the kit for families.",
+    "partner": "Anonymous results shared with: {{partner}}"
   },
   "backToKit": "Back to my kit",
   "alreadyAnswered": "You have already answered on this phone. Thank you!",
   "closed": "The questionnaire is not open right now.",
-  "error": "Sending failed. Try again in a moment."
+  "error": "Sending failed. Try again in a moment.",
+  "loading": "Loading…",
+  "retry": "Try again",
+  "loadError": "The questionnaire did not load. Check your connection."
 }

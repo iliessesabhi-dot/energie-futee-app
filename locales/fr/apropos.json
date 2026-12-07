@@ -1,0 +1,27 @@
+{
+  "title": "Qui sommes-nous ?",
+  "project": {
+    "title": "Un projet né à Mulhouse",
+    "text": "Énergie Futée a été créé par des étudiants de l'Université de Haute-Alsace. L'équipe compte une assistante sociale."
+  },
+  "kit": {
+    "title": "Votre kit",
+    "text": "7 équipements simples pour dépenser moins chez vous. Le kit est gratuit pour vous.",
+    "esat": "Les boîtes sont préparées par un ESAT. Un ESAT emploie des personnes en situation de handicap."
+  },
+  "partner": {
+    "title": "Qui vous a remis le kit ?",
+    "none": "Une structure partenaire : CCAS, bailleur ou association."
+  },
+  "answers": {
+    "title": "Vos réponses",
+    "anonymous": "Anonymes : ni nom, ni téléphone, ni adresse.",
+    "france": "Gardées sur un serveur en France.",
+    "use": "Elles servent au bilan du kit. La structure qui vous l'a remis voit ce bilan.",
+    "counters": "L'app compte aussi des clics, sans savoir qui vous êtes."
+  },
+  "noAds": "Pas de publicité, pas de traceur, rien à vendre.",
+  "contact": {
+    "title": "Une question ?"
+  }
+}

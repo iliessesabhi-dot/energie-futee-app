@@ -1,10 +1,17 @@
 {
-  "title": "Eco tips",
+  "title": "Tips",
+  "weekly": {
+    "title": "Tip of the week"
+  },
   "energyLabel": {
-    "title": "Reading the energy label"
+    "title": "Reading the energy label",
+    "scale": "A uses the least. G uses the most."
   },
   "top": {
     "title": "What uses the most"
+  },
+  "tips": {
+    "title": "Good habits"
   },
   "aids": {
     "title": "Need help?",

@@ -4,10 +4,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import i18n from '../../lib/i18n'
 import { storage } from '../../lib/storage'
 import type { PublicQuestionnaire } from '../../types/domain'
+import type { PartnerPublic } from '../../types/domain'
+import { usePartnerPublic } from '../../lib/partner'
+import { trackEvent } from '../../lib/track'
 import * as api from './api'
 import QuestionnaireRoutes from './index'
 
 vi.mock('./api', () => ({ fetchQuestionnaire: vi.fn(), sendResponse: vi.fn() }))
+vi.mock('../../lib/track', () => ({ trackEvent: vi.fn() }))
+vi.mock('../../lib/partner', async (orig) => ({
+  ...(await orig<typeof import('../../lib/partner')>()),
+  usePartnerPublic: vi.fn(() => null),
+}))
+const trackMock = vi.mocked(trackEvent)
+const partnerMock = vi.mocked(usePartnerPublic)
+const MULHOUSE: PartnerPublic = { name: 'CCAS de Mulhouse', phone: null, hours: null, place: null }
 const fetchMock = vi.mocked(api.fetchQuestionnaire)
 const sendMock = vi.mocked(api.sendResponse)
 
@@ -61,6 +72,8 @@ beforeEach(async () => {
   localStorage.clear()
   fetchMock.mockReset()
   sendMock.mockReset()
+  trackMock.mockReset()
+  partnerMock.mockReturnValue(null)
   await i18n.changeLanguage('fr')
 })
 afterEach(cleanup)
@@ -95,6 +108,7 @@ describe('questionnaire public', () => {
       partnerCode: 'mulhouse',
       lang: 'fr',
       housing: 't1',
+      heating: null,
       answers: [
         { question_id: 'q1', value: ['ampoule', 'robinet'] },
         { question_id: 'q2', value: 'good' },
@@ -157,5 +171,80 @@ describe('questionnaire public', () => {
     expect(next().textContent).toBe('Envoyer mes réponses')
     fireEvent.click(next())
     await waitFor(() => screen.getByText("Le questionnaire n'est pas ouvert en ce moment."))
+  })
+
+  it('pictogramme pour un équipement, pas pour une option ordinaire', async () => {
+    fetchMock.mockResolvedValue({
+      ...QUESTIONNAIRE,
+      questions: [
+        {
+          ...QUESTIONNAIRE.questions[0],
+          options: [
+            { value: 'ampoule', label: { fr: 'Ampoule LED' } },
+            { value: 'autre', label: { fr: 'Autre chose' } },
+          ],
+        },
+      ],
+    })
+    renderPage()
+    const ampoule = await screen.findByRole('checkbox', { name: 'Ampoule LED' })
+    expect(ampoule.querySelector('svg')).not.toBeNull()
+    expect(screen.getByRole('checkbox', { name: 'Autre chose' }).querySelector('svg')).toBeNull()
+  })
+
+  it('envoie le chauffage gardé sur le téléphone', async () => {
+    storage.set('heating', 'collective')
+    fetchMock.mockResolvedValue({ ...QUESTIONNAIRE, questions: [QUESTIONNAIRE.questions[2]] })
+    sendMock.mockResolvedValue('r1')
+    renderPage()
+    await screen.findByText('Une remarque ?')
+    fireEvent.click(next())
+    await screen.findByText('Merci !')
+    expect(sendMock).toHaveBeenCalledWith(expect.objectContaining({ heating: 'collective' }))
+  })
+
+  it('merci : ligne du partenaire seulement s’il est connu', async () => {
+    fetchMock.mockResolvedValue({ ...QUESTIONNAIRE, questions: [QUESTIONNAIRE.questions[2]] })
+    sendMock.mockResolvedValue('r1')
+    partnerMock.mockReturnValue(MULHOUSE)
+    renderPage()
+    await screen.findByText('Une remarque ?')
+    fireEvent.click(next())
+    await screen.findByText('Résultats anonymes partagés avec : CCAS de Mulhouse')
+  })
+
+  it('merci sans partenaire : pas de ligne de partage', async () => {
+    fetchMock.mockResolvedValue({ ...QUESTIONNAIRE, questions: [QUESTIONNAIRE.questions[2]] })
+    sendMock.mockResolvedValue('r1')
+    renderPage()
+    await screen.findByText('Une remarque ?')
+    fireEvent.click(next())
+    await screen.findByText('Merci !')
+    expect(screen.queryByText(/partagés avec/)).toBeNull()
+  })
+
+  it('compteurs : survey_open une fois, survey_sent après envoi réussi', async () => {
+    fetchMock.mockResolvedValue(QUESTIONNAIRE)
+    sendMock.mockResolvedValue('r1')
+    renderPage()
+    await screen.findByText('Quels équipements utilisez-vous ?')
+    expect(trackMock).toHaveBeenCalledWith('survey_open', { once: true })
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Kit robinet' }))
+    fireEvent.click(next())
+    expect(trackMock.mock.calls.filter(([e]) => e === 'survey_open')).toHaveLength(1)
+    expect(trackMock).not.toHaveBeenCalledWith('survey_sent')
+  })
+
+  it('survey_sent après un envoi réussi, pas après un échec', async () => {
+    fetchMock.mockResolvedValue({ ...QUESTIONNAIRE, questions: [QUESTIONNAIRE.questions[2]] })
+    sendMock.mockRejectedValueOnce(new TypeError('Failed to fetch')).mockResolvedValueOnce('r1')
+    renderPage()
+    await screen.findByText('Une remarque ?')
+    fireEvent.click(next())
+    await screen.findByText("L'envoi n'a pas marché. Réessayez dans un moment.")
+    expect(trackMock).not.toHaveBeenCalledWith('survey_sent')
+    fireEvent.click(next())
+    await screen.findByText('Merci !')
+    expect(trackMock).toHaveBeenCalledWith('survey_sent')
   })
 })

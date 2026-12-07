@@ -1,6 +1,7 @@
 // Stockage local du téléphone (localStorage), toujours protégé : en navigation privée ou
 // si Safari a effacé les données, l'app doit continuer à fonctionner.
-// Rien de ce qui est ici n'est envoyé au serveur.
+// Rien de ce qui est ici n'est envoyé au serveur, sauf le code partenaire et la langue (compteurs anonymes,
+// questionnaire), le logement et le chauffage (questionnaire).
 
 /** Clés autorisées. Ajouter une clé = demande au lot 0. */
 export interface StorageSchema {
@@ -12,6 +13,10 @@ export interface StorageSchema {
   kitProgress: string
   /** Ids des questionnaires déjà envoyés depuis ce téléphone (lot C), JSON string[] */
   surveysSent: string
+  /** Chauffage du foyer choisi à l'accueil (lot A), une valeur de HeatingType */
+  heating: string
+  /** Nom et contact publics du partenaire du QR, gardés pour le hors connexion, JSON de { code, info: PartnerPublic } */
+  partnerInfo: string
 }
 
 const PREFIX = 'ef:'

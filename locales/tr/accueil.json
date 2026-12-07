@@ -10,5 +10,20 @@
     "t2_t3Hint": "2-3 odalı daire",
     "t4_plus": "4 oda ve üzeri",
     "t4_plusHint": "Büyük daire veya ev"
+  },
+  "heating": {
+    "title": "Isıtma türünüz",
+    "electric": "Elektrikli ısıtıcılar",
+    "boiler": "Evimde kombi",
+    "collective": "Binanın merkezi ısıtması",
+    "dont_know": "Bilmiyorum"
+  },
+  "continue": "Kitime dön",
+  "reset": {
+    "action": "Sıfırdan başla",
+    "question": "Konut, ısıtma ve işaretli ekipmanlar silinsin mi?",
+    "confirm": "Evet, hepsini sil",
+    "cancel": "İptal",
+    "done": "Silindi. Yeniden başlayabilirsiniz."
   }
 }

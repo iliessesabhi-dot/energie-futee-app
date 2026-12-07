@@ -1,13 +1,18 @@
 // Mise en forme des chiffres renvoyés par partner_stats, pour l'écran, le bilan PDF et l'export Excel.
+import { equipements } from '../../../../lib/content'
 import {
+  APP_EVENTS,
+  HEATING_TYPES,
   HOUSING_SIZES,
   LANGS,
+  type AppEvent,
+  type EquipmentId,
   type I18nText,
   type PartnerStats,
   type QuestionOption,
   type QuestionType,
 } from '../../../../types/domain'
-import { FACES3_ORDER, fr, housingLabel, langLabel, pct, valueLabel } from './labels'
+import { FACES3_ORDER, fr, heatingLabel, housingLabel, langLabel, pct, valueLabel } from './labels'
 
 /** Ce qu'on sait d'une question en plus des stats (libellés des options) */
 export interface QuestionMeta {
@@ -44,6 +49,14 @@ export function housingBars(stats: PartnerStats): Bar[] {
   const by = stats.by_housing ?? {}
   return [...HOUSING_SIZES, 'unknown' as const]
     .map((h) => ({ key: h, label: housingLabel(h), count: by[h] ?? 0, pct: pct(by[h] ?? 0, stats.total) }))
+    .filter((b) => b.count > 0 || b.key !== 'unknown')
+}
+
+/** Répartition par chauffage, dans l'ordre de l'accueil, puis « non renseigné » s'il y en a. */
+export function heatingBars(stats: PartnerStats): Bar[] {
+  const by = stats.by_heating ?? {}
+  return [...HEATING_TYPES, 'unknown' as const]
+    .map((h) => ({ key: h, label: heatingLabel(h), count: by[h] ?? 0, pct: pct(by[h] ?? 0, stats.total) }))
     .filter((b) => b.count > 0 || b.key !== 'unknown')
 }
 
@@ -113,3 +126,53 @@ export function splitFaqViews(rows: { faq_node_id: string }[], limit = 10) {
     ),
   }
 }
+
+// ---------------------------------------------------------------- Parcours dans l'app (table app_events)
+
+export interface AppEventRow {
+  event: AppEvent
+  equipment: string | null
+  /** Jour au format aaaa-mm-jj */
+  happened_on: string
+}
+
+export interface JourneyStats {
+  totals: Record<AppEvent, number>
+  /** Dans l'ordre d'affichage des équipements */
+  byEquipment: { id: EquipmentId; fiche_open: number; installed: number; uninstalled: number }[]
+  /** Par semaine (lundi), de la plus ancienne à la plus récente */
+  weeks: { week: string; installed: number; qr_kit: number }[]
+}
+
+/** Lundi (aaaa-mm-jj) de la semaine d'un jour aaaa-mm-jj. */
+export function mondayOf(day: string): string {
+  const d = new Date(`${day.slice(0, 10)}T00:00:00Z`)
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7))
+  return d.toISOString().slice(0, 10)
+}
+
+export function journeyStats(rows: AppEventRow[]): JourneyStats {
+  const totals = Object.fromEntries(APP_EVENTS.map((e) => [e, 0])) as Record<AppEvent, number>
+  const eq = new Map(equipements.map((e) => [e.id as string, { fiche_open: 0, installed: 0, uninstalled: 0 }]))
+  const weeks = new Map<string, { installed: number; qr_kit: number }>()
+  for (const r of rows) {
+    totals[r.event] += 1
+    const line = r.equipment ? eq.get(r.equipment) : undefined
+    if (line && (r.event === 'fiche_open' || r.event === 'installed' || r.event === 'uninstalled')) line[r.event] += 1
+    if (r.event === 'installed' || r.event === 'qr_kit') {
+      const week = mondayOf(r.happened_on)
+      const w = weeks.get(week) ?? { installed: 0, qr_kit: 0 }
+      w[r.event] += 1
+      weeks.set(week, w)
+    }
+  }
+  return {
+    totals,
+    byEquipment: equipements.map((e) => ({ id: e.id, ...eq.get(e.id)! })),
+    weeks: [...weeks.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([week, w]) => ({ week, ...w })),
+  }
+}
+
+/** Aucun événement dans la période : le panneau Parcours reste masqué. */
+export const hasJourney = (j: JourneyStats | null | undefined): j is JourneyStats =>
+  !!j && Object.values(j.totals).some((n) => n > 0)
