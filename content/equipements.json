@@ -272,6 +272,7 @@
         "ro": "Jetul rămâne plăcut, cu mai puțină apă."
       },
       "image": "/img/robinet.webp",
+      "video": "/video/robinet.mp4",
       "imageAlt": {
         "fr": "Kit robinet : aérateur et joints",
         "en": "Tap kit: aerator and seals",
@@ -373,6 +374,7 @@
         "ro": "Mai puțin aer rece, camera rămâne caldă."
       },
       "image": "/img/joint.webp",
+      "video": "/video/joint.mp4",
       "imageAlt": {
         "fr": "Rouleau de joint en mousse blanche",
         "en": "Roll of white foam seal",
@@ -474,6 +476,7 @@
         "ro": "Nu mai intră curent rece pe sub ușă."
       },
       "image": "/img/bas-de-porte.webp",
+      "video": "/video/bas-de-porte.mp4",
       "imageAlt": {
         "fr": "Bas de porte adhésif en mousse",
         "en": "Adhesive foam door draught stopper",
