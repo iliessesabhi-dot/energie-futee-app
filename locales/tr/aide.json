@@ -1,6 +1,15 @@
 {
   "title": "Yardım",
+  "intro": "Bir konu seçin",
+  "otherTopic": "Başka ekipman",
   "notSolved": "Sorunum çözülmedi",
   "restart": "Baştan başla",
-  "contactCcas": "CCAS ile iletişime geçin"
+  "seeAids": "Yardımlara bak",
+  "notFound": "Bu sayfa yok.",
+  "backToList": "Yardıma dön",
+  "showScreen": "Bu ekranı danışmanınıza gösterin",
+  "equipment": "Ekipman",
+  "problem": "Sorun",
+  "whoCanHelp": "Size kim yardım edebilir?",
+  "noContact": "Kitinizi saklayın. Sosyal çalışmacınız size yardım edebilir."
 }

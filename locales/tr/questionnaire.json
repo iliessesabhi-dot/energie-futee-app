@@ -17,10 +17,14 @@
   "progress": "Soru {{n}} / {{total}}",
   "thanks": {
     "title": "Teşekkürler!",
-    "text": "Yanıtlarınız CCAS'ın ailelere daha iyi destek olmasına yardımcı olur."
+    "text": "Yanıtlarınız kiti aileler için iyileştirmeye yardımcı olur.",
+    "partner": "Anonim sonuçlar {{partner}} ile paylaşılır."
   },
   "backToKit": "Kitime dön",
   "alreadyAnswered": "Bu telefondan zaten yanıt verdiniz. Teşekkürler!",
   "closed": "Anket şu anda açık değil.",
-  "error": "Gönderilemedi. Biraz sonra tekrar deneyin."
+  "error": "Gönderilemedi. Biraz sonra tekrar deneyin.",
+  "loading": "Yükleniyor…",
+  "retry": "Tekrar dene",
+  "loadError": "Anket yüklenmedi. Bağlantınızı kontrol edin."
 }

@@ -1,10 +1,17 @@
 {
-  "title": "Tasarruf",
+  "title": "İpuçları",
+  "weekly": {
+    "title": "Haftanın ipucu"
+  },
   "energyLabel": {
-    "title": "Enerji etiketini okumak"
+    "title": "Enerji etiketini okumak",
+    "scale": "A en az tüketir. G en çok tüketir."
   },
   "top": {
     "title": "En çok tüketenler"
+  },
+  "tips": {
+    "title": "İyi alışkanlıklar"
   },
   "aids": {
     "title": "Yardım mı lazım?",

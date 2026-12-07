@@ -1,10 +1,19 @@
 {
   "title": "Kitim",
   "progress": "{{total}} ekipmandan {{count}} tanesi takıldı",
+  "received": "Kit alındı",
+  "easyFirst": "En kolay 4 tanesiyle başlayın",
+  "duration": "Yaklaşık {{n}} dk",
+  "noTool": "Alet gerekmez",
+  "twoPeople": "İki kişiyle takılır",
   "savings": {
     "title": "Tahmini tasarruf",
     "subtitle": "yıllık, ADEME verilerine göre",
-    "amount": "Yılda {{amount}} €"
+    "amount": "Yılda {{amount}} €",
+    "exampleHint": "Örnek rakamlar, ADEME verileri gelene kadar.",
+    "empty": "İlk ekipmanınızı takın: tasarrufunuzu hesaplayalım.",
+    "emptyCollective": "Su veya elektrik için bir ekipman takın: tasarrufunuzu hesaplayalım.",
+    "titleCollective": "Su ve elektrikte tahmini tasarruf"
   },
   "status": {
     "installed": "Takıldı",
@@ -16,6 +25,34 @@
     "step": "Adım {{n}}",
     "markInstalled": "Evime taktım",
     "markNotInstalled": "Henüz takılmadı",
-    "needHelp": "Bir sorun mu var? Yardıma bakın"
+    "needHelp": "Bir sorun mu var? Yardıma bakın",
+    "gain": "Kazancınız",
+    "next": "Sonraki ekipman",
+    "backToKit": "Kitime dön",
+    "listen": "Dinle",
+    "stopListening": "Durdur",
+    "video": "Videoyu izle",
+    "videoLabel": "Takma videosu, sessiz"
+  },
+  "open": "Kartı aç",
+  "settings": "Dili ve konutu değiştir",
+  "survey": {
+    "title": "3 ay sonra görüşünüz",
+    "text": "Kit 3 aydır sizde mi? Neyin değiştiğini bize söyleyin.",
+    "action": "Görüşümü bildir"
+  },
+  "bravo": {
+    "title": "Tebrikler!",
+    "text": "7 ekipmanın hepsi takıldı.",
+    "next": "Peki şimdi?",
+    "habit": "Akşam, çoklu prize bir tık.",
+    "tips": "İpuçlarına bak",
+    "back": "Kitime dön"
+  },
+  "reminder": {
+    "action": "Takvimime hatırlatıcı ekle",
+    "hint": "3 ay sonra telefonunuz size görüşünüzü bildirmeyi hatırlatacak.",
+    "summary": "Énergie Futée: 3 ay sonra görüşünüz",
+    "description": "Kit ile neyin değiştiğini bize söyleyin: {{url}}"
   }
 }
