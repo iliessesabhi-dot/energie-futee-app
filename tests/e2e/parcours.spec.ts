@@ -104,10 +104,11 @@ test.describe('aide et écogestes (lot B)', () => {
     }
   })
 
-  test('« Mon problème n’est pas réglé » oriente vers le CCAS et les aides', async ({ page }) => {
+  test('« Mon problème n’est pas réglé » montre l’écran à présenter, puis oriente vers les aides', async ({ page }) => {
     await page.goto('/aide/robinet')
     await page.getByRole('button', { name: "Mon problème n'est pas réglé" }).click()
-    await expect(page.getByText('Contactez le CCAS')).toBeVisible()
+    await expect(page.getByText('Montrez cet écran à votre conseiller')).toBeVisible()
+    await expect(page.getByText('Qui peut vous aider ?')).toBeVisible()
     await page.getByRole('main').getByRole('link', { name: 'Voir les aides' }).click()
     await expect(page).toHaveURL(/\/ecogestes#aides$/)
   })
@@ -170,6 +171,7 @@ test.describe('questionnaire (lot C)', () => {
       p_partner_code: 'mulhouse',
       p_lang: 'fr',
       p_housing: 't1',
+      p_heating: null, // chauffage non choisi à l'accueil
       p_answers: [
         { question_id: 'q-installe', value: 'partie' },
         { question_id: 'q-facture', value: 'good' },

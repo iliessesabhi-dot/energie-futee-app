@@ -64,10 +64,22 @@ export const QUESTIONNAIRE = {
   ],
 }
 
+/** Fiche publique du partenaire « mulhouse » (get_partner_public). Coordonnées fictives. */
+export const PARTENAIRE_MULHOUSE = {
+  name: 'CCAS de Mulhouse',
+  phone: '03 89 00 00 00',
+  hours: { fr: 'Du lundi au vendredi, 9 h à 12 h' },
+  place: 'Accueil du CCAS (adresse fictive)',
+}
+
 const PAR_DEFAUT: Record<string, Gestionnaire> = {
   get_published_questionnaire: () => ({ body: QUESTIONNAIRE }),
   submit_response: () => ({ body: '22222222-2222-4222-8222-222222222222' }),
   log_faq_view: () => ({ status: 204 }),
+  log_app_event: () => ({ status: 204 }),
+  get_partner_public: (corps) => ({
+    body: (corps as { p_code?: string } | null)?.p_code === 'mulhouse' ? PARTENAIRE_MULHOUSE : null,
+  }),
 }
 
 export class FausseBase {

@@ -31,6 +31,7 @@ Téléphone simulé : Pixel 7 (Chromium).
 | `accessibilite.spec.ts` | axe WCAG 2.1 AA en français et en arabe, boutons ≥ 48 px, texte ≥ 16 px |
 | `hors-connexion.spec.ts` | après une visite, l'app, les photos des fiches et les polices marchent sans réseau |
 | `telephone-lent.spec.ts` | accueil < 8 s en 3G sur processeur ×4, JS < 250 Ko compressé, back-office non chargé |
+| `propositions.spec.ts` | chauffage, Bravo, rappel agenda, langue du téléphone, compteurs, contact du partenaire, « Écouter », « Qui sommes-nous ? » |
 | `parcours.spec.ts` | parcours kit, dépannage, écogestes, questionnaire, back-office sans connexion |
 
 ## Base simulée

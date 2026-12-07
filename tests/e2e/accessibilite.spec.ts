@@ -3,7 +3,7 @@
 import { expect, test } from './fixtures'
 import { avecLangue, verifierAccessibilite } from './outils'
 
-const ECRANS_PUBLICS = ['/', '/kit', '/kit/coupe-veille', '/aide', '/ecogestes', '/q']
+const ECRANS_PUBLICS = ['/', '/kit', '/kit/coupe-veille', '/aide', '/ecogestes', '/qui-sommes-nous', '/kit/bravo', '/q']
 const ECRANS_ADMIN = ['/admin', '/admin/questionnaires', '/admin/partenaires']
 
 for (const lang of ['fr', 'ar'] as const) {
