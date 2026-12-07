@@ -72,7 +72,10 @@ export default function MonKit() {
             const on = isInstalled(e.id)
             return (
               <li key={e.id} className="flex items-center gap-3 p-3">
-                <Link to={ficheUrl(e.id)} className="flex min-h-touch min-w-0 flex-1 items-center gap-3">
+                <Link
+                  to={ficheUrl(e.id)}
+                  className="group -m-1 flex min-h-touch min-w-0 flex-1 items-center gap-3 rounded-md p-1 transition-colors hover:bg-surface active:bg-surface"
+                >
                   <span className="grid size-10 shrink-0 place-items-center rounded-md bg-surface text-bleu">
                     <EquipmentIcon id={e.id} />
                   </span>
@@ -86,6 +89,10 @@ export default function MonKit() {
                       </span>
                     )}
                   </span>
+                  <UiIcon
+                    name="next"
+                    className="ms-auto size-5 shrink-0 text-gris transition-transform group-hover:translate-x-0.5 group-hover:text-bleu rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                  />
                 </Link>
                 <button
                   type="button"
