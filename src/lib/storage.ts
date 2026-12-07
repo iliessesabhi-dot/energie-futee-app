@@ -1,6 +1,7 @@
 // Stockage local du téléphone (localStorage), toujours protégé : en navigation privée ou
 // si Safari a effacé les données, l'app doit continuer à fonctionner.
-// Rien de ce qui est ici n'est envoyé au serveur.
+// Rien de ce qui est ici n'est envoyé au serveur, sauf le code partenaire et la langue (compteurs anonymes,
+// questionnaire), le logement et le chauffage (questionnaire).
 
 /** Clés autorisées. Ajouter une clé = demande au lot 0. */
 export interface StorageSchema {

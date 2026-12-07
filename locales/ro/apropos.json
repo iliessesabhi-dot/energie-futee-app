@@ -7,7 +7,7 @@
   "kit": {
     "title": "Kitul dumneavoastră",
     "text": "7 echipamente simple ca să cheltuiți mai puțin acasă. Kitul este gratuit pentru dumneavoastră.",
-    "esat": "Cutiile sunt pregătite de un ESAT: un loc de muncă adaptat persoanelor cu dizabilități."
+    "esat": "Cutiile sunt pregătite de un ESAT. Un ESAT angajează persoane cu dizabilități."
   },
   "partner": {
     "title": "Cine v-a oferit kitul?",
@@ -17,7 +17,7 @@
     "title": "Răspunsurile dumneavoastră",
     "anonymous": "Anonime: fără nume, fără telefon, fără adresă.",
     "france": "Păstrate pe un server în Franța.",
-    "use": "Servesc la evaluarea kitului, împreună cu organizația care vi l-a oferit.",
+    "use": "Servesc la evaluarea kitului. Organizația care vi l-a oferit vede această evaluare.",
     "counters": "Aplicația numără și clicurile, fără să știe cine sunteți."
   },
   "noAds": "Fără reclame, fără urmărire, nimic de vânzare.",

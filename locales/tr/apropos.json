@@ -7,7 +7,7 @@
   "kit": {
     "title": "Kitiniz",
     "text": "Evde daha az harcamanız için 7 basit ekipman. Kit sizin için ücretsiz.",
-    "esat": "Kutuları bir ESAT hazırlar: engelli kişilere uyarlanmış bir iş yeri."
+    "esat": "Kutuları bir ESAT hazırlar. ESAT, engelli kişileri çalıştıran bir iş yeridir."
   },
   "partner": {
     "title": "Kiti size kim verdi?",
@@ -17,7 +17,7 @@
     "title": "Yanıtlarınız",
     "anonymous": "Anonim: ad yok, telefon yok, adres yok.",
     "france": "Fransa'daki bir sunucuda saklanır.",
-    "use": "Kitin değerlendirmesi için, kiti size veren kurumla birlikte kullanılır.",
+    "use": "Kitin değerlendirmesi için kullanılır. Kiti size veren kurum bu değerlendirmeyi görür.",
     "counters": "Uygulama, kim olduğunuzu bilmeden tıklamaları da sayar."
   },
   "noAds": "Reklam yok, takip yok, satılacak bir şey yok.",

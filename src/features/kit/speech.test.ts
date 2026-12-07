@@ -27,11 +27,11 @@ describe('voix', () => {
     expect(pickVoice([voice('fr-FR'), ar], 'ar')).toBe(ar)
   })
 
-  it('préfère la voix locale', () => {
+  it('ne prend que les voix du téléphone (une voix en ligne enverrait le texte sur internet)', () => {
     const net = voice('fr-FR', false)
     const local = voice('fr-CA', true)
     expect(pickVoice([net, local], 'fr')).toBe(local)
-    expect(pickVoice([net], 'fr')).toBe(net)
+    expect(pickVoice([net], 'fr')).toBeNull()
   })
 
   it('ne confond pas deux langues qui commencent par les mêmes lettres', () => {

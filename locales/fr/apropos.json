@@ -7,7 +7,7 @@
   "kit": {
     "title": "Votre kit",
     "text": "7 équipements simples pour dépenser moins chez vous. Le kit est gratuit pour vous.",
-    "esat": "Les boîtes sont préparées par un ESAT : un lieu de travail adapté aux personnes en situation de handicap."
+    "esat": "Les boîtes sont préparées par un ESAT. Un ESAT emploie des personnes en situation de handicap."
   },
   "partner": {
     "title": "Qui vous a remis le kit ?",
@@ -17,7 +17,7 @@
     "title": "Vos réponses",
     "anonymous": "Anonymes : ni nom, ni téléphone, ni adresse.",
     "france": "Gardées sur un serveur en France.",
-    "use": "Elles servent au bilan du kit, avec la structure qui vous l'a remis.",
+    "use": "Elles servent au bilan du kit. La structure qui vous l'a remis voit ce bilan.",
     "counters": "L'app compte aussi des clics, sans savoir qui vous êtes."
   },
   "noAds": "Pas de publicité, pas de traceur, rien à vendre.",

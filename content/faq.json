@@ -1442,13 +1442,13 @@
         "ro": "Clicuri, fără să se știe cine sunteți"
       },
       "text": {
-        "fr": "L'app compte les QR scannés, les fiches ouvertes et les équipements cochés. Sans nom, sans identifiant, sans cookie. Ces chiffres aident à améliorer le kit.",
-        "en": "The app counts scanned QR codes, opened sheets and ticked items. No name, no ID, no cookie. These numbers help improve the kit.",
-        "ar": "يحسب التطبيق رموز QR الممسوحة ضوئيًا، والبطاقات المفتوحة، والمعدات المحدَّدة. بلا اسم، ولا مُعرِّف، ولا ملفات تعريف الارتباط. تساعد هذه الأرقام على تحسين العدّة.",
-        "tr": "Uygulama taranan QR kodları, açılan kartları ve işaretlenen ekipmanları sayar. İsim yok, kimlik yok, çerez yok. Bu rakamlar kitin iyileştirilmesine yardımcı olur.",
-        "sq": "Aplikacioni numëron kodet QR të skanuara, fletët e hapura dhe pajisjet e shënuara. Pa emër, pa identifikues, pa cookie. Këto shifra ndihmojnë të përmirësohet kiti.",
-        "de": "Die App zählt gescannte QR-Codes, geöffnete Anleitungen und abgehakte Teile. Ohne Namen, ohne Kennung, ohne Cookie. Diese Zahlen helfen, das Set zu verbessern.",
-        "ro": "Aplicația numără codurile QR scanate, fișele deschise și echipamentele bifate. Fără nume, fără identificator, fără cookie-uri. Aceste cifre ajută la îmbunătățirea kitului."
+        "fr": "L'app compte les QR scannés, les fiches ouvertes et les équipements cochés ou décochés. Elle compte aussi les questionnaires ouverts et envoyés. Sans nom, sans identifiant, sans cookie. Ces chiffres aident à améliorer le kit.",
+        "en": "The app counts scanned QR codes, opened sheets and items ticked or unticked. It also counts questionnaires opened and sent. No name, no ID, no cookie. These numbers help improve the kit.",
+        "ar": "يحسب التطبيق رموز QR الممسوحة ضوئيًا، والبطاقات المفتوحة، والمعدات المحدَّدة أو الملغى تحديدها. ويحسب أيضًا الاستبيانات المفتوحة والمرسلة. بلا اسم، ولا مُعرِّف، ولا ملفات تعريف الارتباط. تساعد هذه الأرقام على تحسين العدّة.",
+        "tr": "Uygulama taranan QR kodları, açılan kartları ve işaretlenen ya da işareti kaldırılan ekipmanları sayar. Açılan ve gönderilen anketleri de sayar. İsim yok, kimlik yok, çerez yok. Bu rakamlar kitin iyileştirilmesine yardımcı olur.",
+        "sq": "Aplikacioni numëron kodet QR të skanuara, fletët e hapura dhe pajisjet e shënuara ose të çshënuara. Numëron edhe pyetësorët e hapur dhe të dërguar. Pa emër, pa identifikues, pa cookie. Këto shifra ndihmojnë të përmirësohet kiti.",
+        "de": "Die App zählt gescannte QR-Codes, geöffnete Anleitungen sowie abgehakte und wieder abgewählte Teile. Sie zählt auch geöffnete und gesendete Fragebögen. Ohne Namen, ohne Kennung, ohne Cookie. Diese Zahlen helfen, das Set zu verbessern.",
+        "ro": "Aplicația numără codurile QR scanate, fișele deschise și echipamentele bifate sau debifate. Numără și chestionarele deschise și trimise. Fără nume, fără identificator, fără cookie-uri. Aceste cifre ajută la îmbunătățirea kitului."
       }
     }
   ]

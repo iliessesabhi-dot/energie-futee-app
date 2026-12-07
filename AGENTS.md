@@ -176,7 +176,7 @@ Formats typés dans `src/types/domain.ts`, chargés par `src/lib/content.ts`, v�
 Clés : `lang`, `housing`, `heating` (lot A, lu avec `readHeating()` de `src/lib/heating.ts`), `partner`,
 `partnerInfo` (contact public du partenaire, `src/lib/partner.ts`), `kitProgress` (lot A), `surveysSent` (lot C).
 Toujours via `storage` (résiste à la navigation privée). Rien de ce stockage n'est envoyé au serveur, sauf le
-logement et le chauffage, joints au questionnaire anonyme.
+code partenaire et la langue (compteurs anonymes, questionnaire), le logement et le chauffage (questionnaire).
 
 ### URL — `src/routes.ts`
 

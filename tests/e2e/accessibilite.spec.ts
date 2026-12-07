@@ -1,7 +1,7 @@
 // Accessibilité : axe (WCAG 2.1 A et AA) sur chaque écran, en français et en arabe,
 // plus les règles de la charte que axe ne vérifie pas (cibles tactiles de 48 px, texte de 16 px minimum).
 import { expect, test } from './fixtures'
-import { avecLangue, verifierAccessibilite } from './outils'
+import { avecLangue, kitComplet, verifierAccessibilite } from './outils'
 
 const ECRANS_PUBLICS = ['/', '/kit', '/kit/coupe-veille', '/aide', '/ecogestes', '/qui-sommes-nous', '/kit/bravo', '/q']
 const ECRANS_ADMIN = ['/admin', '/admin/questionnaires', '/admin/partenaires']
@@ -13,6 +13,7 @@ for (const lang of ['fr', 'ar'] as const) {
     })
     for (const url of ECRANS_PUBLICS) {
       test(`${url} sans violation`, async ({ page }) => {
+        if (url === '/kit/bravo') await kitComplet(page) // sinon Bravo renvoie vers Mon kit
         await page.goto(url)
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
         await verifierAccessibilite(page)
@@ -34,6 +35,7 @@ test.describe('axe sur le back-office', () => {
 test.describe('charte', () => {
   for (const url of ECRANS_PUBLICS) {
     test(`${url} : boutons d’au moins 48 px et texte d’au moins 16 px`, async ({ page }) => {
+      if (url === '/kit/bravo') await kitComplet(page)
       await page.goto(url)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       const petitsBoutons = await page.$$eval('button, [role="button"], input, select, textarea', (els) =>

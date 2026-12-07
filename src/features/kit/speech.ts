@@ -15,14 +15,14 @@ export const SPEECH_LANG: Record<Lang, string> = {
   ro: 'ro-RO',
 }
 
-/** Voix de la langue (`ar` accepte `ar-SA`…) ; la voix locale, qui marche sans réseau, passe devant. */
+/** Voix locale de la langue (`ar` accepte `ar-SA`…) : une voix en ligne enverrait le texte sur internet. */
 export function pickVoice(voices: SpeechSynthesisVoice[], lang: Lang): SpeechSynthesisVoice | null {
   const code = SPEECH_LANG[lang].split('-')[0].toLowerCase()
   const matching = voices.filter((v) => {
     const l = v.lang.replace('_', '-').toLowerCase()
     return l === code || l.startsWith(`${code}-`)
   })
-  return matching.find((v) => v.localService) ?? matching[0] ?? null
+  return matching.find((v) => v.localService) ?? null
 }
 
 const sentence = (s: string) => {

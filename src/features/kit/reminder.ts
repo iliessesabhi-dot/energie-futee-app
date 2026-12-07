@@ -76,6 +76,9 @@ export function buildReminderIcs({ now, summary, description, url, uid }: Remind
 
 export const reminderHref = (ics: string) => `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`
 
+/** Marque des liens du rappel : /q/<code> ne les compte pas comme un scan du QR du questionnaire. */
+export const REMINDER_PARAM = 'rappel'
+
 /** Adresse du questionnaire : celui du partenaire du QR, sinon le questionnaire général. */
 export const surveyUrl = (origin: string, partner: string | null) =>
-  origin + (partner ? QR_SURVEY_PATH(partner) : ROUTES.questionnaire)
+  origin + (partner ? `${QR_SURVEY_PATH(partner)}?${REMINDER_PARAM}=1` : ROUTES.questionnaire)

@@ -38,7 +38,7 @@ function readSaved(code: string | null): PartnerPublic | null {
 type Fetcher = (code: string) => PromiseLike<{ data: unknown; error: unknown }>
 const defaultFetcher: Fetcher = (code) => supabase.rpc('get_partner_public', { p_code: code })
 
-/** Une seule lecture par ouverture de l'app et par code, partagée par tous les écrans. */
+/** Une seule lecture réussie par ouverture de l'app et par code, partagée par tous les écrans. */
 const pending = new Map<string, Promise<PartnerPublic | null | undefined>>()
 
 /**
@@ -59,6 +59,10 @@ export function refreshPartnerPublic(code: string, fetcher: Fetcher = defaultFet
       () => undefined,
     )
     pending.set(code, p)
+    // Pas de réponse (réseau faible) : on retentera au prochain écran qui en a besoin
+    void p.then((info) => {
+      if (info === undefined) pending.delete(code)
+    })
   }
   return p
 }

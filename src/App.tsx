@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes, useParams, useSearchParams } from 'react-router'
 import { storage } from './lib/storage'
 import { trackEvent } from './lib/track'
 import { ROUTES } from './routes'
@@ -15,10 +15,13 @@ const EditeurRoutes = lazy(() => import('./features/admin/editeur'))
 /** /b/<code> et /q/<code> : retient le partenaire sur le téléphone, compte le scan (sans identifiant), redirige. */
 function RememberPartner({ to, event }: { to: string; event: 'qr_kit' | 'qr_survey' }) {
   const { partner } = useParams()
+  const [params] = useSearchParams()
+  // Lien du rappel agenda (/q/<code>?rappel=1) : ce n'est pas un scan du QR, on ne le compte pas
+  const fromReminder = params.has('rappel')
   if (partner && /^[a-z0-9][a-z0-9-]{1,31}$/.test(partner)) storage.set('partner', partner)
   useEffect(() => {
-    trackEvent(event, { once: true })
-  }, [event])
+    if (!fromReminder) trackEvent(event, { once: true })
+  }, [event, fromReminder])
   return <Navigate to={to} replace />
 }
 

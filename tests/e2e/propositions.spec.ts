@@ -2,20 +2,7 @@
 // La base Supabase est simulée (voir fixtures.ts) : aucun test n'écrit dans la base de production.
 import type { Page } from '@playwright/test'
 import { expect, PARTENAIRE_MULHOUSE, QUESTIONNAIRE, test } from './fixtures'
-import { lireStockage, PREFIX } from './outils'
-
-const IDS = ['thermometre', 'sablier', 'coupe-veille', 'ampoule', 'robinet', 'bas-de-porte', 'joint']
-
-/** Pose les 7 équipements directement dans le stockage du téléphone (sans passer par l'écran). */
-async function kitComplet(page: Page) {
-  await page.addInitScript(
-    ([prefix, ids]) => {
-      const progress = Object.fromEntries(ids.map((id) => [id, { installed: true, at: '2026-12-07' }]))
-      localStorage.setItem(prefix + 'kitProgress', JSON.stringify(progress))
-    },
-    [PREFIX, IDS] as const,
-  )
-}
+import { IDS, kitComplet, lireStockage, PREFIX } from './outils'
 
 /** Corps de log_app_event reçus, dans l'ordre. */
 const evenements = (base: { appelsDe: (n: string) => { corps: unknown }[] }) =>
@@ -128,7 +115,7 @@ test.describe('rappel agenda (proposition 8.2)', () => {
     await page.goto('/kit/bravo')
     const ics = await lireIcs(page)
     expect(ics).toContain(`DTSTART:${jourPlus90()}T180000`)
-    expect(ics).toContain('URL:http://localhost:4173/q/mulhouse\r\n')
+    expect(ics).toContain('URL:http://localhost:4173/q/mulhouse?rappel=1\r\n')
   })
 })
 
@@ -250,7 +237,7 @@ test.describe('consignes des fiches (propositions 5 et 7)', () => {
   test('bloc de prises : deux encadrés de sécurité, la consigne box avant les étapes', async ({ page }) => {
     await page.goto('/kit/coupe-veille')
     await expect(page.getByRole('alert')).toHaveCount(2)
-    const box = page.getByText(/Ne branchez pas la box sur le bloc/)
+    const box = page.getByText(/Votre box sert à une alarme/)
     await expect(box).toBeVisible()
     const yBox = (await box.boundingBox())!.y
     const yEtapes = (await page.locator('ol').boundingBox())!.y
@@ -325,7 +312,7 @@ test.describe('« Écouter » (proposition 12)', () => {
     await fausseSynthese(page, [{ lang: 'fr-FR' }])
     await page.goto('/kit/thermometre')
     await page.getByRole('button', { name: 'Écouter' }).click()
-    await expect(page.getByRole('button', { name: 'Arrêter' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('button', { name: 'Arrêter' })).toBeVisible() // le libellé change, sans aria-pressed
     const lu = await page.evaluate(() => (window as unknown as { __lu: string | null }).__lu)
     expect(lu).not.toBeNull()
     expect(lu!.startsWith('Thermomètre intérieur.')).toBe(true)

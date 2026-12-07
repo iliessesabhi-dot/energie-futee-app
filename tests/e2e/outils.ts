@@ -8,6 +8,20 @@ export type Lang = (typeof LANGS)[number]
 /** Préfixe des clés de stockage (src/lib/storage.ts). */
 export const PREFIX = 'ef:'
 
+/** Les 7 équipements, dans l'ordre de l'app. */
+export const IDS = ['thermometre', 'sablier', 'coupe-veille', 'ampoule', 'robinet', 'bas-de-porte', 'joint']
+
+/** Pose les 7 équipements directement dans le stockage du téléphone (sans passer par l'écran). */
+export async function kitComplet(page: Page) {
+  await page.addInitScript(
+    ([prefix, ids]) => {
+      const progress = Object.fromEntries(ids.map((id) => [id, { installed: true, at: '2026-12-07' }]))
+      localStorage.setItem(prefix + 'kitProgress', JSON.stringify(progress))
+    },
+    [PREFIX, IDS] as const,
+  )
+}
+
 /** Choisit la langue avant le chargement de la page, comme si le bénéficiaire l'avait déjà choisie. */
 export async function avecLangue(page: Page, lang: Lang) {
   await page.addInitScript(

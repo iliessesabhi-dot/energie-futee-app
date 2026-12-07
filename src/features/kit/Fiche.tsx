@@ -149,7 +149,6 @@ export default function Fiche() {
             <Button
               block
               variant="secondary"
-              aria-pressed={speaking}
               onClick={() => (speaking ? stop() : speak(speechText(equipment, lang, gain)))}
             >
               {speaking ? t('sheet.stopListening') : t('sheet.listen')}

@@ -52,7 +52,7 @@ describe('rappel agenda', () => {
   })
 
   it('pointe vers le questionnaire du partenaire, ou le questionnaire général', () => {
-    expect(surveyUrl('https://exemple.test', 'mulhouse')).toBe('https://exemple.test/q/mulhouse')
+    expect(surveyUrl('https://exemple.test', 'mulhouse')).toBe('https://exemple.test/q/mulhouse?rappel=1')
     expect(surveyUrl('https://exemple.test', null)).toBe('https://exemple.test/q')
   })
 })

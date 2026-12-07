@@ -163,13 +163,13 @@
       "extra": {
         "level": "alert",
         "text": {
-          "fr": "Ne branchez pas la box sur le bloc si elle sert à une téléassistance, un téléphone fixe ou une alarme.",
-          "en": "Do not plug the internet box into the strip if it is used for an emergency call service, a landline or an alarm.",
-          "ar": "لا توصل جهاز الإنترنت بالمقبس المتعدد إذا كان يُستعمل لجهاز الاستغاثة أو للهاتف الثابت أو لجهاز الإنذار.",
-          "tr": "Modem acil çağrı cihazı, sabit telefon veya alarm için kullanılıyorsa onu çoklu prize takmayın.",
-          "sq": "Mos e lidhni modemin te zgjatuesi nëse shërben për thirrje urgjente, telefon fiks ose alarm.",
-          "de": "Stecken Sie den Router nicht in die Leiste, wenn er für Hausnotruf, Festnetztelefon oder Alarmanlage genutzt wird.",
-          "ro": "Nu conectați routerul la prelungitor dacă este folosit pentru teleasistență, telefon fix sau alarmă."
+          "fr": "Votre box sert à une alarme, une téléassistance ou un téléphone fixe ? Branchez-la au mur, pas sur le bloc.",
+          "en": "Is your internet box used for an alarm, an emergency call service or a landline? Plug it into the wall socket, not into the strip.",
+          "ar": "هل يُستعمل جهاز الإنترنت لجهاز إنذار أو لجهاز الاستغاثة أو للهاتف الثابت؟ صِله بمقبس الحائط، لا بالمقبس المتعدد.",
+          "tr": "Modeminiz alarm, acil çağrı cihazı veya sabit telefon için mi kullanılıyor? Onu duvar prizine takın, çoklu prize değil.",
+          "sq": "Modemi juaj shërben për alarm, thirrje urgjente ose telefon fiks? Lidheni në prizën e murit, jo te zgjatuesi.",
+          "de": "Nutzen Sie den Router für Alarmanlage, Hausnotruf oder Festnetztelefon? Stecken Sie ihn in die Wandsteckdose, nicht in die Leiste.",
+          "ro": "Routerul este folosit pentru alarmă, teleasistență sau telefon fix? Conectați-l la priza din perete, nu la prelungitor."
         }
       },
       "gain": {
@@ -560,7 +560,7 @@
         "text": {
           "fr": "Moins de 18 °C dans la pièce de vie ? C'est trop froid pour la santé (repère OMS). Parlez-en à votre bailleur ou à votre conseiller.",
           "en": "Below 18 °C in the living room? It is too cold for your health (WHO guideline). Talk to your landlord or your adviser about it.",
-          "ar": "أقل من 18 °C في غرفة المعيشة؟ هذا البرد مضرّ بالصحة (حسب منظمة الصحة العالمية). تحدّث عن ذلك مع المؤجّر أو مع مستشارك.",
+          "ar": "أقل من 18 درجة في غرفة المعيشة؟ هذا البرد مضرّ بالصحة (حسب منظمة الصحة العالمية). تحدّث عن ذلك مع المؤجّر أو مع مستشارك.",
           "tr": "Oturma odasında 18 °C'nin altında mı? Bu, sağlık için fazla soğuk (DSÖ'ye göre). Bunu ev sahibinizle veya danışmanınızla konuşun.",
           "sq": "Nën 18 °C në dhomën e ndenjes? Është tepër ftohtë për shëndetin (sipas OBSH). Flisni për këtë me pronarin ose me këshilltarin tuaj.",
           "de": "Unter 18 °C im Wohnzimmer? Das ist zu kalt für die Gesundheit (WHO-Richtwert). Sprechen Sie mit Ihrem Vermieter oder Ihrem Berater darüber.",
@@ -580,7 +580,7 @@
       "gainCollective": {
         "fr": "19 °C : le bon repère pour le confort et la santé.",
         "en": "19 °C: the right level for comfort and health.",
-        "ar": "19 °C: الدرجة المناسبة للراحة والصحة.",
+        "ar": "19 درجة: الحرارة المناسبة للراحة والصحة.",
         "tr": "19 °C: konfor ve sağlık için doğru ölçü.",
         "sq": "19 °C: masa e duhur për rehati dhe shëndet.",
         "de": "19 °C: der richtige Wert für Komfort und Gesundheit.",

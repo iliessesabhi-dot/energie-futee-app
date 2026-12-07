@@ -1,6 +1,7 @@
 // Contact de la structure qui a remis le kit (proposition 7) : nom, bouton d'appel, horaires, lieu.
 // Utilisé par le dépannage (« problème pas réglé »), la fiche thermomètre et la page Qui sommes-nous.
 // Données : usePartnerPublic() (src/lib/partner.ts). N'afficher que si hasContact(partner).
+// Textes saisis au back-office dans des <bdi> : « 2 rue… » reste dans l'ordre sur un écran en arabe.
 import { useTranslation } from 'react-i18next'
 import { tr } from '../lib/i18n'
 import type { Lang, PartnerPublic } from '../types/domain'
@@ -11,7 +12,9 @@ export function PartnerContact({ partner }: { partner: PartnerPublic }) {
   const tel = partner.phone?.replace(/[^\d+]/g, '')
   return (
     <div className="space-y-3" data-testid="partner-contact">
-      <p className="text-lg leading-tight font-semibold text-bleu">{partner.name}</p>
+      <p className="text-lg leading-tight font-semibold text-bleu">
+        <bdi>{partner.name}</bdi>
+      </p>
       {partner.phone && tel && (
         <a
           href={`tel:${tel}`}
@@ -37,13 +40,17 @@ export function PartnerContact({ partner }: { partner: PartnerPublic }) {
           {partner.hours && (
             <div>
               <dt className="text-sm text-gris">{t('contact.hours')}</dt>
-              <dd>{tr(partner.hours, lang)}</dd>
+              <dd>
+                <bdi>{tr(partner.hours, lang)}</bdi>
+              </dd>
             </div>
           )}
           {partner.place && (
             <div>
               <dt className="text-sm text-gris">{t('contact.place')}</dt>
-              <dd>{partner.place}</dd>
+              <dd>
+                <bdi>{partner.place}</bdi>
+              </dd>
             </div>
           )}
         </dl>
