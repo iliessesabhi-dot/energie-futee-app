@@ -10,7 +10,7 @@ export function LanguagePicker({ onPick }: { onPick?: (lang: Lang) => void }) {
   const { t, i18n } = useTranslation()
   return (
     <fieldset>
-      <legend className="mb-2 text-lg font-bold text-bleu">{t('language.title')}</legend>
+      <legend className="mb-2 text-lg font-semibold text-bleu">{t('language.title')}</legend>
       <div className="grid grid-cols-2 gap-2">
         {LANGS.map((lang) => {
           const info = LANGUAGE_INFO[lang]
@@ -24,14 +24,16 @@ export function LanguagePicker({ onPick }: { onPick?: (lang: Lang) => void }) {
                 void i18n.changeLanguage(lang)
                 onPick?.(lang)
               }}
-              className={`flex min-h-touch items-center justify-between gap-2 rounded-md border px-3 py-2 text-start font-semibold ${
-                active ? 'border-bleu bg-bleu-clair/60 text-bleu' : 'border-ligne bg-blanc text-texte hover:border-bleu'
+              className={`flex min-h-touch items-center justify-between gap-2 rounded-md border px-3 py-2 text-start ${
+                active
+                  ? 'border-bleu bg-surface font-semibold text-bleu'
+                  : 'border-ligne bg-blanc text-texte transition-colors hover:border-bleu'
               }`}
             >
               <span lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
                 {info.native}
               </span>
-              <span aria-hidden className="text-xs font-semibold text-gris">
+              <span aria-hidden className="text-xs text-gris">
                 {info.short}
               </span>
             </button>

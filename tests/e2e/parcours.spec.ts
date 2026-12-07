@@ -82,11 +82,17 @@ test.describe('aide et écogestes (lot B)', () => {
     await page.getByRole('main').getByRole('link', { name: 'Robinet' }).click()
     await expect(page).toHaveURL(/\/aide\/robinet$/)
 
-    // On descend dans l'arbre jusqu'à une réponse (au plus 5 questions)
+    // On descend dans l'arbre jusqu'à une réponse (au plus 5 questions).
+    // React Router change l'URL avant d'afficher l'étape suivante : on attend que l'ancienne
+    // question ait disparu avant de recompter, sinon on clique sur un lien en train de disparaître.
+    const reponse = page.locator('section[aria-live="polite"]')
+    const question = page.locator('#faq-question')
     for (let i = 0; i < 5; i++) {
-      const choix = page.locator('section[aria-labelledby="faq-question"] a')
-      if ((await choix.count()) === 0) break
-      await choix.first().click()
+      await expect(reponse.or(question)).toBeVisible()
+      if (await reponse.isVisible()) break
+      const texte = await question.innerText()
+      await page.locator('section[aria-labelledby="faq-question"] a').first().click()
+      await expect(reponse.or(question.filter({ hasNotText: texte }))).toBeVisible()
     }
     await expect(page.locator('section[aria-live="polite"]')).toBeVisible()
 

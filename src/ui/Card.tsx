@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  /** Numéro affiché dans une pastille orange (charte : cartes numérotées) */
+  /** Numéro affiché dans une pastille bleue (charte : cartes numérotées) */
   number?: number
   tone?: 'blanc' | 'creme'
   children: ReactNode
@@ -15,13 +15,13 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 export function Card({ number, tone = 'blanc', className = '', children, ...rest }: CardProps) {
   return (
     <div
-      className={`relative rounded-lg p-4 ${tone === 'creme' ? 'bg-creme' : 'border border-ligne bg-blanc'} ${className}`}
+      className={`relative rounded-lg p-4 ${tone === 'creme' ? 'bg-surface' : 'border border-ligne bg-blanc'} ${className}`}
       {...rest}
     >
       {number !== undefined && (
         <span
           aria-hidden
-          className="absolute -top-3 start-4 flex size-7 items-center justify-center rounded-pill bg-orange text-sm font-bold text-blanc"
+          className="absolute -top-3 start-4 flex size-7 items-center justify-center rounded-pill bg-bleu text-sm font-semibold text-blanc"
         >
           {number}
         </span>

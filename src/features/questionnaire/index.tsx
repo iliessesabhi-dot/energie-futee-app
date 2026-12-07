@@ -92,7 +92,7 @@ export default function QuestionnaireRoutes() {
             <p aria-hidden className="text-5xl">
               🙂
             </p>
-            <h2 className="text-xl font-bold text-bleu">{t('thanks.title')}</h2>
+            <h2 className="text-xl font-semibold text-bleu">{t('thanks.title')}</h2>
             <p>{t('thanks.text')}</p>
           </div>
         )}
@@ -164,7 +164,7 @@ export default function QuestionnaireRoutes() {
       />
       <section key={question.id} className="space-y-4">
         <div className="space-y-1">
-          <h2 id={labelId} data-question-title className="text-xl font-bold text-bleu outline-none" tabIndex={-1}>
+          <h2 id={labelId} data-question-title className="text-xl font-semibold text-bleu outline-none" tabIndex={-1}>
             {tr(question.label, lang)}
           </h2>
           {!question.required && <p className="text-sm font-semibold text-gris">{t('optional')}</p>}

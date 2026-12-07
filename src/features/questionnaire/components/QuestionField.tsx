@@ -11,7 +11,7 @@ const FACES: { value: Faces3Value; emoji: string }[] = [
 ]
 
 const choiceClass = (selected: boolean) =>
-  `flex min-h-touch w-full items-center gap-3 rounded-md border-2 px-4 py-3 text-start text-lg font-semibold transition ${
+  `flex min-h-touch w-full items-center gap-3 rounded-md border px-4 py-3 text-start text-lg font-semibold transition-colors ${
     selected ? 'border-bleu bg-bleu-clair/50 text-bleu' : 'border-ligne bg-blanc text-texte'
   }`
 
@@ -56,7 +56,7 @@ export function QuestionField({
           rows={4}
           placeholder={t('textPlaceholder')}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full resize-none rounded-md border-2 border-ligne bg-blanc p-3 text-base text-texte focus:border-bleu"
+          className="w-full resize-none rounded-md border border-ligne bg-blanc p-3 text-base text-texte focus:border-bleu"
         />
         <p id={`${labelId}-privacy`} className="flex justify-between gap-3 text-sm text-gris">
           <span>{t('noPersonalData')}</span>
@@ -80,7 +80,7 @@ export function QuestionField({
               role="radio"
               aria-checked={selected}
               onClick={() => onChange(f.value)}
-              className={`flex min-h-24 flex-col items-center justify-center gap-1 rounded-md border-2 p-2 text-lg font-semibold transition ${
+              className={`flex min-h-24 flex-col items-center justify-center gap-1 rounded-md border p-2 text-lg font-semibold transition-colors ${
                 selected ? 'border-bleu bg-bleu-clair/50 text-bleu' : 'border-ligne bg-blanc text-texte'
               }`}
             >

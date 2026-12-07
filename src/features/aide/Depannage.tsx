@@ -13,7 +13,7 @@ import { findEntry, notSolvedId, resolveNode } from './lib/faqTree'
 import { logFaqView } from './lib/faqViews'
 
 const choiceClass =
-  'flex min-h-touch w-full items-center justify-between gap-3 rounded-md border-2 border-ligne bg-blanc px-4 py-3 text-start font-semibold text-bleu hover:border-bleu hover:bg-bleu-clair/40'
+  'flex min-h-touch w-full items-center justify-between gap-3 rounded-md border border-ligne bg-blanc px-4 py-3 text-start font-semibold text-bleu hover:border-bleu hover:bg-bleu-clair/40'
 
 /** /aide : liste des équipements (points d'entrée de faq.json). */
 export function DepannageAccueil() {
@@ -21,15 +21,15 @@ export function DepannageAccueil() {
   const lang = i18n.language as Lang
   return (
     <Screen header={<Header title={t('title')} />} footer={<TabBar />}>
-      <h2 className="text-xl font-bold text-bleu">{t('intro')}</h2>
+      <h2 className="text-xl font-semibold text-bleu">{t('intro')}</h2>
       <ul className="grid grid-cols-2 gap-3">
         {faq.entries.map((e) => (
           <li key={e.id}>
             <Link
               to={aideUrl(e.id)}
-              className="flex h-full min-h-24 flex-col items-center justify-center gap-2 rounded-lg border-2 border-ligne bg-blanc p-3 text-center font-semibold text-bleu shadow-card hover:border-bleu"
+              className="flex h-full min-h-24 flex-col items-center justify-center gap-2 rounded-lg border border-ligne bg-blanc p-3 text-center font-semibold text-bleu transition-colors hover:border-bleu"
             >
-              <span className="flex size-12 items-center justify-center rounded-md bg-creme text-orange-fonce">
+              <span className="flex size-12 items-center justify-center rounded-md bg-surface text-bleu">
                 <Icon name={e.icon} className="size-7" />
               </span>
               {tr(e.label, lang)}
@@ -137,7 +137,7 @@ function TopicChips({ current, lang }: { current: string; lang: Lang }) {
                 to={aideUrl(e.id)}
                 ref={active ? activeRef : undefined}
                 aria-current={active ? 'page' : undefined}
-                className={`inline-flex min-h-touch items-center gap-2 rounded-md border-2 px-3 font-semibold ${
+                className={`inline-flex min-h-touch items-center gap-2 rounded-md border px-3 font-semibold ${
                   active ? 'border-bleu bg-bleu text-blanc' : 'border-ligne bg-blanc text-bleu'
                 }`}
               >
@@ -155,7 +155,7 @@ function TopicChips({ current, lang }: { current: string; lang: Lang }) {
 function QuestionView({ node, lang }: { node: FaqQuestionNode; lang: Lang }) {
   return (
     <section aria-labelledby="faq-question" className="space-y-3">
-      <h2 id="faq-question" className="text-xl font-bold text-bleu">
+      <h2 id="faq-question" className="text-xl font-semibold text-bleu">
         {tr(node.text, lang)}
       </h2>
       <ul className="space-y-2">
@@ -197,7 +197,7 @@ function AnswerView({ node, lang }: { node: FaqAnswerNode; lang: Lang }) {
         </Notice>
       ) : (
         <Card tone="creme">
-          <h2 className="mb-1 text-lg font-bold text-bleu">{tr(node.title, lang)}</h2>
+          <h2 className="mb-1 text-lg font-semibold text-bleu">{tr(node.title, lang)}</h2>
           {body}
         </Card>
       )}

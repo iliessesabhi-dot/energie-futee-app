@@ -22,24 +22,28 @@ export function Ecogestes() {
   return (
     <Screen header={<Header title={t('title')} />} footer={<TabBar />}>
       <Card>
-        <h2 className="mb-3 text-lg font-bold text-bleu">{t('energyLabel.title')}</h2>
+        <h2 className="mb-3 text-lg font-semibold text-bleu">{t('energyLabel.title')}</h2>
         <EnergyLabel content={ecogestes.energyLabel} lang={lang} />
       </Card>
 
-      <section aria-labelledby="eco-top" className="space-y-4">
-        <h2 id="eco-top" className="text-lg font-bold text-bleu">
+      <section aria-labelledby="eco-top" className="space-y-2">
+        <h2 id="eco-top" className="text-lg font-semibold text-bleu">
           {t('top.title')}
         </h2>
-        <ol className="space-y-4">
+        <ol className="divide-y divide-ligne rounded-lg border border-ligne">
           {ecogestes.topConsumers.map((c, i) => (
-            <li key={c.id}>
-              <Card number={i + 1} className="flex items-start gap-3 pt-5">
-                <Icon name={c.icon} className="size-7 text-orange-fonce" />
-                <div>
-                  <p className="font-bold text-bleu">{tr(c.title, lang)}</p>
-                  <p>{tr(c.tip, lang)}</p>
-                </div>
-              </Card>
+            <li key={c.id} className="flex items-start gap-3 p-4">
+              <span
+                aria-hidden
+                className="grid size-7 shrink-0 place-items-center rounded-pill bg-bleu text-sm font-semibold text-blanc"
+              >
+                {i + 1}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold text-bleu">{tr(c.title, lang)}</p>
+                <p>{tr(c.tip, lang)}</p>
+              </div>
+              <Icon name={c.icon} className="size-6 shrink-0 text-gris" />
             </li>
           ))}
         </ol>
@@ -47,12 +51,12 @@ export function Ecogestes() {
 
       {ecogestes.tips.length > 0 && (
         <section aria-labelledby="eco-tips" className="space-y-2">
-          <h2 id="eco-tips" className="text-lg font-bold text-bleu">
+          <h2 id="eco-tips" className="text-lg font-semibold text-bleu">
             {t('tips.title')}
           </h2>
-          <ul className="space-y-2">
+          <ul className="divide-y divide-ligne">
             {ecogestes.tips.map((tip) => (
-              <li key={tip.id} className="flex items-start gap-3 rounded-md bg-creme p-3">
+              <li key={tip.id} className="flex items-start gap-3 py-3">
                 <Icon name={tip.icon} className="size-6 text-bleu" />
                 <div>
                   <p>{tr(tip.text, lang)}</p>
@@ -65,20 +69,20 @@ export function Ecogestes() {
       )}
 
       <section id="aides" aria-labelledby="eco-aids" className="scroll-mt-20 space-y-2">
-        <h2 id="eco-aids" className="text-lg font-bold text-bleu">
+        <h2 id="eco-aids" className="text-lg font-semibold text-bleu">
           {t('aids.title')}
         </h2>
-        <ul className="divide-y divide-ligne rounded-lg border border-ligne bg-blanc shadow-card">
+        <ul className="divide-y divide-ligne rounded-lg border border-ligne bg-blanc">
           {ecogestes.aids.map((a) => (
             <li key={a.id} className="p-3">
-              <p className="font-bold text-bleu">{tr(a.title, lang)}</p>
+              <p className="font-semibold text-bleu">{tr(a.title, lang)}</p>
               <p className="text-gris">{tr(a.text, lang)}</p>
               <div className="mt-1 flex flex-wrap gap-x-4">
                 <a
                   href={a.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-touch items-center gap-1 font-semibold text-orange-fonce underline"
+                  className="inline-flex min-h-touch items-center gap-1 font-semibold text-bleu underline"
                 >
                   {t('aids.open')}
                   <span className="sr-only">: {tr(a.title, lang)}</span>
