@@ -4,7 +4,7 @@ PWA d'accompagnement des bénéficiaires du kit Énergie Futée : fiches de pose
 dépannage, écogestes et aides, questionnaire anonyme à 3 mois, et back-office (association, CCAS).
 
 Stack : React + TypeScript + Vite, Tailwind CSS 4, vite-plugin-pwa, i18next (7 langues dont l'arabe),
-Supabase (Postgres, Auth par lien e-mail, RLS), Vercel Hobby.
+Supabase (Postgres, Auth par mot de passe, RLS), Vercel Hobby.
 
 ## Démarrer
 
@@ -24,8 +24,9 @@ Règles pour contribuer, contrats partagés et répartition des lots : **[AGENTS
 - Vercel : projet `energie-futee-app`, relié à `main`. Réglages dans `vercel.json` (Vite, `dist`,
   redirections, cron quotidien `/api/keepalive` contre la pause de Supabase Free). `CRON_SECRET` facultatif.
 - GitHub : l'action `keepalive.yml` refait le même appel chaque jour, en secours.
-- Back-office : le super-admin se connecte sur `/admin` avec son e-mail ; les autres comptes sont créés
-  depuis l'écran « Créer un compte » (profil admin association ou partenaire).
-- E-mails de connexion : le service intégré de Supabase n'écrit qu'aux membres de l'équipe Supabase.
-  Pour les partenaires, brancher un SMTP gratuit (Brevo) dans Authentication > SMTP.
+- Back-office : connexion sur `/admin` par e-mail et mot de passe. Les comptes sont créés depuis l'écran
+  « Créer un compte » avec un mot de passe provisoire, transmis par l'admin ; la personne le change à sa première
+  connexion. Aucun e-mail Supabase n'est envoyé. La fonction `supabase/functions/staff-accounts` doit être
+  déployée (`npx supabase functions deploy staff-accounts`) ; elle utilise la clé service_role fournie par Supabase.
+  Authentication > Sign In / Providers : désactiver « Allow new users to sign up » (les comptes sont créés côté serveur).
 - Sauvegarde : export SQL régulier (l'offre gratuite n'a pas de restauration à un instant donné).

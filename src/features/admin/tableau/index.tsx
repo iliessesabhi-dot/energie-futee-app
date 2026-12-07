@@ -1,9 +1,10 @@
 // Lot D : tableau de bord du back-office (/admin). Ce dossier appartient au lot D (voir AGENTS.md).
-// Connexion par lien e-mail, rôles association / partenaire, chiffres agrégés, filtres, export Excel, bilan PDF.
+// Connexion par mot de passe, rôles association / partenaire, chiffres agrégés, filtres, export Excel, bilan PDF.
 import { useEffect, useState } from 'react'
 import { Route, Routes } from 'react-router'
 import { Button, Notice } from '../../../ui'
 import type { Partner, StaffMember } from '../../../types/domain'
+import { ChangePasswordScreen } from '../auth/ChangePasswordScreen'
 import { LoginScreen } from './auth/LoginScreen'
 import { useAdminSession } from './auth/useAdminSession'
 import { AdminShell } from './components/AdminShell'
@@ -57,12 +58,18 @@ export default function TableauRoutes() {
           <LoginScreen error={state.error} />
         </AdminShell>
       )
+    case 'mustChangePassword':
+      return (
+        <AdminShell>
+          <ChangePasswordScreen email={state.email} onSignOut={signOut} />
+        </AdminShell>
+      )
     case 'noAccess':
       return (
         <AdminShell>
           <div className="mx-auto max-w-md space-y-4">
             <Notice level="alert" title="Ce compte n’a pas d’accès">
-              {state.email} n’a pas été invité. Demandez à l’association de vous créer un compte.
+              {state.email} n’a pas de compte au back-office. Demandez à l’association de vous créer un compte.
             </Notice>
             <Button variant="secondary" onClick={signOut}>
               Se déconnecter

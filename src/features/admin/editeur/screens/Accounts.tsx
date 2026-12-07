@@ -3,7 +3,16 @@ import { Button, Card } from '../../../../ui'
 import type { Partner, StaffMember, StaffRole } from '../../../../types/domain'
 import { AdminShell } from '../components/AdminShell'
 import { Messages, SelectField, TextField } from '../components/Field'
-import { deleteInvite, inviteStaff, listPartners, listPendingInvites, listStaff, removeStaff } from '../lib/api'
+import { checkPassword, generatePassword } from '../../auth/password'
+import {
+  createStaffAccount,
+  deleteInvite,
+  listPartners,
+  listPendingInvites,
+  listStaff,
+  removeStaff,
+  resetStaffPassword,
+} from '../lib/api'
 import { canRemoveAccess, checkInvite, creatableRoles, type InviteForm } from '../lib/rules'
 import { useLoad } from '../lib/useLoad'
 
@@ -19,6 +28,7 @@ const ROLE_LABELS: Record<StaffRole, string> = {
 export function Accounts({ me }: { me: StaffMember }) {
   const { data, error, reload } = useLoad(() => Promise.all([listStaff(), listPendingInvites(), listPartners()]))
   const [msg, setMsg] = useState<{ errors: string[]; ok?: string }>({ errors: [] })
+  const [credentials, setCredentials] = useState<{ email: string; password: string } | null>(null)
   const [staff, invites, partners] = data ?? [[], [], []]
   const partnerName = (id: string | null) => partners.find((p) => p.id === id)?.name ?? ''
 
@@ -40,14 +50,14 @@ export function Accounts({ me }: { me: StaffMember }) {
         partners={partners}
         onCreate={(v) =>
           run(async () => {
-            const res = await inviteStaff(v, me.user_id)
-            return res.emailSent
-              ? `Compte créé. ${v.email} a reçu un lien de connexion par e-mail.`
-              : `Compte créé, mais l'e-mail n'est pas parti (${res.emailError}). La personne peut demander un lien depuis la page de connexion /admin.`
+            await createStaffAccount(v)
+            setCredentials({ email: v.email, password: v.password })
+            return `Compte créé pour ${v.email}.`
           })
         }
       />
       <Messages errors={msg.errors} ok={msg.ok} />
+      {credentials && <Credentials {...credentials} onClose={() => setCredentials(null)} />}
 
       {invites.length > 0 && (
         <section className="space-y-2">
@@ -91,6 +101,14 @@ export function Accounts({ me }: { me: StaffMember }) {
                 isMe={s.user_id === me.user_id}
                 canRemove={canRemoveAccess(me, s)}
                 onRemove={() => run(async () => (await removeStaff(s), `Accès retiré pour ${s.email}.`))}
+                onReset={() =>
+                  run(async () => {
+                    const password = generatePassword()
+                    await resetStaffPassword(s.user_id, password)
+                    setCredentials({ email: s.email, password })
+                    return `Nouveau mot de passe provisoire pour ${s.email}.`
+                  })
+                }
               />
             </li>
           ))}
@@ -106,14 +124,17 @@ function StaffRow({
   isMe,
   canRemove,
   onRemove,
+  onReset,
 }: {
   s: StaffMember
   partner: string
   isMe: boolean
   canRemove: boolean
   onRemove: () => void
+  onReset: () => void
 }) {
   const [confirm, setConfirm] = useState(false)
+  const [confirmReset, setConfirmReset] = useState(false)
   return (
     <Card className="flex flex-wrap items-center gap-3">
       <div className="min-w-0 flex-1">
@@ -126,6 +147,27 @@ function StaffRow({
           {partner && ` · ${partner}`}
         </p>
       </div>
+      {canRemove &&
+        (confirmReset ? (
+          <span className="flex flex-wrap items-center gap-2">
+            <span>Créer un nouveau mot de passe provisoire ?</span>
+            <Button
+              onClick={() => {
+                setConfirmReset(false)
+                onReset()
+              }}
+            >
+              Oui, réinitialiser
+            </Button>
+            <Button variant="ghost" onClick={() => setConfirmReset(false)}>
+              Non
+            </Button>
+          </span>
+        ) : (
+          <Button variant="ghost" onClick={() => setConfirmReset(true)}>
+            Mot de passe oublié
+          </Button>
+        ))}
       {canRemove &&
         (confirm ? (
           <span className="flex flex-wrap items-center gap-2">
@@ -151,11 +193,12 @@ function CreateAccount({
 }: {
   me: StaffMember
   partners: Partner[]
-  onCreate: (v: NonNullable<ReturnType<typeof checkInvite>['value']>) => Promise<void>
+  onCreate: (v: NonNullable<ReturnType<typeof checkInvite>['value']> & { password: string }) => Promise<void>
 }) {
   const roles = creatableRoles(me)
   const blank: InviteForm = { email: '', display_name: '', role: 'partner', partner_id: '' }
   const [form, setForm] = useState<InviteForm>(blank)
+  const [password, setPassword] = useState(generatePassword)
   const [errors, setErrors] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
   const set = (patch: Partial<InviteForm>) => setForm((f) => ({ ...f, ...patch }))
@@ -163,12 +206,14 @@ function CreateAccount({
   async function submit(e: FormEvent) {
     e.preventDefault()
     const res = checkInvite(form, me)
-    setErrors(res.errors)
-    if (!res.value) return
+    const errs = [...res.errors, ...checkPassword(password)]
+    setErrors(errs)
+    if (!res.value || errs.length) return
     setBusy(true)
-    await onCreate(res.value)
+    await onCreate({ ...res.value, password })
     setBusy(false)
     setForm(blank)
+    setPassword(generatePassword())
   }
 
   return (
@@ -226,11 +271,26 @@ function CreateAccount({
             ))}
         </SelectField>
       )}
+      <div className="flex items-end gap-2 sm:col-span-2">
+        <div className="flex-1">
+          <TextField
+            label="Mot de passe provisoire"
+            autoComplete="off"
+            spellCheck={false}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            hint="10 caractères minimum. Vous le transmettez vous-même à la personne."
+          />
+        </div>
+        <Button type="button" variant="ghost" onClick={() => setPassword(generatePassword())}>
+          Générer un autre
+        </Button>
+      </div>
       <p className="text-sm text-gris sm:col-span-2">
         {form.role === 'partner'
           ? 'Un partenaire voit seulement les chiffres agrégés de sa structure, à partir de 5 réponses.'
           : 'Un admin association voit tout, modifie les questionnaires et crée des comptes partenaires.'}{' '}
-        La personne reçoit un lien de connexion par e-mail, sans mot de passe.
+        Aucun e-mail n’est envoyé : à sa première connexion, la personne choisit son propre mot de passe.
       </p>
       <div className="sm:col-span-2">
         <Messages errors={errors} />
@@ -241,5 +301,30 @@ function CreateAccount({
         </Button>
       </div>
     </form>
+  )
+}
+
+/** Identifiants à transmettre : affichés une seule fois, le mot de passe n'est pas conservé. */
+function Credentials({ email, password, onClose }: { email: string; password: string; onClose: () => void }) {
+  const [copied, setCopied] = useState(false)
+  const text = `Back-office Énergie Futée\nAdresse : ${window.location.origin}/admin\nIdentifiant : ${email}\nMot de passe provisoire : ${password}\nÀ la première connexion, vous choisirez votre propre mot de passe.`
+  return (
+    <section className="space-y-3 rounded-lg border-2 border-bleu bg-blanc p-4" aria-label="Identifiants à transmettre">
+      <h2 className="text-lg font-bold text-bleu">Identifiants à transmettre</h2>
+      <p className="text-sm text-gris">Notez-les maintenant : le mot de passe ne sera plus affiché.</p>
+      <pre className="overflow-x-auto rounded-md bg-creme p-3 text-base whitespace-pre-wrap break-all">{text}</pre>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          onClick={() => {
+            void navigator.clipboard?.writeText(text).then(() => setCopied(true))
+          }}
+        >
+          {copied ? 'Copié' : 'Copier'}
+        </Button>
+        <Button variant="ghost" onClick={onClose}>
+          J’ai transmis les identifiants
+        </Button>
+      </div>
+    </section>
   )
 }

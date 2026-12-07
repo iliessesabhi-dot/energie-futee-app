@@ -156,4 +156,39 @@ begin
   raise notice 'ok  anon : nom du partenaire par son code';
 end $$;
 reset role;
+-- ---------- Mot de passe provisoire ----------
+reset role;
+set role authenticated;
+set request.jwt.claim.sub = '55555555-5555-4555-8555-555555555555';
+set request.jwt.claims = '{"app_metadata":{"must_change_password":true}}';
+do $$
+begin
+  assert not public.is_association(), 'mot de passe provisoire : plus admin association';
+  assert not public.is_superadmin(), 'mot de passe provisoire : plus super-admin';
+  assert (select count(*) from public.staff_invites) = 0, 'mot de passe provisoire : aucune invitation visible';
+  assert exists (select 1 from public.staff where user_id = '55555555-5555-4555-8555-555555555555'), 'mot de passe provisoire : lit sa propre ligne';
+  raise notice 'ok  mot de passe provisoire : accès back-office fermé jusqu''au changement';
+end $$;
+select pg_temp.must_fail($$insert into public.staff_invites (email, role, partner_id) values ('z@exemple.org', 'partner', '00000000-0000-4000-a000-000000000001')$$, 'mot de passe provisoire : créer un compte');
+set request.jwt.claims = '{"app_metadata":{}}';
+do $$ begin assert public.is_association(), 'sans drapeau : admin association'; raise notice 'ok  sans drapeau : accès normal'; end $$;
+reset role;
+reset request.jwt.claims;
+
+-- Le drapeau tombe quand le mot de passe change ; un reset par l'admin le repose.
+update auth.users set raw_app_meta_data = '{"must_change_password": true}', encrypted_password = 'a'
+  where id = '55555555-5555-4555-8555-555555555555';
+update auth.users set encrypted_password = 'b' where id = '55555555-5555-4555-8555-555555555555';
+do $$ begin
+  assert not (select raw_app_meta_data ? 'must_change_password' from auth.users where id = '55555555-5555-4555-8555-555555555555'), 'changement de mot de passe : drapeau retiré';
+  raise notice 'ok  changement de mot de passe : drapeau retiré';
+end $$;
+update auth.users set raw_app_meta_data = '{"must_change_password": true}', encrypted_password = 'c' where id = '55555555-5555-4555-8555-555555555555';
+update auth.users set raw_app_meta_data = '{"must_change_password": false}' where id = '55555555-5555-4555-8555-555555555555';
+update auth.users set raw_app_meta_data = '{"must_change_password": true}', encrypted_password = 'd' where id = '55555555-5555-4555-8555-555555555555';
+do $$ begin
+  assert (select raw_app_meta_data ->> 'must_change_password' from auth.users where id = '55555555-5555-4555-8555-555555555555') = 'true', 'reset admin : drapeau conservé';
+  raise notice 'ok  reset par l''admin : drapeau posé avec le nouveau mot de passe';
+end $$;
+
 \echo 'Tous les tests de la base passent.'

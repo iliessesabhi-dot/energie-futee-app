@@ -5,28 +5,20 @@ import type { Session } from '@supabase/supabase-js'
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../../../../lib/supabase'
 import type { StaffMember } from '../../../../types/domain'
+import { mustChangePassword } from '../../auth/password'
 import { fetchMyStaff } from '../lib/api'
 import { useAsync } from '../lib/useAsync'
 
 export type AdminSession =
   | { status: 'loading' }
   | { status: 'signedOut'; error?: string }
+  | { status: 'mustChangePassword'; email: string }
   | { status: 'noAccess'; email: string }
   | { status: 'error'; message: string }
   | { status: 'ready'; staff: StaffMember }
 
-/** Erreur renvoyée par Supabase dans l'adresse du lien (#error_description=…), ex. lien expiré. */
-export function linkError(hash: string): string | undefined {
-  const p = new URLSearchParams(hash.replace(/^#/, ''))
-  const code = p.get('error_code')
-  if (!p.get('error') && !code) return undefined
-  if (code === 'otp_expired') return 'Ce lien a expiré ou a déjà servi. Demandez un nouveau lien.'
-  return p.get('error_description')?.replace(/\+/g, ' ') || 'Le lien de connexion ne fonctionne pas.'
-}
-
 export function useAdminSession() {
   const [session, setSession] = useState<Session | null | undefined>(undefined)
-  const [hashError] = useState(() => (typeof window === 'undefined' ? undefined : linkError(window.location.hash)))
 
   useEffect(() => {
     let alive = true
@@ -40,7 +32,8 @@ export function useAdminSession() {
 
   const userId = session?.user.id ?? null
   const email = session?.user.email ?? ''
-  const staff = useAsync(userId, () => fetchMyStaff(userId!))
+  const pending = mustChangePassword(session?.user)
+  const staff = useAsync(pending ? null : userId, () => fetchMyStaff(userId!))
 
   const signOut = useCallback(async () => {
     await supabase.auth.signOut()
@@ -48,7 +41,8 @@ export function useAdminSession() {
 
   let state: AdminSession
   if (session === undefined) state = { status: 'loading' }
-  else if (!userId) state = { status: 'signedOut', error: hashError }
+  else if (!userId) state = { status: 'signedOut' }
+  else if (mustChangePassword(session?.user)) state = { status: 'mustChangePassword', email }
   else if (staff.status === 'loading') state = { status: 'loading' }
   else if (staff.status === 'error') state = { status: 'error', message: staff.message }
   else state = staff.data ? { status: 'ready', staff: staff.data } : { status: 'noAccess', email }
@@ -56,19 +50,15 @@ export function useAdminSession() {
   return { state, signOut }
 }
 
-/** Envoie le lien de connexion. Renvoie un message d'erreur en français, ou null si c'est parti. */
-export async function sendMagicLink(email: string, redirectTo: string): Promise<string | null> {
+/** Connexion par mot de passe. Renvoie un message d'erreur en français, ou null si c'est réussi. */
+export async function signInWithPassword(email: string, password: string): Promise<string | null> {
   const clean = email.trim().toLowerCase()
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean)) return 'Adresse e-mail invalide.'
-  const { error } = await supabase.auth.signInWithOtp({
-    email: clean,
-    // true : la première connexion d'une personne invitée crée son compte (la base crée alors la ligne staff).
-    // Une adresse sans invitation obtient un compte vide, sans aucun accès.
-    options: { shouldCreateUser: true, emailRedirectTo: redirectTo },
-  })
+  const { error } = await supabase.auth.signInWithPassword({ email: clean, password })
   if (!error) return null
-  if (error.status === 429 || /rate limit|security purposes/i.test(error.message)) {
-    return 'Trop de demandes. Attendez une minute avant de redemander un lien.'
+  if (error.status === 429 || /rate limit/i.test(error.message)) {
+    return 'Trop de tentatives. Attendez une minute avant de réessayer.'
   }
-  return `Envoi impossible : ${error.message}`
+  if (/invalid login credentials/i.test(error.message)) return 'Adresse e-mail ou mot de passe incorrect.'
+  return `Connexion impossible : ${error.message}`
 }

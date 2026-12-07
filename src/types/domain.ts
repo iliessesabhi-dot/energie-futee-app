@@ -181,8 +181,8 @@ export interface StaffMember {
 }
 
 /**
- * Compte créé depuis l'écran « Créer un compte » (lot E) : insert dans staff_invites.
- * La personne reçoit le lien de connexion ; à sa première connexion, la base crée sa ligne staff.
+ * Compte créé depuis l'écran « Créer un compte » (lot E) par la fonction serveur staff-accounts :
+ * mot de passe provisoire transmis par l'admin (aucun e-mail), à changer à la première connexion.
  * Admin association : crée des comptes partenaires. Super-admin : crée aussi des admins association.
  */
 export interface StaffInvite {

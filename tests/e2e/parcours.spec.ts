@@ -236,13 +236,14 @@ test.describe('back-office (lots D et E)', () => {
     expect(base.appelsDe('partner_stats')).toEqual([])
   })
 
-  test('demander le lien de connexion', async ({ page, base }) => {
+  test('connexion par mot de passe : un mauvais mot de passe est expliqué', async ({ page, base }) => {
     await page.goto('/admin')
     await page.getByLabel('Adresse e-mail').fill('Test@Exemple.org')
-    await page.getByRole('button', { name: 'Recevoir le lien' }).click()
-    await expect(page.getByText('Lien envoyé')).toBeVisible()
-    await expect(page.getByText('test@exemple.org')).toBeVisible()
-    expect(base.appels.some((a) => a.nom.startsWith('/auth/v1/otp'))).toBe(true)
+    await page.getByLabel('Mot de passe').fill('mauvais-mot-de-passe')
+    await page.getByRole('button', { name: 'Se connecter' }).click()
+    await expect(page.getByText('Adresse e-mail ou mot de passe incorrect.')).toBeVisible()
+    expect(base.appels.some((a) => a.nom.startsWith('/auth/v1/token'))).toBe(true)
+    expect(base.appels.some((a) => a.nom.startsWith('/auth/v1/otp'))).toBe(false)
   })
 
   test('le bénéficiaire ne télécharge pas le code du back-office', async ({ page }) => {
