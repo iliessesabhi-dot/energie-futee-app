@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type { Bar } from '../lib/stats'
 
 /** Liste de barres horizontales, lisible à l'écran et à l'impression (bilan PDF). */
-export function BarList({ bars, label }: { bars: Bar[]; label: string }) {
+export function BarList({ bars, label, count: countOnly }: { bars: Bar[]; label: string; count?: boolean }) {
   if (bars.length === 0) return <p className="text-gris">Aucune réponse.</p>
   return (
     <ul aria-label={label} className="space-y-2">
@@ -11,7 +11,13 @@ export function BarList({ bars, label }: { bars: Bar[]; label: string }) {
           <div className="flex justify-between gap-3 text-sm">
             <span className="font-semibold">{b.label}</span>
             <span className="shrink-0 tabular-nums text-gris">
-              {b.count} · <strong className="text-bleu">{b.pct} %</strong>
+              {countOnly ? (
+                <strong className="text-bleu">{b.count}</strong>
+              ) : (
+                <>
+                  {b.count} · <strong className="text-bleu">{b.pct} %</strong>
+                </>
+              )}
             </span>
           </div>
           <div

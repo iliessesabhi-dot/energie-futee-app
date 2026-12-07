@@ -2,7 +2,7 @@ import { Notice } from '../../../../ui'
 import { faqLabel } from '../lib/api'
 import type { FaqCount } from '../lib/useDashboard'
 import { TYPE_LABELS } from '../lib/labels'
-import { housingBars, langBars, questionBlocks, type QuestionMeta } from '../lib/stats'
+import { heatingBars, housingBars, langBars, questionBlocks, type QuestionMeta } from '../lib/stats'
 import type { PartnerStats } from '../../../../types/domain'
 import { BarList, Panel, Tile } from './Bars'
 
@@ -22,6 +22,7 @@ export function StatsView({ stats, metas }: { stats: PartnerStats; metas: Questi
 
   const blocks = questionBlocks(stats, metas)
   const housing = housingBars(stats)
+  const heating = heatingBars(stats)
   const langs = langBars(stats)
   const nonFr = langs.filter((l) => l.key !== 'fr').reduce((s, l) => s + l.count, 0)
 
@@ -34,9 +35,12 @@ export function StatsView({ stats, metas }: { stats: PartnerStats; metas: Questi
         <Tile value={blocks.length} label="Questions analysées" />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 print:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-3 print:grid-cols-3">
         <Panel title="Logement">
           <BarList bars={housing} label="Réponses par taille de logement" />
+        </Panel>
+        <Panel title="Chauffage">
+          <BarList bars={heating} label="Réponses par type de chauffage" />
         </Panel>
         <Panel title="Langue de l’app">
           <BarList bars={langs} label="Réponses par langue" />

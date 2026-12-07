@@ -3,10 +3,12 @@ import { Link, useSearchParams } from 'react-router'
 import { Button, Notice } from '../../../../ui'
 import type { Partner, StaffMember } from '../../../../types/domain'
 import { FilterBar } from '../components/FilterBar'
+import { JourneyView } from '../components/JourneyView'
 import { FaqView, StatsView } from '../components/StatsView'
 import {
   faqLabel,
   fetchAllQuestions,
+  fetchAppEvents,
   fetchAnswers,
   fetchFaqViews,
   fetchQuestionnaires,
@@ -14,7 +16,7 @@ import {
 } from '../lib/api'
 import { buildExportSheets } from '../lib/exportSheets'
 import { isoDay, periodText, scopeText } from '../lib/filters'
-import { countFaqViews, isUnresolved } from '../lib/stats'
+import { countFaqViews, isUnresolved, journeyStats } from '../lib/stats'
 import { useDashboard, useFilters } from '../lib/useDashboard'
 import { downloadXlsx } from '../lib/xlsx'
 
@@ -33,11 +35,12 @@ export function Dashboard({ staff, partners }: { staff: StaffMember; partners: P
     setExportError(null)
     try {
       const scopeArgs = { partnerId: filters.partnerId, ...range }
-      const [responses, questions, questionnaires, faqRows] = await Promise.all([
+      const [responses, questions, questionnaires, faqRows, eventRows] = await Promise.all([
         fetchResponses(scopeArgs),
         fetchAllQuestions(),
         fetchQuestionnaires(),
         fetchFaqViews(scopeArgs),
+        fetchAppEvents(scopeArgs),
       ])
       const answers = await fetchAnswers(responses.map((r) => r.id))
       const sheets = buildExportSheets({
@@ -49,6 +52,7 @@ export function Dashboard({ staff, partners }: { staff: StaffMember; partners: P
         answers,
         partners,
         questionnaires,
+        journey: journeyStats(eventRows),
         faq: countFaqViews(faqRows, 10000).map((f) => ({
           ...f,
           label: faqLabel(f.id),
@@ -107,6 +111,7 @@ export function Dashboard({ staff, partners }: { staff: StaffMember; partners: P
         <>
           <StatsView stats={state.data.stats} metas={state.data.metas} />
           {state.data.faq && <FaqView faq={state.data.faq} />}
+          {state.data.journey && <JourneyView journey={state.data.journey} />}
         </>
       )}
       <p className="text-sm text-gris">
