@@ -1,6 +1,15 @@
 {
   "title": "Hilfe",
+  "intro": "Wählen Sie ein Thema",
+  "otherTopic": "Anderes Teil",
   "notSolved": "Mein Problem ist nicht gelöst",
   "restart": "Neu beginnen",
-  "contactCcas": "Wenden Sie sich an das CCAS"
+  "seeAids": "Hilfen ansehen",
+  "notFound": "Diese Seite gibt es nicht.",
+  "backToList": "Zurück zur Hilfe",
+  "showScreen": "Zeigen Sie diesen Bildschirm Ihrem Berater",
+  "equipment": "Teil",
+  "problem": "Problem",
+  "whoCanHelp": "Wer kann Ihnen helfen?",
+  "noContact": "Behalten Sie Ihr Set. Ihr Sozialarbeiter kann Ihnen helfen."
 }

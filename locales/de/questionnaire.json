@@ -17,10 +17,14 @@
   "progress": "Frage {{n}} von {{total}}",
   "thanks": {
     "title": "Danke!",
-    "text": "Ihre Antworten helfen dem CCAS, Familien besser zu begleiten."
+    "text": "Ihre Antworten helfen, das Set für Familien zu verbessern.",
+    "partner": "Anonyme Ergebnisse geteilt mit: {{partner}}"
   },
   "backToKit": "Zurück zu meinem Set",
   "alreadyAnswered": "Sie haben auf diesem Handy schon geantwortet. Danke!",
   "closed": "Der Fragebogen ist gerade nicht offen.",
-  "error": "Senden hat nicht geklappt. Bitte gleich nochmal versuchen."
+  "error": "Senden hat nicht geklappt. Bitte gleich nochmal versuchen.",
+  "loading": "Wird geladen…",
+  "retry": "Nochmal versuchen",
+  "loadError": "Der Fragebogen wurde nicht geladen. Prüfen Sie die Verbindung."
 }

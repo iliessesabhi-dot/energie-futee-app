@@ -1,10 +1,17 @@
 {
-  "title": "Spartipps",
+  "title": "Tipps",
+  "weekly": {
+    "title": "Tipp der Woche"
+  },
   "energyLabel": {
-    "title": "Das Energielabel lesen"
+    "title": "Das Energielabel lesen",
+    "scale": "A verbraucht am wenigsten. G verbraucht am meisten."
   },
   "top": {
     "title": "Was am meisten verbraucht"
+  },
+  "tips": {
+    "title": "Gute Gewohnheiten"
   },
   "aids": {
     "title": "Brauchen Sie Hilfe?",

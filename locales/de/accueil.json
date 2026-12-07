@@ -10,5 +10,20 @@
     "t2_t3Hint": "Wohnung mit 2 oder 3 Zimmern",
     "t4_plus": "4 Zimmer oder mehr",
     "t4_plusHint": "Große Wohnung oder Haus"
+  },
+  "heating": {
+    "title": "Ihre Heizung",
+    "electric": "Elektrische Heizkörper",
+    "boiler": "Eigener Heizkessel",
+    "collective": "Heizung des Gebäudes",
+    "dont_know": "Ich weiß es nicht"
+  },
+  "continue": "Zurück zu meinem Set",
+  "reset": {
+    "action": "Von vorne beginnen",
+    "question": "Wohnung, Heizung und abgehakte Teile löschen?",
+    "confirm": "Ja, alles löschen",
+    "cancel": "Abbrechen",
+    "done": "Alles ist gelöscht. Sie können neu beginnen."
   }
 }
