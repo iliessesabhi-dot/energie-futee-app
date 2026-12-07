@@ -8,7 +8,7 @@ import { tr } from '../../lib/i18n'
 import { hasContact, usePartnerPublic } from '../../lib/partner'
 import { trackEvent } from '../../lib/track'
 import { aideUrl, ficheUrl, ROUTES } from '../../routes'
-import type { Equipment, Lang } from '../../types/domain'
+import type { Equipment, Lang, PartnerPublic } from '../../types/domain'
 import { Button, Card, Header, Notice, PartnerContact, Screen, TabBar } from '../../ui'
 import { EquipmentIcon, UiIcon } from './components/icons'
 import { EffortLine, TwoPeopleBadge } from './components/EquipmentMeta'
@@ -56,6 +56,29 @@ function Video({ src }: { src: string }) {
       aria-label={t('sheet.videoLabel')}
       className="w-full rounded-lg"
     />
+  )
+}
+
+/** Consigne en plus d’une fiche, avec le contact du partenaire si la consigne le demande et s’il est connu. */
+function ExtraNotice({
+  extra,
+  lang,
+  partner,
+}: {
+  extra: NonNullable<Equipment['extra']>
+  lang: Lang
+  partner: PartnerPublic | null
+}) {
+  const { t } = useTranslation('common')
+  return (
+    <Notice level={extra.level} title={extra.level === 'alert' ? t('safety') : undefined}>
+      <p>{tr(extra.text, lang)}</p>
+      {extra.contact && hasContact(partner) && (
+        <div className="mt-3">
+          <PartnerContact partner={partner} />
+        </div>
+      )}
+    </Notice>
   )
 }
 
@@ -118,6 +141,7 @@ export default function Fiche() {
           >
             {tr(equipment.notice.text, lang)}
           </Notice>
+          {equipment.extra?.level === 'alert' && <ExtraNotice extra={equipment.extra} lang={lang} partner={partner} />}
         </div>
 
         <div className="space-y-4">
@@ -148,19 +172,7 @@ export default function Fiche() {
             ))}
           </ol>
 
-          {equipment.extra && (
-            <Notice
-              level={equipment.extra.level}
-              title={equipment.extra.level === 'alert' ? t('common:safety') : undefined}
-            >
-              <p>{tr(equipment.extra.text, lang)}</p>
-              {equipment.extra.contact && hasContact(partner) && (
-                <div className="mt-3">
-                  <PartnerContact partner={partner} />
-                </div>
-              )}
-            </Notice>
-          )}
+          {equipment.extra?.level === 'info' && <ExtraNotice extra={equipment.extra} lang={lang} partner={partner} />}
 
           <div className="grid grid-cols-2 gap-2">
             <button

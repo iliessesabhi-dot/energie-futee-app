@@ -163,7 +163,7 @@
       "extra": {
         "level": "alert",
         "text": {
-          "fr": "Ne branchez pas la box si elle sert à une téléassistance, un téléphone fixe ou une alarme.",
+          "fr": "Ne branchez pas la box sur le bloc si elle sert à une téléassistance, un téléphone fixe ou une alarme.",
           "en": "Do not plug the internet box into the strip if it is used for an emergency call service, a landline or an alarm.",
           "ar": "لا توصل جهاز الإنترنت بالمقبس المتعدد إذا كان يُستعمل لجهاز الاستغاثة أو للهاتف الثابت أو لجهاز الإنذار.",
           "tr": "Modem acil çağrı cihazı, sabit telefon veya alarm için kullanılıyorsa onu çoklu prize takmayın.",
@@ -390,11 +390,11 @@
       "minutes": 10,
       "tools": {
         "fr": "Ciseaux et alcool ménager",
-        "en": "Scissors and surgical spirit",
+        "en": "Scissors and rubbing alcohol",
         "ar": "مقص وكحول منزلي",
         "tr": "Makas ve temizlik alkolü",
         "sq": "Gërshërë dhe alkool shtëpiak",
-        "de": "Schere und Haushaltsalkohol",
+        "de": "Schere und Spiritus",
         "ro": "Foarfecă și alcool"
       },
       "twoPeople": true,
@@ -444,11 +444,11 @@
         {
           "text": {
             "fr": "Nettoyez le bas de la porte à l'alcool ménager. Laissez sécher.",
-            "en": "Clean the bottom of the door with surgical spirit. Let it dry.",
+            "en": "Clean the bottom of the door with rubbing alcohol. Let it dry.",
             "ar": "نظّف أسفل الباب بالكحول المنزلي. اتركه يجف.",
             "tr": "Kapının altını temizlik alkolüyle silin. Kurumasını bekleyin.",
             "sq": "Pastroni fundin e derës me alkool shtëpiak. Lëreni të thahet.",
-            "de": "Unteren Türrand mit Haushaltsalkohol reinigen. Trocknen lassen.",
+            "de": "Unteren Türrand mit Spiritus reinigen. Trocknen lassen.",
             "ro": "Curățați partea de jos a ușii cu alcool. Lăsați să se usuce."
           }
         },
