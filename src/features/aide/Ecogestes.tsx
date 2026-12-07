@@ -1,18 +1,26 @@
 // Écran Écogestes et aides : étiquette énergie, ce qui consomme le plus, bons gestes, aides sociales.
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router'
 import { ecogestes } from '../../lib/content'
 import { tr } from '../../lib/i18n'
+import { readHeating } from '../../lib/heating'
 import type { Lang } from '../../types/domain'
 import { Card, Header, Screen, TabBar } from '../../ui'
+import { useKitProgress } from '../kit/progress'
 import { EnergyLabel } from './components/EnergyLabel'
 import { Icon } from './components/Icon'
+import { pickWeeklyTip } from './lib/weeklyTip'
 
 export function Ecogestes() {
   const { t, i18n } = useTranslation('ecogestes')
   const lang = i18n.language as Lang
   const { hash } = useLocation()
+  const { installed } = useKitProgress()
+  const [today] = useState(() => new Date())
+  const weekly = ecogestes.tips.length
+    ? pickWeeklyTip(ecogestes.tips, { date: today, installed, heating: readHeating() })
+    : null
 
   // Lien direct vers les aides (/ecogestes#aides) depuis le dépannage
   useEffect(() => {
@@ -21,6 +29,20 @@ export function Ecogestes() {
 
   return (
     <Screen header={<Header title={t('title')} />} footer={<TabBar />}>
+      {weekly && (
+        <Card tone="creme">
+          <section aria-labelledby="eco-weekly" className="flex items-start gap-3">
+            <Icon name={weekly.icon} className="size-8 shrink-0 text-bleu" />
+            <div>
+              <h2 id="eco-weekly" className="text-lg font-semibold text-bleu">
+                {t('weekly.title')}
+              </h2>
+              <p>{tr(weekly.text, lang)}</p>
+            </div>
+          </section>
+        </Card>
+      )}
+
       <Card>
         <h2 className="mb-3 text-lg font-semibold text-bleu">{t('energyLabel.title')}</h2>
         <EnergyLabel content={ecogestes.energyLabel} lang={lang} />

@@ -5,9 +5,10 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { faq } from '../../lib/content'
 import { tr } from '../../lib/i18n'
+import { hasContact, usePartnerPublic } from '../../lib/partner'
 import { aideUrl, ROUTES } from '../../routes'
 import type { FaqAnswerNode, FaqQuestionNode, Lang } from '../../types/domain'
-import { Button, Card, Header, Notice, Screen, TabBar } from '../../ui'
+import { Button, Card, Header, Notice, PartnerContact, Screen, TabBar } from '../../ui'
 import { Icon } from './components/Icon'
 import { findEntry, notSolvedId, resolveNode } from './lib/faqTree'
 import { logFaqView } from './lib/faqViews'
@@ -55,6 +56,8 @@ export function DepannageEntree() {
   const { entryId } = useParams()
   const [params] = useSearchParams()
   const navigate = useNavigate()
+  const partner = usePartnerPublic()
+  const partnerName = partner?.name
   const entry = findEntry(faq, entryId)
   const node = entry ? resolveNode(faq, entry, params.get('n')) : undefined
   // Encadré « pas réglé » ouvert pour ce nœud seulement (il se referme quand on change d'étape)
@@ -100,15 +103,36 @@ export function DepannageEntree() {
         </Link>
       )}
       {notSolved ? (
-        <Notice level="info" title={t('contactCcas')}>
-          <p>{t('notSolvedText')}</p>
+        <section aria-live="polite" className="space-y-4">
+          <div className="space-y-2 rounded-lg border-2 border-bleu bg-blanc p-4">
+            <h2 className="text-lg font-semibold text-bleu">{t('showScreen')}</h2>
+            <p className="text-gris">{t('equipment')}</p>
+            <p className="text-2xl font-semibold text-bleu">{tr(entry.label, lang)}</p>
+            {node.kind === 'answer' && (
+              <>
+                <p className="text-gris">{t('problem')}</p>
+                <p className="text-xl font-semibold text-bleu">{tr(node.title, lang)}</p>
+              </>
+            )}
+          </div>
+          <div className="space-y-2">
+            <h2 className="text-lg font-semibold text-bleu">{t('whoCanHelp')}</h2>
+            {hasContact(partner) ? (
+              <PartnerContact partner={partner} />
+            ) : (
+              <>
+                {partnerName && <p className="font-semibold text-bleu">{partnerName}</p>}
+                <p>{t('noContact')}</p>
+              </>
+            )}
+          </div>
           <Link
             to={`${ROUTES.ecogestes}#aides`}
-            className="mt-2 inline-flex min-h-touch items-center font-semibold text-bleu underline"
+            className="inline-flex min-h-touch items-center font-semibold text-bleu underline"
           >
             {t('seeAids')}
           </Link>
-        </Notice>
+        </section>
       ) : (
         <Button variant="secondary" block onClick={onNotSolved}>
           {t('notSolved')}
