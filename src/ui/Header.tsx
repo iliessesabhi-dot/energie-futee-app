@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { LanguageMenu } from './LanguageMenu'
 
 /**
  * En-tête clair (maquette 1) : fond de page, titre bleu en gras sur 2 lignes au plus.
@@ -58,6 +59,7 @@ export function Header({
       </div>
       {/* Les lots passaient du texte clair pour l'ancien bandeau bleu : on force le gris. */}
       {end && <div className="shrink-0 text-sm font-semibold text-gris *:text-gris!">{end}</div>}
+      <LanguageMenu />
     </header>
   )
 }

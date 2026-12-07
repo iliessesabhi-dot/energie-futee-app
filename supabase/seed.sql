@@ -3,7 +3,7 @@
 
 insert into public.partners (id, code, name, contact_phone, contact_hours, contact_place) values
   ('00000000-0000-4000-a000-000000000001', 'mulhouse', 'CCAS de Mulhouse', '03 89 00 00 00',
-   '{"fr": "Du lundi au vendredi, 9 h à 12 h", "en": "Monday to Friday, 9 am to 12 pm"}', 'Accueil du CCAS (adresse fictive)'),
+   '{"fr": "Du lundi au vendredi, 9 h à 12 h", "en": "Monday to Friday, 9 am to 12 pm", "ar": "من الاثنين إلى الجمعة، من 9 صباحًا إلى 12 ظهرًا", "tr": "Pazartesi–Cuma, 09.00–12.00", "sq": "Nga e hëna në të premte, 9:00–12:00", "de": "Montag bis Freitag, 9 bis 12 Uhr", "ro": "De luni până vineri, 9–12"}', 'Accueil du CCAS (adresse fictive)'),
   ('00000000-0000-4000-a000-000000000002', 'demo', 'Structure de démonstration', null, null, null);
 
 -- Questionnaire de suivi à 3 mois (cahier des charges, écran 5), commun à tous les partenaires
@@ -12,27 +12,27 @@ insert into public.questionnaires (id, title, status) values
 
 insert into public.questions (id, questionnaire_id, position, type, required, label, options) values
   ('00000000-0000-4000-c000-000000000001', '00000000-0000-4000-b000-000000000001', 1, 'multiple', true,
-   '{"fr": "Quels équipements sont toujours en service chez vous ?", "en": "Which items are still in use in your home?"}',
+   '{"fr": "Quels équipements sont toujours en service chez vous ?", "en": "Which items are still in use in your home?", "ar": "ما هي التجهيزات التي ما زالت تعمل في منزلك؟", "tr": "Evinizde hangi ürünler hâlâ kullanılıyor?", "sq": "Cilat pajisje janë ende në përdorim në shtëpinë tuaj?", "de": "Welche Teile sind bei Ihnen noch im Einsatz?", "ro": "Ce echipamente sunt încă folosite la dvs. acasă?"}',
    '[
-     {"value": "ampoule",      "label": {"fr": "Ampoule LED", "en": "LED bulb"}},
-     {"value": "coupe-veille", "label": {"fr": "Bloc coupe-veille", "en": "Switch power strip"}},
-     {"value": "robinet",      "label": {"fr": "Kit robinet", "en": "Tap kit"}},
-     {"value": "joint",        "label": {"fr": "Joint isolant", "en": "Insulating seal"}},
-     {"value": "bas-de-porte", "label": {"fr": "Bas de porte", "en": "Door draught stopper"}},
-     {"value": "thermometre",  "label": {"fr": "Thermomètre", "en": "Thermometer"}},
-     {"value": "sablier",      "label": {"fr": "Sablier de douche", "en": "Shower timer"}}
+     {"value": "ampoule", "label": {"fr": "Ampoule LED", "en": "LED bulb", "ar": "مصباح LED", "tr": "LED ampul", "sq": "Llambë LED", "de": "LED-Lampe", "ro": "Bec LED"}},
+     {"value": "coupe-veille", "label": {"fr": "Bloc coupe-veille", "en": "Switch power strip", "ar": "مشترك بمفتاح قطع الاستعداد", "tr": "Bekleme kesici priz", "sq": "Prizë me ndërprerës", "de": "Steckerleiste mit Schalter", "ro": "Prelungitor cu întrerupător"}},
+     {"value": "robinet", "label": {"fr": "Kit robinet", "en": "Tap kit", "ar": "عدة الصنبور", "tr": "Musluk seti", "sq": "Set për rubinetin", "de": "Wasserhahn-Set", "ro": "Set pentru robinet"}},
+     {"value": "joint", "label": {"fr": "Joint isolant", "en": "Insulating seal", "ar": "شريط عزل", "tr": "Yalıtım contası", "sq": "Gomë izoluese", "de": "Dichtungsband", "ro": "Garnitură izolatoare"}},
+     {"value": "bas-de-porte", "label": {"fr": "Bas de porte", "en": "Door draught stopper", "ar": "سدّادة أسفل الباب", "tr": "Kapı altı rüzgârlığı", "sq": "Mbyllës nën derë", "de": "Türdichtung", "ro": "Opritor de ușă"}},
+     {"value": "thermometre", "label": {"fr": "Thermomètre", "en": "Thermometer", "ar": "ميزان الحرارة", "tr": "Termometre", "sq": "Termometër", "de": "Thermometer", "ro": "Termometru"}},
+     {"value": "sablier", "label": {"fr": "Sablier de douche", "en": "Shower timer", "ar": "ساعة رملية للدش", "tr": "Duş kum saati", "sq": "Orë rëre për dush", "de": "Duschsanduhr", "ro": "Clepsidră pentru duș"}}
    ]'),
   ('00000000-0000-4000-c000-000000000002', '00000000-0000-4000-b000-000000000001', 2, 'faces3', true,
-   '{"fr": "Avez-vous plus de confort cet hiver ?", "en": "Is your home more comfortable this winter?"}', '[]'),
+   '{"fr": "Avez-vous plus de confort cet hiver ?", "en": "Is your home more comfortable this winter?", "ar": "هل أصبح منزلك أكثر راحة هذا الشتاء؟", "tr": "Bu kış evinizde daha konforlu musunuz?", "sq": "A keni më shumë rehati këtë dimër?", "de": "Ist es bei Ihnen diesen Winter komfortabler?", "ro": "Aveți mai mult confort în această iarnă?"}', '[]'),
   ('00000000-0000-4000-c000-000000000003', '00000000-0000-4000-b000-000000000001', 3, 'single', true,
-   '{"fr": "Vos factures ont-elles baissé ?", "en": "Have your bills gone down?"}',
+   '{"fr": "Vos factures ont-elles baissé ?", "en": "Have your bills gone down?", "ar": "هل انخفضت فواتيرك؟", "tr": "Faturalarınız düştü mü?", "sq": "Janë ulur faturat tuaja?", "de": "Sind Ihre Rechnungen gesunken?", "ro": "Facturile dvs. au scăzut?"}',
    '[
-     {"value": "oui",     "label": {"fr": "Oui", "en": "Yes"}},
-     {"value": "non",     "label": {"fr": "Non", "en": "No"}},
-     {"value": "pas_vu",  "label": {"fr": "Pas encore vérifié", "en": "Not checked yet"}}
+     {"value": "oui", "label": {"fr": "Oui", "en": "Yes", "ar": "نعم", "tr": "Evet", "sq": "Po", "de": "Ja", "ro": "Da"}},
+     {"value": "non", "label": {"fr": "Non", "en": "No", "ar": "لا", "tr": "Hayır", "sq": "Jo", "de": "Nein", "ro": "Nu"}},
+     {"value": "pas_vu", "label": {"fr": "Pas encore vérifié", "en": "Not checked yet", "ar": "لم أتحقق بعد", "tr": "Henüz kontrol etmedim", "sq": "Ende nuk e kam kontrolluar", "de": "Noch nicht nachgesehen", "ro": "Încă nu am verificat"}}
    ]'),
   ('00000000-0000-4000-c000-000000000004', '00000000-0000-4000-b000-000000000001', 4, 'text', false,
-   '{"fr": "Une remarque ou une difficulté ?", "en": "Any comment or difficulty?"}', '[]');
+   '{"fr": "Une remarque ou une difficulté ?", "en": "Any comment or difficulty?", "ar": "هل لديك ملاحظة أو صعوبة؟", "tr": "Bir yorumunuz ya da zorlandığınız bir şey var mı?", "sq": "Keni ndonjë vërejtje apo vështirësi?", "de": "Eine Anmerkung oder eine Schwierigkeit?", "ro": "O observație sau o dificultate?"}', '[]');
 
 -- 8 réponses de test pour Mulhouse (au-dessus du seuil de 5), 2 pour la démo (en dessous)
 do $$
