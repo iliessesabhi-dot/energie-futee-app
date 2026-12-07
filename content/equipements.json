@@ -163,7 +163,13 @@
       "extra": {
         "level": "alert",
         "text": {
-          "fr": "Ne branchez pas la box si elle sert à une téléassistance, un téléphone fixe ou une alarme."
+          "fr": "Ne branchez pas la box si elle sert à une téléassistance, un téléphone fixe ou une alarme.",
+          "en": "Do not plug the internet box into the strip if it is used for an emergency call service, a landline or an alarm.",
+          "ar": "لا توصل جهاز الإنترنت بالمقبس المتعدد إذا كان يُستعمل لجهاز الاستغاثة أو للهاتف الثابت أو لجهاز الإنذار.",
+          "tr": "Modem acil çağrı cihazı, sabit telefon veya alarm için kullanılıyorsa onu çoklu prize takmayın.",
+          "sq": "Mos e lidhni modemin te zgjatuesi nëse shërben për thirrje urgjente, telefon fiks ose alarm.",
+          "de": "Stecken Sie den Router nicht in die Leiste, wenn er für Hausnotruf, Festnetztelefon oder Alarmanlage genutzt wird.",
+          "ro": "Nu conectați routerul la prelungitor dacă este folosit pentru teleasistență, telefon fix sau alarmă."
         }
       },
       "gain": {
@@ -282,7 +288,13 @@
       "order": 7,
       "minutes": 20,
       "tools": {
-        "fr": "Ciseaux et un chiffon"
+        "fr": "Ciseaux et un chiffon",
+        "en": "Scissors and a cloth",
+        "ar": "مقص وقطعة قماش",
+        "tr": "Makas ve bir bez",
+        "sq": "Gërshërë dhe një leckë",
+        "de": "Schere und ein Tuch",
+        "ro": "Foarfecă și o cârpă"
       },
       "twoPeople": true,
       "heating": true,
@@ -377,7 +389,13 @@
       "order": 6,
       "minutes": 10,
       "tools": {
-        "fr": "Ciseaux et alcool ménager"
+        "fr": "Ciseaux et alcool ménager",
+        "en": "Scissors and surgical spirit",
+        "ar": "مقص وكحول منزلي",
+        "tr": "Makas ve temizlik alkolü",
+        "sq": "Gërshërë dhe alkool shtëpiak",
+        "de": "Schere und Haushaltsalkohol",
+        "ro": "Foarfecă și alcool"
       },
       "twoPeople": true,
       "heating": true,
@@ -540,7 +558,13 @@
       "extra": {
         "level": "info",
         "text": {
-          "fr": "Moins de 18 °C dans la pièce de vie ? C'est trop froid pour la santé (repère OMS). Parlez-en à votre bailleur ou à votre conseiller."
+          "fr": "Moins de 18 °C dans la pièce de vie ? C'est trop froid pour la santé (repère OMS). Parlez-en à votre bailleur ou à votre conseiller.",
+          "en": "Below 18 °C in the living room? It is too cold for your health (WHO guideline). Talk to your landlord or your adviser about it.",
+          "ar": "أقل من 18 °C في غرفة المعيشة؟ هذا البرد مضرّ بالصحة (حسب منظمة الصحة العالمية). تحدّث عن ذلك مع المؤجّر أو مع مستشارك.",
+          "tr": "Oturma odasında 18 °C'nin altında mı? Bu, sağlık için fazla soğuk (DSÖ'ye göre). Bunu ev sahibinizle veya danışmanınızla konuşun.",
+          "sq": "Nën 18 °C në dhomën e ndenjes? Është tepër ftohtë për shëndetin (sipas OBSH). Flisni për këtë me pronarin ose me këshilltarin tuaj.",
+          "de": "Unter 18 °C im Wohnzimmer? Das ist zu kalt für die Gesundheit (WHO-Richtwert). Sprechen Sie mit Ihrem Vermieter oder Ihrem Berater darüber.",
+          "ro": "Sub 18 °C în camera de zi? E prea frig pentru sănătate (reper OMS). Vorbiți despre asta cu proprietarul sau cu consilierul dumneavoastră."
         },
         "contact": true
       },
@@ -554,7 +578,13 @@
         "ro": "Un grad mai puțin, o factură mai mică."
       },
       "gainCollective": {
-        "fr": "19 °C : le bon repère pour le confort et la santé."
+        "fr": "19 °C : le bon repère pour le confort et la santé.",
+        "en": "19 °C: the right level for comfort and health.",
+        "ar": "19 °C: الدرجة المناسبة للراحة والصحة.",
+        "tr": "19 °C: konfor ve sağlık için doğru ölçü.",
+        "sq": "19 °C: masa e duhur për rehati dhe shëndet.",
+        "de": "19 °C: der richtige Wert für Komfort und Gesundheit.",
+        "ro": "19 °C: reperul potrivit pentru confort și sănătate."
       },
       "image": "/img/thermometre.webp",
       "imageAlt": {

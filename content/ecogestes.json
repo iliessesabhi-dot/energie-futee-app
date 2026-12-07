@@ -361,7 +361,13 @@
       "id": "volets-ete",
       "icon": "curtain",
       "text": {
-        "fr": "En été, fermez volets et rideaux le jour."
+        "fr": "En été, fermez volets et rideaux le jour.",
+        "en": "In summer, close shutters and curtains during the day.",
+        "ar": "في الصيف، أغلق المصاريع والستائر في النهار.",
+        "tr": "Yazın gündüz panjurları ve perdeleri kapatın.",
+        "sq": "Në verë, mbyllni grilat dhe perdet gjatë ditës.",
+        "de": "Im Sommer tagsüber Rollläden und Vorhänge schließen.",
+        "ro": "Vara, închideți obloanele și draperiile ziua."
       },
       "season": "summer"
     },
@@ -369,7 +375,13 @@
       "id": "aerer-nuit",
       "icon": "window",
       "text": {
-        "fr": "En été, aérez la nuit, quand l'air est plus frais."
+        "fr": "En été, aérez la nuit, quand l'air est plus frais.",
+        "en": "In summer, air your home at night, when the air is cooler.",
+        "ar": "في الصيف، هوِّ المنزل في الليل، حين يكون الهواء أبرد.",
+        "tr": "Yazın geceleri, hava daha serinken havalandırın.",
+        "sq": "Në verë, ajrosni natën, kur ajri është më i freskët.",
+        "de": "Im Sommer nachts lüften, wenn die Luft kühler ist.",
+        "ro": "Vara, aerisiți noaptea, când aerul e mai răcoros."
       },
       "season": "summer"
     },
@@ -377,7 +389,13 @@
       "id": "thermometre",
       "icon": "thermometer",
       "text": {
-        "fr": "Regardez le thermomètre : 19 °C, c'est le repère."
+        "fr": "Regardez le thermomètre : 19 °C, c'est le repère.",
+        "en": "Look at the thermometer: 19 °C is the right level.",
+        "ar": "انظر إلى مقياس الحرارة: 19 °C هي الدرجة المناسبة.",
+        "tr": "Termometreye bakın: 19 °C doğru ölçüdür.",
+        "sq": "Shikoni termometrin: 19 °C është masa e duhur.",
+        "de": "Aufs Thermometer schauen: 19 °C ist der Richtwert.",
+        "ro": "Uitați-vă la termometru: 19 °C este reperul."
       },
       "season": "winter",
       "equipment": "thermometre"
@@ -386,7 +404,13 @@
       "id": "sablier",
       "icon": "hourglass",
       "text": {
-        "fr": "Douche : retournez le sablier. 5 minutes, c'est un repère."
+        "fr": "Douche : retournez le sablier. 5 minutes, c'est un repère.",
+        "en": "Shower: turn the timer over. 5 minutes is a good guide.",
+        "ar": "الدُّش: اقلب الساعة الرملية. 5 دقائق مدة مناسبة.",
+        "tr": "Duş: kum saatini çevirin. 5 dakika iyi bir ölçüdür.",
+        "sq": "Dush: ktheni orën e rërës. 5 minuta janë një masë e mirë.",
+        "de": "Duschen: Sanduhr umdrehen. 5 Minuten sind ein Richtwert.",
+        "ro": "Duș: întoarceți clepsidra. 5 minute sunt un reper."
       },
       "equipment": "sablier"
     }
