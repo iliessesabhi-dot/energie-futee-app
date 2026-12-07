@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { EditorQuestion } from '../lib/api'
 import { Accounts } from './Accounts'
+import { Partners } from './Partners'
 import { QuestionnaireEdit } from './QuestionnaireEdit'
 
 const answered: EditorQuestion = {
@@ -37,6 +38,9 @@ const api = vi.hoisted(() => ({
   getQuestionnaire: vi.fn(),
   listQuestions: vi.fn(),
   listPartners: vi.fn(),
+  updatePartnerContact: vi.fn(),
+  updatePartner: vi.fn(),
+  createPartner: vi.fn(),
   listStaff: vi.fn(),
   listPendingInvites: vi.fn(),
   updateQuestion: vi.fn(),
@@ -166,5 +170,53 @@ describe('Créer un compte', () => {
     expect(radio.disabled).toBe(false)
     fireEvent.click(radio)
     expect(screen.queryByLabelText('Structure')).toBeNull()
+  })
+})
+
+describe('Contact pour les familles', () => {
+  const partner = {
+    id: 'p1',
+    code: 'mulhouse',
+    name: 'CCAS de Mulhouse',
+    active: true,
+    contact_phone: null,
+    contact_hours: null,
+    contact_place: null,
+  }
+  function renderPartners() {
+    api.listPartners.mockResolvedValue([partner])
+    return render(
+      <MemoryRouter>
+        <Partners />
+      </MemoryRouter>,
+    )
+  }
+
+  it('enregistre des valeurs nettoyées', async () => {
+    renderPartners()
+    await screen.findByText('Contact pour les familles')
+    fireEvent.change(screen.getByLabelText('Téléphone'), { target: { value: ' 03 89 33 78 00 ' } })
+    fireEvent.change(screen.getByLabelText('Horaires (français, facultatif)'), {
+      target: { value: ' Lundi, 9 h à 12 h ' },
+    })
+    fireEvent.change(screen.getByLabelText('Lieu'), { target: { value: '   ' } })
+    api.updatePartnerContact.mockResolvedValue(undefined)
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer le contact' }))
+    await waitFor(() =>
+      expect(api.updatePartnerContact).toHaveBeenCalledWith('p1', {
+        contact_phone: '03 89 33 78 00',
+        contact_hours: { fr: 'Lundi, 9 h à 12 h' },
+        contact_place: null,
+      }),
+    )
+  })
+
+  it('refuse un numéro invalide sans appeler la base', async () => {
+    renderPartners()
+    await screen.findByText('Contact pour les familles')
+    fireEvent.change(screen.getByLabelText('Téléphone'), { target: { value: 'appelez-moi' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer le contact' }))
+    await screen.findByText(/Numéro de téléphone invalide/)
+    expect(api.updatePartnerContact).not.toHaveBeenCalled()
   })
 })

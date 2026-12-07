@@ -5,6 +5,7 @@ import {
   LANGS,
   type I18nText,
   type Lang,
+  type PartnerContact,
   type QuestionOption,
   type QuestionType,
   type StaffMember,
@@ -161,6 +162,41 @@ export function checkPartner(name: string, code: string): string[] {
   if (!PARTNER_CODE_RE.test(code))
     errors.push('Le code : 2 à 32 caractères, minuscules, chiffres et tirets, sans accent ni espace.')
   return errors
+}
+
+// ---------------------------------------------------------------- Contact du partenaire
+
+export const PHONE_RE = /^\+?[0-9][0-9 .-]{5,19}$/
+export const MAX_PLACE_LENGTH = 200
+
+/** Saisie du contact pour les familles (écran Partenaires). */
+export interface PartnerContactForm {
+  phone: string
+  hours: Partial<Record<Lang, string>>
+  place: string
+}
+
+/** Vérifie le contact avant l'envoi (la base applique les mêmes règles). Tout est facultatif. */
+export function checkPartnerContact(v: PartnerContactForm): string[] {
+  const errors: string[] = []
+  const phone = v.phone.trim()
+  if (phone && !PHONE_RE.test(phone)) errors.push('Numéro de téléphone invalide : chiffres, espaces, points ou tirets.')
+  if (v.place.trim().length > MAX_PLACE_LENGTH) errors.push(`Le lieu dépasse ${MAX_PLACE_LENGTH} caractères.`)
+  const texts = Object.entries(v.hours).map(([lang, t]) => [lang, t?.trim() ?? ''] as const)
+  if (texts.some(([lang, t]) => lang !== 'fr' && t) && !v.hours.fr?.trim())
+    errors.push('Les horaires doivent aussi être écrits en français.')
+  if (texts.some(([, t]) => t.length > MAX_TEXT_LENGTH))
+    errors.push(`Un texte d'horaires dépasse ${MAX_TEXT_LENGTH} caractères.`)
+  return errors
+}
+
+/** Valeurs à enregistrer : champs vides en null, traductions vides retirées. */
+export function toPartnerContact(v: PartnerContactForm): PartnerContact {
+  return {
+    contact_phone: v.phone.trim() || null,
+    contact_hours: cleanI18n(v.hours),
+    contact_place: v.place.trim() || null,
+  }
 }
 
 // ---------------------------------------------------------------- Comptes
