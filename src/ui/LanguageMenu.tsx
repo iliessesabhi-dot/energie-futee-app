@@ -28,7 +28,7 @@ export function LanguageMenu() {
       <select
         value={current}
         onChange={(e) => void i18n.changeLanguage(e.target.value)}
-        className="cursor-pointer appearance-none bg-transparent py-2 pe-4 text-sm font-semibold outline-none"
+        className="min-h-touch cursor-pointer appearance-none bg-transparent pe-4 text-sm font-semibold outline-none"
       >
         {LANGS.map((lang) => (
           <option key={lang} value={lang} lang={lang}>
