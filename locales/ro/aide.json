@@ -1,6 +1,15 @@
 {
   "title": "Ajutor",
+  "intro": "Alegeți un subiect",
+  "otherTopic": "Alt echipament",
   "notSolved": "Problema mea nu s-a rezolvat",
   "restart": "De la capăt",
-  "contactCcas": "Contactați CCAS"
+  "seeAids": "Vedeți ajutoarele",
+  "notFound": "Această pagină nu există.",
+  "backToList": "Înapoi la ajutor",
+  "showScreen": "Arătați acest ecran consilierului dumneavoastră",
+  "equipment": "Echipament",
+  "problem": "Problemă",
+  "whoCanHelp": "Cine vă poate ajuta?",
+  "noContact": "Păstrați kitul. Asistentul social vă poate ajuta."
 }

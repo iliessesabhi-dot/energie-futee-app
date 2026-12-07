@@ -4,7 +4,7 @@
   "nav": {
     "kit": "Kitul meu",
     "aide": "Ajutor",
-    "ecogestes": "Sfaturi de economie",
+    "ecogestes": "Sfaturi",
     "label": "Meniu principal"
   },
   "actions": {
@@ -22,5 +22,11 @@
   "safety": "Siguranță",
   "example": "Exemplu",
   "offline": "Fără conexiune. Fișele rămân lizibile.",
-  "progressOnPhone": "Progresul rămâne pe acest telefon. Se poate pierde dacă schimbați telefonul."
+  "progressOnPhone": "Progresul rămâne pe acest telefon. Se poate pierde dacă schimbați telefonul.",
+  "about": "Despre noi",
+  "contact": {
+    "call": "Sunați",
+    "hours": "Program",
+    "place": "Adresa"
+  }
 }
