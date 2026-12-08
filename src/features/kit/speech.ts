@@ -10,9 +10,6 @@ export const SPEECH_LANG: Record<Lang, string> = {
   en: 'en-GB',
   ar: 'ar',
   tr: 'tr-TR',
-  sq: 'sq-AL',
-  de: 'de-DE',
-  ro: 'ro-RO',
 }
 
 /** Voix locale de la langue (`ar` accepte `ar-SA`…) : une voix en ligne enverrait le texte sur internet. */

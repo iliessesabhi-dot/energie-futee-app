@@ -1,4 +1,4 @@
-// Les 7 langues et l'arabe de droite à gauche.
+// Les 4 langues et l'arabe de droite à gauche.
 import { expect, test } from './fixtures'
 import { avecLangue, LANGS, lireStockage, sansDefilementHorizontal, type Lang } from './outils'
 
@@ -7,12 +7,9 @@ const NOMS: Record<(typeof LANGS)[number], string> = {
   en: 'English',
   ar: 'العربية',
   tr: 'Türkçe',
-  sq: 'Shqip',
-  de: 'Deutsch',
-  ro: 'Română',
 }
 
-test('la liste du bandeau propose les 7 langues, chacune écrite dans sa langue', async ({ page }) => {
+test('la liste du bandeau propose les 4 langues, chacune écrite dans sa langue', async ({ page }) => {
   await page.goto('/')
   for (const lang of LANGS) {
     // Le nom est balisé dans sa langue (bonne prononciation au lecteur d'écran)
@@ -27,10 +24,10 @@ test('le sélecteur est dans le bandeau de chaque écran, et le choix suit d’u
     await expect(page.locator('header select')).toBeVisible()
   }
   await page.goto('/aide')
-  await page.locator('header select').selectOption('de')
+  await page.locator('header select').selectOption('tr')
   await page.goto('/kit')
-  await expect(page.locator('html')).toHaveAttribute('lang', 'de')
-  await expect(page.locator('header select')).toHaveValue('de')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr')
+  await expect(page.locator('header select')).toHaveValue('tr')
 })
 
 for (const lang of LANGS) {

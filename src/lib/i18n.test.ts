@@ -52,9 +52,8 @@ describe('detectLang (langue du téléphone, proposition 12)', () => {
     const { detectLang } = await import('./i18n')
     expect(detectLang(['ar-MA', 'fr-FR'])).toBe('ar')
     expect(detectLang(['es-ES', 'tr-TR'])).toBe('tr')
-    expect(detectLang(['sq'])).toBe('sq')
-    expect(detectLang(['de_CH'])).toBe('de')
-    expect(detectLang(['RO-ro'])).toBe('ro')
+    expect(detectLang(['EN_gb'])).toBe('en')
+    expect(detectLang(['sq', 'de_CH', 'ro'])).toBe('fr')
   })
   it('revient au français si aucune langue ne convient', async () => {
     const { detectLang } = await import('./i18n')

@@ -2,7 +2,7 @@
 // toute modification passe par une demande au lot 0 (voir AGENTS.md).
 
 // ---------------------------------------------------------------- Langues
-export const LANGS = ['fr', 'en', 'ar', 'tr', 'sq', 'de', 'ro'] as const
+export const LANGS = ['fr', 'en', 'ar', 'tr'] as const
 export type Lang = (typeof LANGS)[number]
 export const DEFAULT_LANG: Lang = 'fr'
 export const RTL_LANGS: readonly Lang[] = ['ar']

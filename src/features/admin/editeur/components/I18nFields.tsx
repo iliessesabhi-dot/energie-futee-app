@@ -6,7 +6,7 @@ import { MAX_TEXT_LENGTH } from '../lib/rules'
 type Value = Partial<Record<Lang, string>>
 
 /**
- * Saisie d'un texte en 7 langues. Le français est obligatoire et toujours visible ;
+ * Saisie d'un texte en 4 langues. Le français est obligatoire et toujours visible ;
  * les traductions sont repliées (le lot F ou l'équipe les complète).
  */
 export function I18nFields({

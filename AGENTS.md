@@ -11,7 +11,7 @@ par plusieurs agents en parallèle : ces règles évitent qu'ils se marchent des
 - Back-office : association (tout, export Excel, éditeur de questionnaire, partenaires, QR codes) et
   partenaire, ex. CCAS (lecture seule des chiffres agrégés de sa structure, à partir de 5 réponses, bilan PDF).
   Un super-admin (responsable technique) gère les admins association.
-- 7 langues : `fr` (défaut), `en`, `ar` (droite à gauche), `tr`, `sq`, `de`, `ro`.
+- 4 langues : `fr` (défaut), `en`, `ar` (droite à gauche), `tr` (cahier des charges V3, 8 déc. 2026 ; albanais, allemand et roumain retirés). La base accepte encore `sq`, `de`, `ro` pour les anciennes réponses.
 - Gratuit : Vercel Hobby + Supabase Free. Pas de Google Sheets, pas de chatbot IA, pas de traceur.
 
 Références : cahier des charges V2 et maquette 1 (fichiers du projet), plan de travail (Claude Doc).
@@ -100,6 +100,10 @@ questionnaire, on ne retire pas une option déjà choisie, on ne la supprime pas
 une nouvelle question avec `replaces_question_id`). Le français est obligatoire dans tout texte multilingue.
 Textes libres : 280 caractères maximum.
 
+« Précisez » (cahier des charges V3) : une question `text` facultative placée juste après une question à choix
+qui a l'option de valeur `autre` s'affiche sur le même écran, seulement si « autre » est coché (`toScreens`,
+`src/features/questionnaire/logic.ts`). Rien en base : dans l'éditeur, ce sont deux questions qui se suivent.
+
 **Jamais** de donnée personnelle de bénéficiaire : ni nom, ni téléphone, ni e-mail, ni IP, ni heure précise.
 **Jamais** la clé `service_role` dans le navigateur ou dans une variable `VITE_`.
 
@@ -137,7 +141,7 @@ Textes libres : 280 caractères maximum.
 - Composants de base : `Button`, `Card` (pastille numérotée, un seul niveau : pas de Card dans une Card),
   `Header` (en-tête clair, titre bleu sur 2 lignes ; sans `title` = en-tête d'accueil avec liseré bleu et
   logo ; `end` s'affiche en gris, ne pas lui donner de couleur), `Gauge`, `Notice` (alerte sécurité en
-  rouge), `LanguagePicker` (7 langues : nom + code gris, sans drapeau), `Screen` (colonne 480 px max, 960 px à partir de md avec `wide` ; fond
+  rouge), `LanguagePicker` (4 langues : nom + code gris, sans drapeau), `Screen` (colonne 480 px max, 960 px à partir de md avec `wide` ; fond
   crème autour sur ordinateur), `TabBar` (onglets du bas Mon kit / Dépannage / Écogestes, à passer en
   `footer` de `Screen`), `EquipmentIcon` (pictogrammes des 7 équipements, aussi dans le questionnaire),
   `PartnerContact` (nom, bouton d'appel, horaires, lieu ; données de `usePartnerPublic()`), `Gauge` avec `start`

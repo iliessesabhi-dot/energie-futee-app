@@ -10,7 +10,9 @@ import {
   parseQuestionnaire,
   readHousing,
   toggleOption,
+  toScreens,
   toSubmitError,
+  wantsDetail,
 } from './logic'
 
 const q = (over: Partial<Question>): Question => ({
@@ -134,5 +136,40 @@ describe('toSubmitError', () => {
   it('sinon : problème réseau', () => {
     expect(toSubmitError(new TypeError('Failed to fetch'))).toBe('network')
     expect(toSubmitError(undefined)).toBe('network')
+  })
+})
+
+describe('champ « Précisez » (Autre : réponse libre)', () => {
+  const avecAutre = q({
+    id: 'g',
+    type: 'multiple',
+    options: [
+      { value: 'a', label: { fr: 'A' } },
+      { value: 'autre', label: { fr: 'Autre' } },
+    ],
+  })
+  const precisez = q({ id: 'p', position: 2, type: 'text', required: false })
+  const remarque = q({ id: 'r', position: 3, type: 'text', required: false })
+
+  it('rattache le texte facultatif qui suit une question avec « autre », pas le suivant', () => {
+    const screens = toScreens([avecAutre, precisez, remarque])
+    expect(screens.map((s) => [s.question.id, s.detail?.id])).toEqual([
+      ['g', 'p'],
+      ['r', undefined],
+    ])
+  })
+
+  it('ne rattache rien sans option « autre » ni à une question texte obligatoire', () => {
+    expect(toScreens([multiple, precisez])).toHaveLength(2)
+    expect(toScreens([avecAutre, q({ id: 'o', type: 'text', required: true })])).toHaveLength(2)
+  })
+
+  it('n’envoie le « Précisez » que si « autre » est coché', () => {
+    expect(wantsDetail(['a', 'autre'])).toBe(true)
+    expect(wantsDetail('autre')).toBe(true)
+    expect(wantsDetail(['a'])).toBe(false)
+    const qs = [avecAutre, precisez, remarque]
+    expect(buildAnswers(qs, { g: ['a'], p: 'garage', r: 'merci' }).map((a) => a.question_id)).toEqual(['g', 'r'])
+    expect(buildAnswers(qs, { g: ['autre'], p: 'garage' }).map((a) => a.question_id)).toEqual(['g', 'p'])
   })
 })

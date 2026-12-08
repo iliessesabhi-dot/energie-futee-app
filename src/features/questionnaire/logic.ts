@@ -39,12 +39,58 @@ export function canGoNext(question: Question, value: AnswerValue | undefined): b
   return !question.required || hasValue(question, value)
 }
 
-/** Prépare p_answers pour submit_response : seulement les questions répondues, textes nettoyés. */
+/** Valeur d'option qui ouvre le champ « Précisez » (cahier des charges V3 : « Autre : réponse libre »). */
+export const OTHER_VALUE = 'autre'
+
+/** Un écran du questionnaire : une question, et parfois son champ « Précisez ». */
+export interface SurveyScreen {
+  question: Question
+  /** Question texte facultative affichée sous les choix quand « autre » est coché */
+  detail?: Question
+}
+
+/**
+ * Regroupe les questions en écrans. Une question texte facultative placée juste après une question à choix
+ * qui a l'option « autre » devient son champ « Précisez » : même écran, visible seulement si « autre » est
+ * coché. Rien à changer en base : dans l'éditeur, ce sont deux questions qui se suivent.
+ */
+export function toScreens(questions: Question[]): SurveyScreen[] {
+  const screens: SurveyScreen[] = []
+  for (const q of questions) {
+    const prev = screens.at(-1)
+    if (
+      prev &&
+      !prev.detail &&
+      q.type === 'text' &&
+      !q.required &&
+      (prev.question.type === 'single' || prev.question.type === 'multiple') &&
+      prev.question.options.some((o) => o.value === OTHER_VALUE)
+    ) {
+      prev.detail = q
+    } else screens.push({ question: q })
+  }
+  return screens
+}
+
+/** « Autre » est-il choisi ? (le champ « Précisez » s'affiche alors) */
+export function wantsDetail(value: AnswerValue | undefined): boolean {
+  return Array.isArray(value) ? value.includes(OTHER_VALUE) : value === OTHER_VALUE
+}
+
+/**
+ * Prépare p_answers pour submit_response : seulement les questions répondues, textes nettoyés.
+ * Un « Précisez » n'est envoyé que si « autre » est encore coché.
+ */
 export function buildAnswers(questions: Question[], values: Values): AnswerInput[] {
+  const hidden = new Set(
+    toScreens(questions)
+      .filter((s) => s.detail && !wantsDetail(values[s.question.id]))
+      .map((s) => s.detail!.id),
+  )
   const answers: AnswerInput[] = []
   for (const q of questions) {
     const v = values[q.id]
-    if (!hasValue(q, v)) continue
+    if (hidden.has(q.id) || !hasValue(q, v)) continue
     if (q.type === 'text') answers.push({ question_id: q.id, value: (v as string).trim().slice(0, q.max_length) })
     else if (q.type === 'multiple') {
       const allowed = new Set(q.options.map((o) => o.value))

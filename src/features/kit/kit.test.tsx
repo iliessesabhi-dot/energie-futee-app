@@ -352,11 +352,11 @@ describe('fiche : Écouter', () => {
     expect(screen.queryByRole('button', { name: 'Écouter' })).toBeNull()
   })
 
-  it('sans voix pour la langue (albanais) : pas de bouton', async () => {
+  it('sans voix pour la langue (turc) : pas de bouton', async () => {
     Object.assign(window, { speechSynthesis: fakeSynth() })
-    await act(() => i18n.changeLanguage('sq'))
+    await act(() => i18n.changeLanguage('tr'))
     renderAt('/kit/sablier')
-    expect(screen.queryByRole('button', { name: /Écouter|Dëgjo/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Écouter|Dinle/ })).toBeNull()
   })
 
   it('avec une voix : lit la fiche puis permet d’arrêter', () => {

@@ -26,7 +26,7 @@ Téléphone simulé : Pixel 7 (Chromium).
 | --- | --- |
 | `socle.spec.ts` | accueil en français sans erreur, manifeste PWA, chaque URL répond |
 | `partenaire.spec.ts` | QR `/b/<code>` et `/q/<code>` : partenaire retenu, code invalide refusé |
-| `langues.spec.ts` | 7 langues : choix, `lang`/`dir`, mémorisé ; arabe RTL, police, pas de débordement |
+| `langues.spec.ts` | 4 langues : choix, `lang`/`dir`, mémorisé ; arabe RTL, police, pas de débordement |
 | `rtl-classes.spec.ts` | aucune classe `ml-`, `mr-`, `left-`, `text-left`… dans `src/` (propriétés logiques) |
 | `accessibilite.spec.ts` | axe WCAG 2.1 AA en français et en arabe, boutons ≥ 48 px, texte ≥ 16 px |
 | `hors-connexion.spec.ts` | après une visite, l'app, les photos des fiches et les polices marchent sans réseau |

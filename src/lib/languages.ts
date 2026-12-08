@@ -9,9 +9,6 @@ export const LANGUAGE_INFO: Record<Lang, { native: string; flag: string; short: 
   en: { native: 'English', flag: '🇬🇧', short: 'EN' },
   ar: { native: 'العربية', flag: 'ع', short: 'AR' },
   tr: { native: 'Türkçe', flag: '🇹🇷', short: 'TR' },
-  sq: { native: 'Shqip', flag: '🇦🇱', short: 'SQ' },
-  de: { native: 'Deutsch', flag: '🇩🇪', short: 'DE' },
-  ro: { native: 'Română', flag: '🇷🇴', short: 'RO' },
 }
 
 export const isLang = (v: unknown): v is Lang => typeof v === 'string' && (LANGS as readonly string[]).includes(v)

@@ -2,7 +2,7 @@
 // Monté par src/App.tsx sur /admin/questionnaires/* et /admin/partenaires/*.
 //   /admin/questionnaires            liste et création
 //   /admin/questionnaires/:id        éditeur (questions, ordre, publication)
-//   /admin/questionnaires/:id/apercu aperçu dans les 7 langues
+//   /admin/questionnaires/:id/apercu aperçu dans les 4 langues
 //   /admin/partenaires               structures et QR codes
 //   /admin/partenaires/comptes       « Créer un compte » et accès
 import { Link, Route, Routes, useLocation } from 'react-router'

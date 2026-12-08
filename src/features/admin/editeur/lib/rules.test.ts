@@ -195,13 +195,13 @@ describe('contact du partenaire', () => {
   })
 
   it('exige le français dès qu’une traduction des horaires est remplie', () => {
-    expect(checkPartnerContact({ ...ok, hours: { fr: '', sq: 'E hënë' } })).toHaveLength(1)
-    expect(checkPartnerContact({ ...ok, hours: { fr: ' ', sq: '  ' } })).toEqual([])
+    expect(checkPartnerContact({ ...ok, hours: { fr: '', tr: 'Pazartesi' } })).toHaveLength(1)
+    expect(checkPartnerContact({ ...ok, hours: { fr: ' ', tr: '  ' } })).toEqual([])
   })
 
   it('nettoie : champs vides en null, traductions vides retirées', () => {
     expect(
-      toPartnerContact({ phone: ' 03 89 33 78 00 ', hours: { fr: ' Lundi ', sq: ' ', ar: '' }, place: ' Accueil ' }),
+      toPartnerContact({ phone: ' 03 89 33 78 00 ', hours: { fr: ' Lundi ', tr: ' ', ar: '' }, place: ' Accueil ' }),
     ).toEqual({
       contact_phone: '03 89 33 78 00',
       contact_hours: { fr: 'Lundi' },

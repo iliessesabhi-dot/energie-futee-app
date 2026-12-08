@@ -60,7 +60,7 @@ export const stats: PartnerStats = {
   below_threshold: false,
   threshold: 5,
   by_housing: { t1: 3, t2_t3: 3, t4_plus: 2 },
-  by_lang: { fr: 4, ar: 2, tr: 1, ro: 1 },
+  by_lang: { fr: 4, ar: 2, tr: 1, en: 1 },
   questions: [
     {
       question_id: Q_EQUIP,

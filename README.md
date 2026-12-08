@@ -3,7 +3,7 @@
 PWA d'accompagnement des bénéficiaires du kit Énergie Futée : fiches de pose des 7 équipements,
 dépannage, écogestes et aides, questionnaire anonyme à 3 mois, et back-office (association, CCAS).
 
-Stack : React + TypeScript + Vite, Tailwind CSS 4, vite-plugin-pwa, i18next (7 langues dont l'arabe),
+Stack : React + TypeScript + Vite, Tailwind CSS 4, vite-plugin-pwa, i18next (4 langues dont l'arabe),
 Supabase (Postgres, Auth par mot de passe, RLS), Vercel Hobby.
 
 ## Démarrer

@@ -16,7 +16,8 @@ describe('stats', () => {
   })
 
   it('trie les langues de la plus à la moins utilisée', () => {
-    expect(langBars(stats).map((b) => b.key)).toEqual(['fr', 'ar', 'tr', 'ro'])
+    expect(langBars(stats).map((b) => b.key)).toEqual(['fr', 'ar', 'en', 'tr'])
+    expect(langBars({ ...stats, by_lang: { fr: 1, sq: 2 } as never }).map((b) => b.key)).toEqual(['sq', 'fr'])
     expect(langBars(stats)[0].label).toBe('Français (FR)')
   })
 

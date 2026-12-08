@@ -248,3 +248,51 @@ describe('questionnaire public', () => {
     expect(trackMock).toHaveBeenCalledWith('survey_sent')
   })
 })
+
+describe('« Précisez » sur le même écran que « Autre »', () => {
+  const AVEC_AUTRE: PublicQuestionnaire = {
+    id: 'qn2',
+    title: 'Bilan à 3 mois',
+    partner_id: null,
+    questions: [
+      {
+        id: 'g',
+        position: 1,
+        type: 'multiple',
+        label: { fr: 'Quels nouveaux gestes ?' },
+        options: [
+          { value: 'eteint_bloc', label: { fr: 'J’éteins le bloc' } },
+          { value: 'autre', label: { fr: 'Autre geste' } },
+        ],
+        required: true,
+        max_length: 280,
+      },
+      {
+        id: 'p',
+        position: 2,
+        type: 'text',
+        label: { fr: 'Précisez le geste' },
+        options: [],
+        required: false,
+        max_length: 280,
+      },
+    ],
+  }
+
+  it('affiche le champ seulement quand « autre » est coché, et envoie le tout en un écran', async () => {
+    fetchMock.mockResolvedValue(AVEC_AUTRE)
+    sendMock.mockResolvedValue(undefined as never)
+    renderPage()
+    await screen.findByText('Quels nouveaux gestes ?')
+    expect(screen.getByText('Question 1 sur 1')).toBeTruthy()
+    expect(screen.queryByText('Précisez le geste')).toBeNull()
+    fireEvent.click(screen.getByRole('checkbox', { name: /Autre geste/ }))
+    fireEvent.change(screen.getByRole('textbox', { name: 'Précisez le geste' }), { target: { value: 'Je lave à 30' } })
+    fireEvent.click(next())
+    await waitFor(() => expect(sendMock).toHaveBeenCalled())
+    expect(sendMock.mock.calls[0][0].answers).toEqual([
+      { question_id: 'g', value: ['autre'] },
+      { question_id: 'p', value: 'Je lave à 30' },
+    ])
+  })
+})

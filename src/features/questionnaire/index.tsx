@@ -22,7 +22,9 @@ import {
   markSent,
   readHousing,
   readPartner,
+  toScreens,
   toSubmitError,
+  wantsDetail,
   type Values,
 } from './logic'
 
@@ -118,9 +120,11 @@ export default function QuestionnaireRoutes() {
 
   const { questionnaire } = state
   const questions = questionnaire.questions
-  const question = questions[index]
+  const screens = toScreens(questions)
+  const { question, detail } = screens[index]
   const value = values[question.id]
-  const isLast = index === questions.length - 1
+  const showDetail = !!detail && wantsDetail(value)
+  const isLast = index === screens.length - 1
   const answered = hasValue(question, value)
   const labelId = `q-${question.id}`
 
@@ -170,11 +174,7 @@ export default function QuestionnaireRoutes() {
         </div>
       }
     >
-      <Gauge
-        value={index + 1}
-        max={questions.length}
-        label={t('progress', { n: index + 1, total: questions.length })}
-      />
+      <Gauge value={index + 1} max={screens.length} label={t('progress', { n: index + 1, total: screens.length })} />
       <section key={question.id} className="space-y-4">
         <div className="space-y-1">
           <h2 id={labelId} data-question-title className="text-xl font-semibold text-bleu outline-none" tabIndex={-1}>
@@ -193,6 +193,20 @@ export default function QuestionnaireRoutes() {
             setValues((prev) => ({ ...prev, [question.id]: v }))
           }}
         />
+        {showDetail && detail && (
+          <div className="space-y-2">
+            <h3 id={`q-${detail.id}`} className="font-semibold text-bleu">
+              {tr(detail.label, lang)}
+            </h3>
+            <QuestionField
+              question={detail}
+              value={values[detail.id]}
+              lang={lang}
+              labelId={`q-${detail.id}`}
+              onChange={(v) => setValues((prev) => ({ ...prev, [detail.id]: v }))}
+            />
+          </div>
+        )}
       </section>
       {index === 0 && <p className="text-sm text-gris">{t('common:privacy.noAccount')}</p>}
     </Screen>
