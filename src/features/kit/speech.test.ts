@@ -11,14 +11,11 @@ describe('voix', () => {
       en: 'en-GB',
       ar: 'ar',
       tr: 'tr-TR',
-      sq: 'sq-AL',
-      de: 'de-DE',
-      ro: 'ro-RO',
     })
   })
 
-  it("renvoie null quand aucune voix n'existe pour la langue (albanais)", () => {
-    expect(pickVoice([voice('fr-FR'), voice('en-US')], 'sq')).toBeNull()
+  it("renvoie null quand aucune voix n'existe pour la langue (turc)", () => {
+    expect(pickVoice([voice('fr-FR'), voice('en-US')], 'tr')).toBeNull()
     expect(pickVoice([], 'fr')).toBeNull()
   })
 

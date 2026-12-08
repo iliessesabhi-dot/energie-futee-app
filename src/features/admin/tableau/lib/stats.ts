@@ -60,10 +60,15 @@ export function heatingBars(stats: PartnerStats): Bar[] {
     .filter((b) => b.count > 0 || b.key !== 'unknown')
 }
 
-/** Répartition par langue, de la plus utilisée à la moins utilisée (langues sans réponse masquées). */
+/**
+ * Répartition par langue, de la plus utilisée à la moins utilisée (langues sans réponse masquées).
+ * Les langues retirées de l'app (sq, de, ro) restent comptées pour les anciennes réponses.
+ */
 export function langBars(stats: PartnerStats): Bar[] {
-  const by = stats.by_lang ?? {}
-  return LANGS.map((l) => ({ key: l, label: langLabel(l), count: by[l] ?? 0, pct: pct(by[l] ?? 0, stats.total) }))
+  const by: Record<string, number | undefined> = stats.by_lang ?? {}
+  const keys = [...LANGS, ...Object.keys(by).filter((k) => !(LANGS as readonly string[]).includes(k))]
+  return keys
+    .map((l) => ({ key: l, label: langLabel(l), count: by[l] ?? 0, pct: pct(by[l] ?? 0, stats.total) }))
     .filter((b) => b.count > 0)
     .sort((a, b) => b.count - a.count)
 }

@@ -2,7 +2,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page } from '@playwright/test'
 
-export const LANGS = ['fr', 'en', 'ar', 'tr', 'sq', 'de', 'ro'] as const
+export const LANGS = ['fr', 'en', 'ar', 'tr'] as const
 export type Lang = (typeof LANGS)[number]
 
 /** Préfixe des clés de stockage (src/lib/storage.ts). */

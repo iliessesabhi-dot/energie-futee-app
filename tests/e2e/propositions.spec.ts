@@ -122,7 +122,8 @@ test.describe('rappel agenda (proposition 8.2)', () => {
 test.describe('langue du téléphone (proposition 12)', () => {
   const cas = [
     { locale: 'ar-MA', lang: 'ar', dir: 'rtl' },
-    { locale: 'sq-AL', lang: 'sq', dir: 'ltr' },
+    { locale: 'tr-TR', lang: 'tr', dir: 'ltr' },
+    { locale: 'sq-AL', lang: 'fr', dir: 'ltr' },
     { locale: 'ja-JP', lang: 'fr', dir: 'ltr' },
   ]
   for (const { locale, lang, dir } of cas) {

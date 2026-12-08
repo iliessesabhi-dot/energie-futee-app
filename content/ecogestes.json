@@ -5,10 +5,7 @@
       "fr": "Sur chaque appareil neuf, une lettre de A à G. A consomme le moins, G le plus.",
       "en": "Every new appliance has a letter from A to G. A uses the least, G the most.",
       "ar": "على كل جهاز جديد حرف من A إلى G. الحرف A يستهلك الأقل، وG الأكثر.",
-      "tr": "Her yeni cihazda A'dan G'ye bir harf vardır. A en az, G en çok tüketir.",
-      "sq": "Çdo pajisje e re ka një shkronjë nga A në G. A harxhon më pak, G më shumë.",
-      "de": "Jedes neue Gerät hat einen Buchstaben von A bis G. A verbraucht am wenigsten, G am meisten.",
-      "ro": "Fiecare aparat nou are o literă de la A la G. A consumă cel mai puțin, G cel mai mult."
+      "tr": "Her yeni cihazda A'dan G'ye bir harf vardır. A en az, G en çok tüketir."
     },
     "classes": [
       {
@@ -17,10 +14,7 @@
           "fr": "Le plus économe. Encore rare en magasin.",
           "en": "The most efficient. Still rare in shops.",
           "ar": "الأكثر توفيرًا. لا يزال نادرًا في المحلات.",
-          "tr": "En tasarruflu. Mağazalarda hâlâ nadir.",
-          "sq": "Më ekonomiku. Ende i rrallë në dyqane.",
-          "de": "Am sparsamsten. Im Laden noch selten.",
-          "ro": "Cel mai economic. Încă rar în magazine."
+          "tr": "En tasarruflu. Mağazalarda hâlâ nadir."
         }
       },
       {
@@ -29,10 +23,7 @@
           "fr": "Très économe. Un très bon choix.",
           "en": "Very efficient. A very good choice.",
           "ar": "موفّر جدًا. اختيار جيد جدًا.",
-          "tr": "Çok tasarruflu. Çok iyi bir seçim.",
-          "sq": "Shumë ekonomik. Zgjedhje shumë e mirë.",
-          "de": "Sehr sparsam. Eine sehr gute Wahl.",
-          "ro": "Foarte economic. O alegere foarte bună."
+          "tr": "Çok tasarruflu. Çok iyi bir seçim."
         }
       },
       {
@@ -41,10 +32,7 @@
           "fr": "Économe. L'ampoule du kit est en classe C.",
           "en": "Efficient. The kit bulb is class C.",
           "ar": "موفّر. مصباح العدّة من الفئة C.",
-          "tr": "Tasarruflu. Kitteki ampul C sınıfıdır.",
-          "sq": "Ekonomik. Llamba e kitit është e klasës C.",
-          "de": "Sparsam. Die Lampe aus dem Set hat Klasse C.",
-          "ro": "Economic. Becul din kit este de clasa C."
+          "tr": "Tasarruflu. Kitteki ampul C sınıfıdır."
         }
       },
       {
@@ -53,10 +41,7 @@
           "fr": "Moyen. Correct pour un petit appareil.",
           "en": "Average. Fine for a small appliance.",
           "ar": "متوسط. مقبول لجهاز صغير.",
-          "tr": "Orta. Küçük bir cihaz için uygun.",
-          "sq": "Mesatar. Në rregull për pajisje të vogël.",
-          "de": "Mittel. In Ordnung für ein kleines Gerät.",
-          "ro": "Mediu. Potrivit pentru un aparat mic."
+          "tr": "Orta. Küçük bir cihaz için uygun."
         }
       },
       {
@@ -65,10 +50,7 @@
           "fr": "Consomme beaucoup.",
           "en": "Uses a lot.",
           "ar": "يستهلك كثيرًا.",
-          "tr": "Çok tüketir.",
-          "sq": "Harxhon shumë.",
-          "de": "Verbraucht viel.",
-          "ro": "Consumă mult."
+          "tr": "Çok tüketir."
         }
       },
       {
@@ -77,10 +59,7 @@
           "fr": "Consomme trop. Coûte cher chaque mois.",
           "en": "Uses too much. Costly every month.",
           "ar": "يستهلك أكثر من اللازم. مكلف كل شهر.",
-          "tr": "Çok fazla tüketir. Her ay pahalıya gelir.",
-          "sq": "Harxhon tepër. Kushton shtrenjtë çdo muaj.",
-          "de": "Verbraucht zu viel. Jeden Monat teuer.",
-          "ro": "Consumă prea mult. Costă scump în fiecare lună."
+          "tr": "Çok fazla tüketir. Her ay pahalıya gelir."
         }
       },
       {
@@ -89,10 +68,7 @@
           "fr": "Le plus gourmand. À éviter.",
           "en": "The most energy-hungry. Avoid it.",
           "ar": "الأكثر استهلاكًا. تجنّبه.",
-          "tr": "En çok tüketen. Kaçının.",
-          "sq": "Më i harxhuari. Shmangeni.",
-          "de": "Der größte Verbraucher. Besser vermeiden.",
-          "ro": "Cel mai mare consumator. De evitat."
+          "tr": "En çok tüketen. Kaçının."
         }
       }
     ]
@@ -105,19 +81,13 @@
         "fr": "Chauffage électrique",
         "en": "Electric heating",
         "ar": "التدفئة الكهربائية",
-        "tr": "Elektrikli ısıtma",
-        "sq": "Ngrohja elektrike",
-        "de": "Elektroheizung",
-        "ro": "Încălzirea electrică"
+        "tr": "Elektrikli ısıtma"
       },
       "tip": {
         "fr": "19 °C suffisent dans les pièces de vie.",
         "en": "19 °C is enough in living areas.",
         "ar": "19 درجة تكفي في غرف المعيشة.",
-        "tr": "Yaşam alanlarında 19 °C yeterlidir.",
-        "sq": "19 °C mjaftojnë në dhomat e ndenjes.",
-        "de": "19 °C reichen in den Wohnräumen.",
-        "ro": "19 °C sunt de ajuns în camerele de zi."
+        "tr": "Yaşam alanlarında 19 °C yeterlidir."
       }
     },
     {
@@ -127,19 +97,13 @@
         "fr": "Chauffe-eau",
         "en": "Water heater",
         "ar": "سخّان الماء",
-        "tr": "Termosifon",
-        "sq": "Bojleri",
-        "de": "Warmwasserboiler",
-        "ro": "Boilerul"
+        "tr": "Termosifon"
       },
       "tip": {
         "fr": "Des douches de 5 minutes avec le sablier.",
         "en": "5-minute showers with the timer.",
         "ar": "دُشّ لمدة 5 دقائق مع الساعة الرملية.",
-        "tr": "Kum saatiyle 5 dakikalık duşlar.",
-        "sq": "Dush 5 minuta me orën e rërës.",
-        "de": "5 Minuten duschen mit der Sanduhr.",
-        "ro": "Dușuri de 5 minute cu clepsidra."
+        "tr": "Kum saatiyle 5 dakikalık duşlar."
       }
     },
     {
@@ -149,19 +113,13 @@
         "fr": "Frigo plein de givre",
         "en": "Frosted-up fridge",
         "ar": "ثلاجة مليئة بالجليد",
-        "tr": "Buz tutmuş buzdolabı",
-        "sq": "Frigorifer plot akull",
-        "de": "Vereister Kühlschrank",
-        "ro": "Frigider plin de gheață"
+        "tr": "Buz tutmuş buzdolabı"
       },
       "tip": {
         "fr": "Dégivrez dès qu'il y a 3 mm de givre.",
         "en": "Defrost once there is 3 mm of ice.",
         "ar": "أذِب الجليد عندما يصل سمكه إلى 3 مم.",
-        "tr": "Buz 3 mm olunca buzunu çözün.",
-        "sq": "Shkrijeni kur akulli arrin 3 mm.",
-        "de": "Ab 3 mm Eis abtauen.",
-        "ro": "Dezghețați de la 3 mm de gheață."
+        "tr": "Buz 3 mm olunca buzunu çözün."
       }
     }
   ],
@@ -172,19 +130,13 @@
         "fr": "Chèque Énergie",
         "en": "Chèque Énergie (energy voucher)",
         "ar": "شيك الطاقة",
-        "tr": "Chèque Énergie (enerji çeki)",
-        "sq": "Chèque Énergie (çeku i energjisë)",
-        "de": "Chèque Énergie (Energiescheck)",
-        "ro": "Chèque Énergie (cecul energetic)"
+        "tr": "Chèque Énergie (enerji çeki)"
       },
       "text": {
         "fr": "De 48 € à 277 € par an",
         "en": "€48 to €277 per year",
         "ar": "من 48 إلى 277 يورو في السنة",
-        "tr": "Yılda 48 € ile 277 € arası",
-        "sq": "Nga 48 € deri 277 € në vit",
-        "de": "48 € bis 277 € pro Jahr",
-        "ro": "Între 48 € și 277 € pe an"
+        "tr": "Yılda 48 € ile 277 € arası"
       },
       "url": "https://chequeenergie.gouv.fr"
     },
@@ -194,19 +146,13 @@
         "fr": "FSL, factures impayées",
         "en": "FSL, unpaid bills",
         "ar": "صندوق التضامن للسكن (FSL)",
-        "tr": "FSL, ödenmemiş faturalar",
-        "sq": "FSL, fatura të papaguara",
-        "de": "FSL, unbezahlte Rechnungen",
-        "ro": "FSL, facturi neplătite"
+        "tr": "FSL, ödenmemiş faturalar"
       },
       "text": {
         "fr": "Via le CCAS ou votre travailleur social",
         "en": "Through the CCAS or your social worker",
         "ar": "عبر المركز (CCAS) أو مساعدك الاجتماعي",
-        "tr": "CCAS veya sosyal çalışmacınız aracılığıyla",
-        "sq": "Përmes CCAS ose punonjësit social",
-        "de": "Über das CCAS oder Ihren Sozialarbeiter",
-        "ro": "Prin CCAS sau asistentul social"
+        "tr": "CCAS veya sosyal çalışmacınız aracılığıyla"
       },
       "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1334"
     },
@@ -216,19 +162,13 @@
         "fr": "France Rénov' et m2A",
         "en": "France Rénov' and m2A",
         "ar": "France Rénov' و m2A",
-        "tr": "France Rénov' ve m2A",
-        "sq": "France Rénov' dhe m2A",
-        "de": "France Rénov' und m2A",
-        "ro": "France Rénov' și m2A"
+        "tr": "France Rénov' ve m2A"
       },
       "text": {
         "fr": "Conseils gratuits sur le logement",
         "en": "Free advice on your home",
         "ar": "نصائح مجانية حول السكن",
-        "tr": "Konut için ücretsiz danışmanlık",
-        "sq": "Këshilla falas për banesën",
-        "de": "Kostenlose Beratung zur Wohnung",
-        "ro": "Sfaturi gratuite despre locuință"
+        "tr": "Konut için ücretsiz danışmanlık"
       },
       "url": "https://france-renov.gouv.fr"
     }
@@ -241,10 +181,7 @@
         "fr": "Le soir, éteignez le bloc coupe-veille.",
         "en": "At night, switch off the power strip.",
         "ar": "في المساء، أطفئ المقبس المتعدد.",
-        "tr": "Akşam çoklu prizi kapatın.",
-        "sq": "Në mbrëmje, fikni zgjatuesin.",
-        "de": "Abends die Steckdosenleiste ausschalten.",
-        "ro": "Seara, opriți prelungitorul."
+        "tr": "Akşam çoklu prizi kapatın."
       },
       "equipment": "coupe-veille"
     },
@@ -255,10 +192,7 @@
         "fr": "Éteignez la lumière en quittant une pièce.",
         "en": "Switch off the light when you leave a room.",
         "ar": "أطفئ الضوء عند مغادرة الغرفة.",
-        "tr": "Odadan çıkarken ışığı kapatın.",
-        "sq": "Fikni dritën kur dilni nga dhoma.",
-        "de": "Licht aus, wenn Sie den Raum verlassen.",
-        "ro": "Stingeți lumina când ieșiți din cameră."
+        "tr": "Odadan çıkarken ışığı kapatın."
       }
     },
     {
@@ -268,10 +202,7 @@
         "fr": "Aérez 5 à 10 minutes par jour, chauffage coupé.",
         "en": "Air the room 5 to 10 minutes a day, heating off.",
         "ar": "هوِّ الغرفة 5 إلى 10 دقائق يوميًا والتدفئة مطفأة.",
-        "tr": "Isıtma kapalıyken her gün 5-10 dakika havalandırın.",
-        "sq": "Ajrosni 5 deri 10 minuta në ditë, me ngrohjen fikur.",
-        "de": "Täglich 5 bis 10 Minuten lüften, Heizung aus.",
-        "ro": "Aerisiți 5–10 minute pe zi, cu căldura oprită."
+        "tr": "Isıtma kapalıyken her gün 5-10 dakika havalandırın."
       },
       "season": "winter"
     },
@@ -282,10 +213,7 @@
         "fr": "La nuit, fermez volets et rideaux.",
         "en": "At night, close shutters and curtains.",
         "ar": "في الليل، أغلق المصاريع والستائر.",
-        "tr": "Gece panjurları ve perdeleri kapatın.",
-        "sq": "Natën, mbyllni grilat dhe perdet.",
-        "de": "Nachts Rollläden und Vorhänge schließen.",
-        "ro": "Noaptea, închideți obloanele și draperiile."
+        "tr": "Gece panjurları ve perdeleri kapatın."
       },
       "season": "winter"
     },
@@ -296,10 +224,7 @@
         "fr": "Ne couvrez pas les radiateurs, même pour sécher le linge.",
         "en": "Do not cover heaters, not even to dry clothes.",
         "ar": "لا تغطِّ المدافئ، ولا حتى لتجفيف الملابس.",
-        "tr": "Kaloriferlerin üstünü örtmeyin, çamaşır kurutmak için bile.",
-        "sq": "Mos i mbuloni kaloriferët, as për të tharë rrobat.",
-        "de": "Heizkörper nicht abdecken, auch nicht mit Wäsche.",
-        "ro": "Nu acoperiți caloriferele, nici ca să uscați rufe."
+        "tr": "Kaloriferlerin üstünü örtmeyin, çamaşır kurutmak için bile."
       },
       "season": "winter"
     },
@@ -310,10 +235,7 @@
         "fr": "Baissez le chauffage la nuit et quand vous sortez.",
         "en": "Turn the heating down at night and when you go out.",
         "ar": "اخفض التدفئة في الليل وعند الخروج.",
-        "tr": "Gece ve dışarı çıkınca ısıtmayı kısın.",
-        "sq": "Ulni ngrohjen natën dhe kur dilni.",
-        "de": "Heizung nachts und beim Weggehen herunterdrehen.",
-        "ro": "Dați căldura mai încet noaptea și când plecați."
+        "tr": "Gece ve dışarı çıkınca ısıtmayı kısın."
       },
       "season": "winter",
       "heatingControl": true
@@ -325,10 +247,7 @@
         "fr": "Mettez un couvercle sur la casserole.",
         "en": "Put a lid on the pan.",
         "ar": "ضع غطاءً على القدر.",
-        "tr": "Tencerenin kapağını kapatın.",
-        "sq": "Vendosni kapak mbi tenxhere.",
-        "de": "Legen Sie einen Deckel auf den Topf.",
-        "ro": "Puneți capac pe oală."
+        "tr": "Tencerenin kapağını kapatın."
       }
     },
     {
@@ -338,10 +257,7 @@
         "fr": "Lavez le linge à 30 °C, machine pleine.",
         "en": "Wash clothes at 30 °C, with a full machine.",
         "ar": "اغسل الملابس على 30 درجة، والغسالة ممتلئة.",
-        "tr": "Çamaşırları 30 °C'de, makine doluyken yıkayın.",
-        "sq": "Lani rrobat në 30 °C, me makinën plot.",
-        "de": "Wäsche bei 30 °C waschen, Maschine voll.",
-        "ro": "Spălați rufele la 30 °C, cu mașina plină."
+        "tr": "Çamaşırları 30 °C'de, makine doluyken yıkayın."
       }
     },
     {
@@ -351,10 +267,7 @@
         "fr": "Fermez le robinet pendant le savon ou le brossage des dents.",
         "en": "Turn off the tap while soaping or brushing your teeth.",
         "ar": "أغلق الحنفية أثناء استعمال الصابون أو تنظيف الأسنان.",
-        "tr": "Sabunlanırken ya da diş fırçalarken musluğu kapatın.",
-        "sq": "Mbyllni rubinetin kur përdorni sapun ose lani dhëmbët.",
-        "de": "Wasser zudrehen beim Einseifen oder Zähneputzen.",
-        "ro": "Închideți robinetul când vă săpuniți sau vă spălați pe dinți."
+        "tr": "Sabunlanırken ya da diş fırçalarken musluğu kapatın."
       }
     },
     {
@@ -364,10 +277,7 @@
         "fr": "En été, fermez volets et rideaux le jour.",
         "en": "In summer, close shutters and curtains during the day.",
         "ar": "في الصيف، أغلق المصاريع والستائر في النهار.",
-        "tr": "Yazın gündüz panjurları ve perdeleri kapatın.",
-        "sq": "Në verë, mbyllni grilat dhe perdet gjatë ditës.",
-        "de": "Im Sommer tagsüber Rollläden und Vorhänge schließen.",
-        "ro": "Vara, închideți obloanele și draperiile ziua."
+        "tr": "Yazın gündüz panjurları ve perdeleri kapatın."
       },
       "season": "summer"
     },
@@ -378,10 +288,7 @@
         "fr": "En été, aérez la nuit, quand l'air est plus frais.",
         "en": "In summer, air your home at night, when the air is cooler.",
         "ar": "في الصيف، هوِّ المنزل في الليل، حين يكون الهواء أبرد.",
-        "tr": "Yazın geceleri, hava daha serinken havalandırın.",
-        "sq": "Në verë, ajrosni natën, kur ajri është më i freskët.",
-        "de": "Im Sommer nachts lüften, wenn die Luft kühler ist.",
-        "ro": "Vara, aerisiți noaptea, când aerul e mai răcoros."
+        "tr": "Yazın geceleri, hava daha serinken havalandırın."
       },
       "season": "summer"
     },
@@ -392,10 +299,7 @@
         "fr": "Regardez le thermomètre : 19 °C, c'est le repère.",
         "en": "Look at the thermometer: 19 °C is the right level.",
         "ar": "انظر إلى مقياس الحرارة: 19 درجة هي الحرارة المناسبة.",
-        "tr": "Termometreye bakın: 19 °C doğru ölçüdür.",
-        "sq": "Shikoni termometrin: 19 °C është masa e duhur.",
-        "de": "Aufs Thermometer schauen: 19 °C ist der Richtwert.",
-        "ro": "Uitați-vă la termometru: 19 °C este reperul."
+        "tr": "Termometreye bakın: 19 °C doğru ölçüdür."
       },
       "season": "winter",
       "equipment": "thermometre"
@@ -407,10 +311,7 @@
         "fr": "Douche : retournez le sablier. 5 minutes, c'est un repère.",
         "en": "Shower: turn the timer over. 5 minutes is a good guide.",
         "ar": "الدُّش: اقلب الساعة الرملية. 5 دقائق مدة مناسبة.",
-        "tr": "Duş: kum saatini çevirin. 5 dakika iyi bir ölçüdür.",
-        "sq": "Dush: ktheni orën e rërës. 5 minuta janë një masë e mirë.",
-        "de": "Duschen: Sanduhr umdrehen. 5 Minuten sind ein Richtwert.",
-        "ro": "Duș: întoarceți clepsidra. 5 minute sunt un reper."
+        "tr": "Duş: kum saatini çevirin. 5 dakika iyi bir ölçüdür."
       },
       "equipment": "sablier"
     }
