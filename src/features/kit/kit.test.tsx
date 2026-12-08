@@ -82,7 +82,7 @@ describe('accueil', () => {
 
   it("change la langue et passe l'arabe en droite à gauche", async () => {
     renderAt('/')
-    await act(async () => fireEvent.click(screen.getByRole('button', { name: /العربية/ })))
+    await act(async () => fireEvent.change(screen.getByRole('combobox'), { target: { value: 'ar' } }))
     expect(document.documentElement.dir).toBe('rtl')
     expect(storage.get('lang')).toBe('ar')
   })

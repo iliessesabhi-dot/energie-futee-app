@@ -12,25 +12,36 @@ const NOMS: Record<(typeof LANGS)[number], string> = {
   ro: 'Română',
 }
 
-test('la grille propose les 7 langues, chacune écrite dans sa langue', async ({ page }) => {
+test('la liste du bandeau propose les 7 langues, chacune écrite dans sa langue', async ({ page }) => {
   await page.goto('/')
   for (const lang of LANGS) {
-    const bouton = page.getByRole('button', { name: NOMS[lang] })
-    await expect(bouton).toBeVisible()
     // Le nom est balisé dans sa langue (bonne prononciation au lecteur d'écran)
-    await expect(bouton.locator(`[lang="${lang}"]`)).toHaveText(NOMS[lang])
+    await expect(page.locator(`header select option[value="${lang}"]`)).toHaveText(NOMS[lang])
+    await expect(page.locator(`header select option[value="${lang}"]`)).toHaveAttribute('lang', lang)
   }
+})
+
+test('le sélecteur est dans le bandeau de chaque écran, et le choix suit d’une page à l’autre', async ({ page }) => {
+  for (const url of ['/', '/kit', '/aide', '/ecogestes', '/q', '/qui-sommes-nous']) {
+    await page.goto(url)
+    await expect(page.locator('header select')).toBeVisible()
+  }
+  await page.goto('/aide')
+  await page.locator('header select').selectOption('de')
+  await page.goto('/kit')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de')
+  await expect(page.locator('header select')).toHaveValue('de')
 })
 
 for (const lang of LANGS) {
   test(`choisir ${NOMS[lang]} traduit l’écran et reste choisi après rechargement`, async ({ page }) => {
     await page.goto('/')
-    await page.getByRole('button', { name: NOMS[lang] }).click()
+    await page.locator('header select').selectOption(lang)
 
     const html = page.locator('html')
     await expect(html).toHaveAttribute('lang', lang)
     await expect(html).toHaveAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr')
-    await expect(page.getByRole('button', { name: NOMS[lang] })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('header select')).toHaveValue(lang)
     expect(await lireStockage(page, 'lang')).toBe(lang)
 
     await page.reload()
@@ -47,7 +58,7 @@ for (const lang of LANGS.filter((l: Lang) => l !== 'fr')) {
     test.fixme(EN_ATTENTE_DE_TRADUCTION.includes(lang), 'Traduction attendue du lot F')
     await page.goto('/')
     const titreFr = await page.getByRole('heading', { level: 2 }).first().textContent()
-    await page.getByRole('button', { name: NOMS[lang] }).click()
+    await page.locator('header select').selectOption(lang)
     await expect(page.getByRole('heading', { level: 2 }).first()).not.toHaveText(titreFr!)
   })
 }

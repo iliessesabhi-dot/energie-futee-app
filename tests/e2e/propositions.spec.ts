@@ -141,7 +141,7 @@ test.describe('langue du téléphone (proposition 12)', () => {
     test('le choix fait dans le sélecteur passe devant la langue du téléphone', async ({ page }) => {
       await page.goto('/')
       await expect(page.locator('html')).toHaveAttribute('lang', 'ar')
-      await page.getByRole('button', { name: 'Français' }).click()
+      await page.locator('header select').selectOption('fr')
       await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
       await page.reload()
       await expect(page.locator('html')).toHaveAttribute('lang', 'fr')

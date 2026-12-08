@@ -40,7 +40,7 @@ test.describe('sans réseau', () => {
 
   test('la langue choisie est gardée sans réseau', async ({ page, context }) => {
     await installerHorsConnexion(page)
-    await page.getByRole('button', { name: 'Türkçe' }).click()
+    await page.locator('header select').selectOption('tr')
     await context.setOffline(true)
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('lang', 'tr')
