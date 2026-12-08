@@ -32,7 +32,9 @@
     "listen": "Dëgjo",
     "stopListening": "Ndalo",
     "video": "Shiko videon",
-    "videoLabel": "Video e vendosjes, pa zë"
+    "videoLabel": "Video e vendosjes, pa zë",
+    "videoHow": "Si funksionon",
+    "videoHowLabel": "Video «si funksionon», pa zë"
   },
   "open": "Hap fletën",
   "settings": "Ndrysho gjuhën dhe banesën",

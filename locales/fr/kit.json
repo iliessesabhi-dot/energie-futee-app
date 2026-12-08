@@ -32,7 +32,9 @@
     "listen": "Écouter",
     "stopListening": "Arrêter",
     "video": "Voir la vidéo",
-    "videoLabel": "Vidéo de pose, sans son"
+    "videoLabel": "Vidéo de pose, sans son",
+    "videoHow": "Comment ça marche",
+    "videoHowLabel": "Vidéo « comment ça marche », sans son"
   },
   "open": "Ouvrir la fiche",
   "settings": "Changer la langue et le logement",

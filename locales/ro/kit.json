@@ -32,7 +32,9 @@
     "listen": "Ascultați",
     "stopListening": "Opriți",
     "video": "Vedeți videoclipul",
-    "videoLabel": "Videoclip de montaj, fără sunet"
+    "videoLabel": "Videoclip de montaj, fără sunet",
+    "videoHow": "Cum funcționează",
+    "videoHowLabel": "Videoclip „cum funcționează”, fără sunet"
   },
   "open": "Deschideți fișa",
   "settings": "Schimbați limba și locuința",

@@ -32,7 +32,9 @@
     "listen": "Listen",
     "stopListening": "Stop",
     "video": "Watch the video",
-    "videoLabel": "Installation video, no sound"
+    "videoLabel": "Installation video, no sound",
+    "videoHow": "How it works",
+    "videoHowLabel": "“How it works” video, no sound"
   },
   "open": "Open the sheet",
   "settings": "Change language and home",

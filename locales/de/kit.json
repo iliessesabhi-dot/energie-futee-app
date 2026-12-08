@@ -32,7 +32,9 @@
     "listen": "Anhören",
     "stopListening": "Stoppen",
     "video": "Video ansehen",
-    "videoLabel": "Video zum Anbringen, ohne Ton"
+    "videoLabel": "Video zum Anbringen, ohne Ton",
+    "videoHow": "So funktioniert es",
+    "videoHowLabel": "Video „So funktioniert es“, ohne Ton"
   },
   "open": "Anleitung öffnen",
   "settings": "Sprache und Wohnung ändern",
