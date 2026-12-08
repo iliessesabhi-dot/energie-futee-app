@@ -3,8 +3,7 @@
   "equipements": [
     {
       "id": "ampoule",
-      "order": 4,
-      "minutes": 5,
+      "order": 1,
       "title": {
         "fr": "Ampoule LED filament",
         "en": "LED filament bulb",
@@ -81,20 +80,19 @@
       },
       "image": "/img/ampoule.webp",
       "imageAlt": {
-        "fr": "Ampoule LED blanche",
-        "en": "White LED bulb",
-        "ar": "مصباح LED أبيض",
-        "tr": "Beyaz LED ampul",
-        "sq": "Llambë LED e bardhë",
-        "de": "Weiße LED-Glühbirne",
-        "ro": "Bec LED alb"
+        "fr": "Ampoule LED filament",
+        "en": "LED filament bulb",
+        "ar": "مصباح LED",
+        "tr": "LED flaman ampul",
+        "sq": "Llambë LED me filament",
+        "de": "LED-Filament-Glühbirne",
+        "ro": "Bec LED cu filament"
       },
       "faqNodeIds": ["ampoule.piece", "ampoule.culot", "ampoule.recyclage"]
     },
     {
       "id": "coupe-veille",
-      "order": 3,
-      "minutes": 5,
+      "order": 2,
       "title": {
         "fr": "Bloc 4 prises coupe-veille",
         "en": "4-socket power strip",
@@ -160,18 +158,6 @@
           }
         }
       ],
-      "extra": {
-        "level": "alert",
-        "text": {
-          "fr": "Votre box sert à une alarme, une téléassistance ou un téléphone fixe ? Branchez-la au mur, pas sur le bloc.",
-          "en": "Is your internet box used for an alarm, an emergency call service or a landline? Plug it into the wall socket, not into the strip.",
-          "ar": "هل يُستعمل جهاز الإنترنت لجهاز إنذار أو لجهاز الاستغاثة أو للهاتف الثابت؟ صِله بمقبس الحائط، لا بالمقبس المتعدد.",
-          "tr": "Modeminiz alarm, acil çağrı cihazı veya sabit telefon için mi kullanılıyor? Onu duvar prizine takın, çoklu prize değil.",
-          "sq": "Modemi juaj shërben për alarm, thirrje urgjente ose telefon fiks? Lidheni në prizën e murit, jo te zgjatuesi.",
-          "de": "Nutzen Sie den Router für Alarmanlage, Hausnotruf oder Festnetztelefon? Stecken Sie ihn in die Wandsteckdose, nicht in die Leiste.",
-          "ro": "Routerul este folosit pentru alarmă, teleasistență sau telefon fix? Conectați-l la priza din perete, nu la prelungitor."
-        }
-      },
       "gain": {
         "fr": "Les appareils éteints ne consomment plus rien la nuit.",
         "en": "Switched-off devices use nothing at night.",
@@ -183,20 +169,19 @@
       },
       "image": "/img/coupe-veille.webp",
       "imageAlt": {
-        "fr": "Prise coupe-veille blanche avec interrupteur rouge",
-        "en": "White standby-cut plug with a red switch",
-        "ar": "مقبس أبيض لقطع وضع الاستعداد مع مفتاح أحمر",
-        "tr": "Kırmızı anahtarlı beyaz bekleme kesici priz",
-        "sq": "Prizë e bardhë me çelës të kuq për të ndërprerë gatishmërinë",
-        "de": "Weißer Zwischenstecker mit rotem Schalter gegen Standby",
-        "ro": "Priză albă anti-standby cu întrerupător roșu"
+        "fr": "Bloc 4 prises coupe-veille",
+        "en": "4-socket power strip",
+        "ar": "مقبس متعدد بأربعة منافذ",
+        "tr": "4'lü anahtarlı priz",
+        "sq": "Zgjatues me 4 priza dhe çelës",
+        "de": "4-fach-Steckdosenleiste mit Schalter",
+        "ro": "Prelungitor cu 4 prize și întrerupător"
       },
       "faqNodeIds": ["coupe-veille.bouton", "coupe-veille.chauffage", "securite.brule"]
     },
     {
       "id": "robinet",
-      "order": 5,
-      "minutes": 5,
+      "order": 3,
       "title": {
         "fr": "Kit robinet",
         "en": "Tap kit",
@@ -272,7 +257,6 @@
         "ro": "Jetul rămâne plăcut, cu mai puțină apă."
       },
       "image": "/img/robinet.webp",
-      "video": "/video/robinet.mp4",
       "imageAlt": {
         "fr": "Kit robinet : aérateur et joints",
         "en": "Tap kit: aerator and seals",
@@ -286,19 +270,7 @@
     },
     {
       "id": "joint",
-      "order": 7,
-      "minutes": 20,
-      "tools": {
-        "fr": "Ciseaux et un chiffon",
-        "en": "Scissors and a cloth",
-        "ar": "مقص وقطعة قماش",
-        "tr": "Makas ve bir bez",
-        "sq": "Gërshërë dhe një leckë",
-        "de": "Schere und ein Tuch",
-        "ro": "Foarfecă și o cârpă"
-      },
-      "twoPeople": true,
-      "heating": true,
+      "order": 4,
       "title": {
         "fr": "Joint portes et fenêtres",
         "en": "Door and window seal",
@@ -374,7 +346,6 @@
         "ro": "Mai puțin aer rece, camera rămâne caldă."
       },
       "image": "/img/joint.webp",
-      "video": "/video/joint.mp4",
       "imageAlt": {
         "fr": "Rouleau de joint en mousse blanche",
         "en": "Roll of white foam seal",
@@ -388,19 +359,7 @@
     },
     {
       "id": "bas-de-porte",
-      "order": 6,
-      "minutes": 10,
-      "tools": {
-        "fr": "Ciseaux et alcool ménager",
-        "en": "Scissors and rubbing alcohol",
-        "ar": "مقص وكحول منزلي",
-        "tr": "Makas ve temizlik alkolü",
-        "sq": "Gërshërë dhe alkool shtëpiak",
-        "de": "Schere und Spiritus",
-        "ro": "Foarfecă și alcool"
-      },
-      "twoPeople": true,
-      "heating": true,
+      "order": 5,
       "title": {
         "fr": "Bas de porte adhésif",
         "en": "Door draught stopper",
@@ -446,11 +405,11 @@
         {
           "text": {
             "fr": "Nettoyez le bas de la porte à l'alcool ménager. Laissez sécher.",
-            "en": "Clean the bottom of the door with rubbing alcohol. Let it dry.",
+            "en": "Clean the bottom of the door with surgical spirit. Let it dry.",
             "ar": "نظّف أسفل الباب بالكحول المنزلي. اتركه يجف.",
             "tr": "Kapının altını temizlik alkolüyle silin. Kurumasını bekleyin.",
             "sq": "Pastroni fundin e derës me alkool shtëpiak. Lëreni të thahet.",
-            "de": "Unteren Türrand mit Spiritus reinigen. Trocknen lassen.",
+            "de": "Unteren Türrand mit Haushaltsalkohol reinigen. Trocknen lassen.",
             "ro": "Curățați partea de jos a ușii cu alcool. Lăsați să se usuce."
           }
         },
@@ -476,7 +435,6 @@
         "ro": "Nu mai intră curent rece pe sub ușă."
       },
       "image": "/img/bas-de-porte.webp",
-      "video": "/video/bas-de-porte.mp4",
       "imageAlt": {
         "fr": "Bas de porte adhésif en mousse",
         "en": "Adhesive foam door draught stopper",
@@ -490,9 +448,7 @@
     },
     {
       "id": "thermometre",
-      "order": 1,
-      "minutes": 1,
-      "heating": true,
+      "order": 6,
       "title": {
         "fr": "Thermomètre intérieur",
         "en": "Room thermometer",
@@ -558,19 +514,6 @@
           }
         }
       ],
-      "extra": {
-        "level": "info",
-        "text": {
-          "fr": "Moins de 18 °C dans la pièce de vie ? C'est trop froid pour la santé (repère OMS). Parlez-en à votre bailleur ou à votre conseiller.",
-          "en": "Below 18 °C in the living room? It is too cold for your health (WHO guideline). Talk to your landlord or your adviser about it.",
-          "ar": "أقل من 18 درجة في غرفة المعيشة؟ هذا البرد مضرّ بالصحة (حسب منظمة الصحة العالمية). تحدّث عن ذلك مع المؤجّر أو مع مستشارك.",
-          "tr": "Oturma odasında 18 °C'nin altında mı? Bu, sağlık için fazla soğuk (DSÖ'ye göre). Bunu ev sahibinizle veya danışmanınızla konuşun.",
-          "sq": "Nën 18 °C në dhomën e ndenjes? Është tepër ftohtë për shëndetin (sipas OBSH). Flisni për këtë me pronarin ose me këshilltarin tuaj.",
-          "de": "Unter 18 °C im Wohnzimmer? Das ist zu kalt für die Gesundheit (WHO-Richtwert). Sprechen Sie mit Ihrem Vermieter oder Ihrem Berater darüber.",
-          "ro": "Sub 18 °C în camera de zi? E prea frig pentru sănătate (reper OMS). Vorbiți despre asta cu proprietarul sau cu consilierul dumneavoastră."
-        },
-        "contact": true
-      },
       "gain": {
         "fr": "Un degré de moins, une facture plus légère.",
         "en": "One degree less, a lighter bill.",
@@ -579,15 +522,6 @@
         "sq": "Një gradë më pak, një faturë më e lehtë.",
         "de": "Ein Grad weniger, eine niedrigere Rechnung.",
         "ro": "Un grad mai puțin, o factură mai mică."
-      },
-      "gainCollective": {
-        "fr": "19 °C : le bon repère pour le confort et la santé.",
-        "en": "19 °C: the right level for comfort and health.",
-        "ar": "19 درجة: الحرارة المناسبة للراحة والصحة.",
-        "tr": "19 °C: konfor ve sağlık için doğru ölçü.",
-        "sq": "19 °C: masa e duhur për rehati dhe shëndet.",
-        "de": "19 °C: der richtige Wert für Komfort und Gesundheit.",
-        "ro": "19 °C: reperul potrivit pentru confort și sănătate."
       },
       "image": "/img/thermometre.webp",
       "imageAlt": {
@@ -603,8 +537,7 @@
     },
     {
       "id": "sablier",
-      "order": 2,
-      "minutes": 2,
+      "order": 7,
       "title": {
         "fr": "Sablier de douche",
         "en": "Shower timer",
