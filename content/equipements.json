@@ -81,13 +81,13 @@
       },
       "image": "/img/ampoule.webp",
       "imageAlt": {
-        "fr": "Ampoule LED filament",
-        "en": "LED filament bulb",
-        "ar": "مصباح LED",
-        "tr": "LED flaman ampul",
-        "sq": "Llambë LED me filament",
-        "de": "LED-Filament-Glühbirne",
-        "ro": "Bec LED cu filament"
+        "fr": "Ampoule LED blanche",
+        "en": "White LED bulb",
+        "ar": "مصباح LED أبيض",
+        "tr": "Beyaz LED ampul",
+        "sq": "Llambë LED e bardhë",
+        "de": "Weiße LED-Glühbirne",
+        "ro": "Bec LED alb"
       },
       "faqNodeIds": ["ampoule.piece", "ampoule.culot", "ampoule.recyclage"]
     },
@@ -183,13 +183,13 @@
       },
       "image": "/img/coupe-veille.webp",
       "imageAlt": {
-        "fr": "Bloc 4 prises coupe-veille",
-        "en": "4-socket power strip",
-        "ar": "مقبس متعدد بأربعة منافذ",
-        "tr": "4'lü anahtarlı priz",
-        "sq": "Zgjatues me 4 priza dhe çelës",
-        "de": "4-fach-Steckdosenleiste mit Schalter",
-        "ro": "Prelungitor cu 4 prize și întrerupător"
+        "fr": "Prise coupe-veille blanche avec interrupteur rouge",
+        "en": "White standby-cut plug with a red switch",
+        "ar": "مقبس أبيض لقطع وضع الاستعداد مع مفتاح أحمر",
+        "tr": "Kırmızı anahtarlı beyaz bekleme kesici priz",
+        "sq": "Prizë e bardhë me çelës të kuq për të ndërprerë gatishmërinë",
+        "de": "Weißer Zwischenstecker mit rotem Schalter gegen Standby",
+        "ro": "Priză albă anti-standby cu întrerupător roșu"
       },
       "faqNodeIds": ["coupe-veille.bouton", "coupe-veille.chauffage", "securite.brule"]
     },
