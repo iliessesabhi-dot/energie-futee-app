@@ -4,7 +4,9 @@ import type { FaqCount } from '../lib/useDashboard'
 import { TYPE_LABELS } from '../lib/labels'
 import { heatingBars, housingBars, langBars, questionBlocks, type QuestionMeta } from '../lib/stats'
 import type { PartnerStats } from '../../../../types/domain'
+import { hasImpact, impactData } from '../lib/impact'
 import { BarList, Panel, Tile } from './Bars'
+import { ImpactView } from './ImpactView'
 
 /** Chiffres agrégés : utilisé par le tableau de bord et par le bilan PDF. */
 export function StatsView({ stats, metas }: { stats: PartnerStats; metas: QuestionMeta[] }) {
@@ -21,6 +23,7 @@ export function StatsView({ stats, metas }: { stats: PartnerStats; metas: Questi
   }
 
   const blocks = questionBlocks(stats, metas)
+  const impact = impactData(stats, metas)
   const housing = housingBars(stats)
   const heating = heatingBars(stats)
   const langs = langBars(stats)
@@ -46,6 +49,8 @@ export function StatsView({ stats, metas }: { stats: PartnerStats; metas: Questi
           <BarList bars={langs} label="Réponses par langue" />
         </Panel>
       </div>
+
+      {hasImpact(impact) && <ImpactView data={impact} />}
 
       <h2 className="text-xl font-bold text-bleu">Réponses par question</h2>
       <div className="grid gap-4 md:grid-cols-2 print:grid-cols-2">
