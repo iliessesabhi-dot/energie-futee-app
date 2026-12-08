@@ -127,13 +127,18 @@ describe('export Excel', () => {
       questionnaires: [],
       faq: [],
     }
-    expect(buildExportSheets(base).map((s) => s.name)).toEqual(['Synthèse', 'Réponses', 'Dépannage'])
+    expect(buildExportSheets(base).map((s) => s.name)).toEqual([
+      'Synthèse',
+      'Réponses',
+      'Dépannage',
+      'Bilan 16 colonnes',
+    ])
     const journey = journeyStats([
       { event: 'qr_kit', equipment: null, happened_on: '2026-12-07' },
       { event: 'installed', equipment: 'joint', happened_on: '2026-12-08' },
     ])
     const sheets = buildExportSheets({ ...base, journey })
-    expect(sheets.map((s) => s.name)).toEqual(['Synthèse', 'Réponses', 'Dépannage', 'Parcours'])
+    expect(sheets.map((s) => s.name)).toEqual(['Synthèse', 'Réponses', 'Dépannage', 'Parcours', 'Bilan 16 colonnes'])
     const rows = sheets[3].rows
     expect(rows).toContainEqual(['QR du kit scannés', 1])
     expect(rows).toContainEqual(['Joint portes et fenêtres', 0, 1, 0])

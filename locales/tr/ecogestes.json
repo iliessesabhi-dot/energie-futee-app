@@ -11,7 +11,9 @@
     "title": "En çok tüketenler"
   },
   "tips": {
-    "title": "İyi alışkanlıklar"
+    "title": "İyi alışkanlıklar",
+    "doIt": "Bunu yapıyorum",
+    "adopted": "Alışkanlık edinildi"
   },
   "aids": {
     "title": "Yardım mı lazım?",

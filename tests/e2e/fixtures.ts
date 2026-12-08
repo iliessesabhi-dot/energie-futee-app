@@ -12,6 +12,15 @@ export interface AppelSupabase {
 type Reponse = { status?: number; body?: unknown }
 type Gestionnaire = (corps: unknown) => Reponse
 
+/** Appel REST sur une table (rest/v1/<table>), pour le back-office connecté. */
+export interface AppelTable {
+  methode: string
+  /** Chaîne de requête PostgREST (« select=…&id=eq.… ») */
+  requete: string
+  corps: unknown
+}
+type GestionnaireTable = (appel: AppelTable) => Reponse
+
 /** Questionnaire publié factice : une question de chaque type. */
 export const QUESTIONNAIRE = {
   id: '11111111-1111-4111-8111-111111111111',
@@ -85,6 +94,14 @@ const PAR_DEFAUT: Record<string, Gestionnaire> = {
 export class FausseBase {
   readonly appels: AppelSupabase[] = []
   private gestionnaires: Record<string, Gestionnaire> = { ...PAR_DEFAUT }
+  private tables: Record<string, GestionnaireTable> = {}
+  /** Écritures reçues par les tables (POST, PATCH, DELETE), pour vérifier ce que l'app envoie. */
+  readonly ecritures: { table: string; methode: string; requete: string; corps: unknown }[] = []
+
+  /** Répond aux lectures d'une table. Sans réponse prévue, une table est vide. */
+  table(nom: string, gestionnaire: GestionnaireTable) {
+    this.tables[nom] = gestionnaire
+  }
 
   /** Remplace la réponse d'une RPC pour ce test. */
   reponse(nom: string, gestionnaire: Gestionnaire) {
@@ -95,11 +112,23 @@ export class FausseBase {
     return this.appels.filter((a) => a.nom === nom)
   }
 
-  traiter(chemin: string, corps: unknown): Reponse {
+  traiter(chemin: string, corps: unknown, methode = 'POST', requete = '', accept = ''): Reponse {
     const rpc = chemin.match(/\/rest\/v1\/rpc\/([a-z_]+)/)?.[1]
     const nom = rpc ?? chemin
     this.appels.push({ nom, corps })
     if (rpc && this.gestionnaires[rpc]) return this.gestionnaires[rpc](corps)
+    const table = chemin.match(/\/rest\/v1\/([a-z_]+)$/)?.[1]
+    if (table) {
+      if (methode !== 'GET') this.ecritures.push({ table, methode, requete, corps })
+      if (methode === 'OPTIONS') return { status: 204 }
+      const rep = this.tables[table]?.({ methode, requete, corps }) ?? { body: methode === 'GET' ? [] : undefined }
+      const liste = Array.isArray(rep.body)
+      // .single() demande un objet, pas une liste
+      if (liste && accept.includes('vnd.pgrst.object')) {
+        return (rep.body as unknown[]).length ? { ...rep, body: (rep.body as unknown[])[0] } : { status: 406, body: {} }
+      }
+      return rep
+    }
     // Session admin : personne n'est connecté
     if (chemin.startsWith('/auth/v1/token')) return { status: 400, body: { message: 'Invalid login credentials' } }
     if (chemin.startsWith('/auth/v1/')) return { status: 401, body: { message: 'not signed in' } }
@@ -120,11 +149,22 @@ export const test = base.extend<{ base: FausseBase }>({
         } catch {
           corps = req.postData()
         }
-        const { status = 200, body } = fausse.traiter(new URL(req.url()).pathname, corps)
+        const url = new URL(req.url())
+        const { status = 200, body } = fausse.traiter(
+          url.pathname,
+          corps,
+          req.method(),
+          url.search.slice(1),
+          req.headers()['accept'] ?? '',
+        )
         await route.fulfill({
           status,
           contentType: 'application/json',
-          headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' },
+          headers: {
+            'access-control-allow-origin': '*',
+            'access-control-allow-headers': '*',
+            'access-control-allow-methods': '*',
+          },
           body: body === undefined ? '' : JSON.stringify(body),
         })
       })

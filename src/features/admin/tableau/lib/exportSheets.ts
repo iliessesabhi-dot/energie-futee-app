@@ -12,6 +12,7 @@ import {
   type JourneyStats,
   type QuestionMeta,
 } from './stats'
+import { buildCdcSheet } from './colonnesCdc'
 import type { Cell, Sheet } from './xlsx'
 
 export interface ResponseRow {
@@ -38,7 +39,7 @@ export interface ExportInput {
   questions: QuestionMeta[]
   responses: ResponseRow[]
   answers: AnswerRow[]
-  partners: { id: string; name: string }[]
+  partners: { id: string; name: string; code?: string }[]
   questionnaires: { id: string; title: string }[]
   /** Compteurs de parcours (association) ; sans événement, pas de feuille « Parcours » */
   journey?: JourneyStats | null
@@ -155,5 +156,13 @@ export function buildExportSheets(input: ExportInput): Sheet[] {
     ]
     sheets.push({ name: 'Parcours', rows, widths: [48, 18, 18, 18] })
   }
+  // ---------------------------------------------------------------- Payload du cahier des charges V3 (16 colonnes)
+  const cdc = buildCdcSheet({
+    responses: input.responses,
+    answers: input.answers,
+    questions: input.questions,
+    partners: input.partners,
+  })
+  if (cdc) sheets.push(cdc)
   return sheets
 }
