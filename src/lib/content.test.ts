@@ -38,6 +38,7 @@ describe('equipements.json', () => {
     if (e.gainCollective) expect(e.heating).toBe(true)
     // Vidéos servies depuis public/video/, hors du cache hors connexion (proposition 12)
     if (e.video) expect(e.video).toMatch(/^\/video\/[a-z0-9-]+\.(mp4|webm)$/)
+    if (e.videoHow) expect(e.videoHow).toMatch(/^\/video\/[a-z0-9-]+\.(mp4|webm)$/)
   })
   it('consignes clés : box internet sur le bloc, seuil « trop froid » sur le thermomètre', () => {
     const bloc = equipements.find((e) => e.id === 'coupe-veille')

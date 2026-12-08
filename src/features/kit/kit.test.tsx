@@ -313,6 +313,21 @@ describe('fiche : contenus du lot A', () => {
     }
   })
 
+  it('la vidéo « comment ça marche » a son propre bouton', () => {
+    const e = getEquipment('ampoule')!
+    e.videoHow = '/video/ampoule-explication.mp4'
+    try {
+      const { container } = renderAt('/kit/ampoule')
+      expect(screen.queryByRole('button', { name: 'Voir la vidéo' })).toBeNull()
+      fireEvent.click(screen.getByRole('button', { name: 'Comment ça marche' }))
+      const video = container.querySelector('video')!
+      expect(video.getAttribute('src')).toBe('/video/ampoule-explication.mp4')
+      expect(video.getAttribute('aria-label')).toBe('Vidéo « comment ça marche », sans son')
+    } finally {
+      delete e.videoHow
+    }
+  })
+
   it('pas de bouton vidéo quand aucune vidéo n’existe', () => {
     renderAt('/kit/ampoule')
     expect(screen.queryByRole('button', { name: 'Voir la vidéo' })).toBeNull()

@@ -34,14 +34,14 @@ function Photo({ equipment, lang }: { equipment: Equipment; lang: Lang }) {
   )
 }
 
-/** Vidéo de pose : rien n'est chargé avant le clic. */
-function Video({ src }: { src: string }) {
+/** Vidéo de pose ou « comment ça marche » : rien n'est chargé avant le clic. */
+function Video({ src, how = false }: { src: string; how?: boolean }) {
   const { t } = useTranslation('kit')
   const [shown, setShown] = useState(false)
   if (!shown)
     return (
       <Button block variant="secondary" onClick={() => setShown(true)}>
-        {t('sheet.video')}
+        {t(how ? 'sheet.videoHow' : 'sheet.video')}
       </Button>
     )
   return (
@@ -53,7 +53,7 @@ function Video({ src }: { src: string }) {
       autoPlay
       controls
       preload="none"
-      aria-label={t('sheet.videoLabel')}
+      aria-label={t(how ? 'sheet.videoHowLabel' : 'sheet.videoLabel')}
       className="w-full rounded-lg"
     />
   )
@@ -134,6 +134,7 @@ export default function Fiche() {
             {equipment.twoPeople && <TwoPeopleBadge className="ms-2" />}
           </p>
           {equipment.video && <Video key={equipment.id} src={equipment.video} />}
+          {equipment.videoHow && <Video key={`${equipment.id}-how`} src={equipment.videoHow} how />}
 
           <Notice
             level={equipment.notice.level}

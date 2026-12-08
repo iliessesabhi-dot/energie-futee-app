@@ -273,6 +273,7 @@
       },
       "image": "/img/robinet.webp",
       "video": "/video/robinet.mp4",
+      "videoHow": "/video/mousseur-explication.mp4",
       "imageAlt": {
         "fr": "Kit robinet : aérateur et joints",
         "en": "Tap kit: aerator and seals",

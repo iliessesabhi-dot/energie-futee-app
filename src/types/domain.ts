@@ -75,6 +75,8 @@ export interface Equipment {
    * jamais mise en cache hors connexion. Absente tant que la vidéo n'est pas tournée.
    */
   video?: string
+  /** Vidéo « comment ça marche » (sans texte ni son), à côté de la vidéo de pose. */
+  videoHow?: string
   /** Chemin sous public/, ex. /img/ampoule.webp (remplacé par la photo EQWERGY en janvier) */
   image: string
   imageAlt: I18nText

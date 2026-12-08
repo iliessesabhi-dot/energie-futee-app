@@ -32,7 +32,9 @@
     "listen": "Dinle",
     "stopListening": "Durdur",
     "video": "Videoyu izle",
-    "videoLabel": "Takma videosu, sessiz"
+    "videoLabel": "Takma videosu, sessiz",
+    "videoHow": "Nasıl çalışır",
+    "videoHowLabel": "“Nasıl çalışır” videosu, sessiz"
   },
   "open": "Kartı aç",
   "settings": "Dili ve konutu değiştir",
