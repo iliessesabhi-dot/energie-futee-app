@@ -15,11 +15,11 @@ import { EffortLine, TwoPeopleBadge } from './components/EquipmentMeta'
 import { useKitProgress } from './progress'
 import { speechText, useSpeech } from './speech'
 
-/** Photo de l'équipement ; tant qu'elle manque (photos EQWERGY attendues), le pictogramme la remplace. */
+/** Photo EQWERGY de l'équipement (fond blanc) ; si elle ne charge pas, le pictogramme la remplace. */
 function Photo({ equipment, lang }: { equipment: Equipment; lang: Lang }) {
   const [failed, setFailed] = useState(false)
   return (
-    <div className="grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-lg bg-creme text-bleu">
+    <div className="grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-lg border border-ligne bg-blanc text-bleu">
       {failed ? (
         <EquipmentIcon id={equipment.id} className="size-24" />
       ) : (
