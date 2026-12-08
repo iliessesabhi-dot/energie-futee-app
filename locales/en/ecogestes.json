@@ -11,7 +11,9 @@
     "title": "What uses the most"
   },
   "tips": {
-    "title": "Good habits"
+    "title": "Good habits",
+    "doIt": "I do this",
+    "adopted": "Habit adopted"
   },
   "aids": {
     "title": "Need help?",

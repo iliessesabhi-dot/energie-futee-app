@@ -1,6 +1,8 @@
 // Parcours complets du bénéficiaire et du back-office.
 // La base Supabase est simulée (voir fixtures.ts) : aucun test n'écrit dans la base de production.
+import { readFileSync } from 'node:fs'
 import type { Page } from '@playwright/test'
+import { connecter, ID_MULHOUSE, QUESTIONS_V3 } from './connecte'
 import { avecLangue, lireStockage, PREFIX } from './outils'
 import { expect, QUESTIONNAIRE, test } from './fixtures'
 
@@ -139,6 +141,19 @@ test.describe('aide et écogestes (lot B)', () => {
     await expect(page.locator('#aides')).toBeAttached()
     await sansErreurDeContenu(page)
   })
+
+  test('écogestes : « Je le fais » donne un badge « Geste adopté », gardé après rechargement', async ({ page }) => {
+    await page.goto('/ecogestes')
+    const cases = page.getByRole('button', { name: /Je le fais/ })
+    await expect(page.getByText('Geste adopté')).toHaveCount(0)
+    await cases.first().click()
+    await expect(page.getByText('Geste adopté')).toHaveCount(1)
+    await page.reload()
+    await expect(cases.first()).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByText('Geste adopté')).toHaveCount(1)
+    await cases.first().click()
+    await expect(page.getByText('Geste adopté')).toHaveCount(0)
+  })
 })
 
 test.describe('questionnaire (lot C)', () => {
@@ -256,10 +271,137 @@ test.describe('back-office (lots D et E)', () => {
     expect(scripts.filter((s) => /tableau|editeur|xlsx|jspdf/i.test(s))).toEqual([])
   })
 
-  // Comptes connectés : en attente du SMTP Brevo et d'un compte de test
-  test.fixme('partenaire : chiffres de sa structure seulement, rien sous 5 réponses', async () => {})
-  test.fixme('association : export Excel téléchargé', async () => {})
-  test.fixme('éditeur : modifier, ajouter, désactiver une question, puis publier', async () => {})
+  test('partenaire : chiffres de sa structure seulement, rien sous 5 réponses', async ({ page, base }) => {
+    await connecter(page, base, { role: 'partner', partner_id: ID_MULHOUSE })
+    let total = 3
+    base.reponse('partner_stats', () => ({
+      body:
+        total >= 5
+          ? { total, below_threshold: false, threshold: 5, by_housing: { t2_t3: total }, questions: [] }
+          : { total: 0, below_threshold: true, threshold: 5 },
+    }))
+    await page.goto('/admin')
+    await expect(page.getByRole('heading', { name: 'Tableau de bord' })).toBeVisible()
+    await expect(page.getByText('CCAS de Mulhouse').first()).toBeVisible()
+    // Sous le seuil : aucun chiffre, aucun bilan
+    await expect(page.getByRole('link', { name: 'Bilan PDF' })).toHaveCount(0)
+    // Un compte partenaire n'a ni export Excel ni remarques libres
+    await expect(page.getByRole('button', { name: 'Export Excel' })).toHaveCount(0)
+    // Les chiffres sont demandés pour sa structure, quel que soit le filtre de l'URL
+    total = 7
+    await page.goto('/admin?partenaire=autre')
+    await expect(page.getByRole('link', { name: 'Bilan PDF' })).toBeVisible()
+    const appels = base.appelsDe('partner_stats').map((a) => (a.corps as { p_partner_id: string }).p_partner_id)
+    expect(appels.every((id) => id === ID_MULHOUSE)).toBe(true)
+    // Aucune lecture de réponses détaillées
+    expect(base.ecritures).toEqual([])
+  })
+
+  test('association : export Excel téléchargé, avec les 16 colonnes du cahier des charges', async ({ page, base }) => {
+    await connecter(page, base, { role: 'association', partner_id: null })
+    base.reponse('partner_stats', () => ({
+      body: { total: 6, below_threshold: false, threshold: 5, by_housing: { t2_t3: 6 }, questions: [] },
+    }))
+    base.table('questions', () => ({ body: QUESTIONS_V3 }))
+    base.table('questionnaires', () => ({ body: [{ id: 'qn1', title: 'Bilan à 3 mois' }] }))
+    base.table('responses', () => ({
+      body: [
+        {
+          id: 'r1',
+          questionnaire_id: 'qn1',
+          partner_id: ID_MULHOUSE,
+          lang: 'fr',
+          housing: 't2_t3',
+          heating: 'electric',
+          submitted_on: '2026-12-10',
+        },
+      ],
+    }))
+    base.table('answers', () => ({
+      body: [
+        { response_id: 'r1', question_id: QUESTIONS_V3[0].id, value: ['ampoule', 'joint'] },
+        { response_id: 'r1', question_id: QUESTIONS_V3[1].id, value: 'oui' },
+      ],
+    }))
+    await page.goto('/admin')
+    const bouton = page.getByRole('button', { name: 'Export Excel' })
+    await expect(bouton).toBeEnabled()
+    const [telechargement] = await Promise.all([page.waitForEvent('download'), bouton.click()])
+    expect(telechargement.suggestedFilename()).toMatch(/^energie-futee-reponses-\d{4}-\d{2}-\d{2}\.xlsx$/)
+    const chemin = await telechargement.path()
+    const contenu = readFileSync(chemin).toString('utf8')
+    // Le classeur est un zip « stocké » : les noms de feuilles et de colonnes se lisent tels quels
+    expect(contenu).toContain('Bilan 16 colonnes')
+    for (const colonne of ['Timestamp', 'ID_Structure', 'Taux_Pose', 'Score_NPS', 'Commentaire_Libre']) {
+      expect(contenu, colonne).toContain(colonne)
+    }
+    expect(contenu).toContain('2/7')
+    expect(contenu).toContain('Ampoule LED ; Joint')
+  })
+
+  test('éditeur : modifier, ajouter, désactiver une question, puis publier', async ({ page, base }) => {
+    await connecter(page, base, { role: 'association', partner_id: null })
+    const questionnaire = {
+      id: 'qn1',
+      partner_id: null,
+      title: 'Bilan à 3 mois',
+      status: 'draft',
+      opens_on: null,
+      closes_on: null,
+      updated_at: '2026-12-08T10:00:00Z',
+    }
+    base.table('questionnaires', () => ({ body: [questionnaire] }))
+    base.table('questions', () => ({
+      body: [
+        {
+          ...QUESTIONS_V3[1],
+          questionnaire_id: 'qn1',
+          help: null,
+          required: true,
+          max_length: 280,
+          replaces_question_id: null,
+          created_at: '2026-12-08T10:00:00Z',
+        },
+      ],
+    }))
+    await page.goto('/admin/questionnaires/qn1')
+    await expect(page.getByRole('heading', { name: 'Bilan à 3 mois' }).first()).toBeVisible()
+
+    // Modifier
+    await page.getByRole('button', { name: 'Modifier', exact: true }).click()
+    await page.getByLabel('Question (français, obligatoire)').fill('Conseilleriez-vous ce kit à un voisin ?')
+    await page.getByRole('button', { name: 'Enregistrer' }).click()
+    await expect(page.getByText('Enregistré', { exact: false }).or(page.getByRole('status')).first()).toBeVisible()
+    const modif = base.ecritures.find((e) => e.table === 'questions' && e.methode === 'PATCH')
+    expect((modif?.corps as { label: { fr: string } }).label.fr).toBe('Conseilleriez-vous ce kit à un voisin ?')
+
+    // Ajouter
+    await page.getByRole('button', { name: '+ Ajouter une question' }).click()
+    await page.getByLabel('Question (français, obligatoire)').fill('Une idée pour le kit ?')
+    await page.getByLabel('Type de question').selectOption('text')
+    await page.getByRole('button', { name: 'Enregistrer' }).click()
+    await expect.poll(() => base.ecritures.some((e) => e.table === 'questions' && e.methode === 'POST')).toBe(true)
+    const ajout = base.ecritures.find((e) => e.table === 'questions' && e.methode === 'POST')
+    expect((ajout?.corps as { type: string }).type).toBe('text')
+
+    // Désactiver
+    await page.getByRole('button', { name: 'Désactiver' }).click()
+    await expect
+      .poll(() =>
+        base.ecritures.some((e) => e.methode === 'PATCH' && (e.corps as { active?: boolean }).active === false),
+      )
+      .toBe(true)
+
+    // Publier
+    await page.getByRole('button', { name: 'Publier' }).click()
+    await expect
+      .poll(() =>
+        base.ecritures.some(
+          (e) => e.table === 'questionnaires' && (e.corps as { status?: string }).status === 'published',
+        ),
+      )
+      .toBe(true)
+  })
 })
 
 async function sansErreurDeContenu(page: Page) {

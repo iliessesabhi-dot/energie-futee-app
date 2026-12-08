@@ -17,6 +17,8 @@ export interface StorageSchema {
   heating: string
   /** Nom et contact publics du partenaire du QR, gardés pour le hors connexion, JSON de { code, info: PartnerPublic } */
   partnerInfo: string
+  /** Écogestes cochés « Je le fais » (écran Écogestes), JSON string[] */
+  ecoAdopted: string
 }
 
 const PREFIX = 'ef:'

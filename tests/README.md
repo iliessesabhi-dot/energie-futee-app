@@ -42,5 +42,6 @@ Les tests importent `test` et `expect` depuis `./fixtures`. La fixture `base` en
 
 ## Quand un lot est fusionné
 
-Restent en `test.fixme` les écrans du back-office connecté (tableau partenaire, export Excel, éditeur) :
-ils attendent le SMTP Brevo et un compte de test.
+Le back-office connecté est testé sans e-mail Supabase : `e2e/connecte.ts` pose une session déjà ouverte
+(la connexion est un mot de passe) et la fixture `base` répond aux tables (`base.table('questions', …)`) ;
+les écritures de l'app sont lues dans `base.ecritures`. Plus aucun `test.fixme` dans `parcours.spec.ts`.

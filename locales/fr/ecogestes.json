@@ -11,7 +11,9 @@
     "title": "Ce qui consomme le plus"
   },
   "tips": {
-    "title": "Les bons gestes"
+    "title": "Les bons gestes",
+    "doIt": "Je le fais",
+    "adopted": "Geste adopté"
   },
   "aids": {
     "title": "Besoin d'aide ?",

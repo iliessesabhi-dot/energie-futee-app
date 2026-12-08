@@ -10,6 +10,7 @@ import { Card, Header, Screen, TabBar } from '../../ui'
 import { useKitProgress } from '../kit/progress'
 import { EnergyLabel } from './components/EnergyLabel'
 import { Icon } from './components/Icon'
+import { useAdoptedTips } from './lib/adopted'
 import { pickWeeklyTip } from './lib/weeklyTip'
 
 export function Ecogestes() {
@@ -17,6 +18,7 @@ export function Ecogestes() {
   const lang = i18n.language as Lang
   const { hash } = useLocation()
   const { installed } = useKitProgress()
+  const { isAdopted, toggle } = useAdoptedTips()
   const [today] = useState(() => new Date())
   const weekly = ecogestes.tips.length
     ? pickWeeklyTip(ecogestes.tips, { date: today, installed, heating: readHeating() })
@@ -80,9 +82,25 @@ export function Ecogestes() {
             {ecogestes.tips.map((tip) => (
               <li key={tip.id} className="flex items-start gap-3 py-3">
                 <Icon name={tip.icon} className="size-6 text-bleu" />
-                <div>
+                <div className="min-w-0 flex-1">
                   <p>{tr(tip.text, lang)}</p>
                   {tip.gain && <p className="text-sm font-semibold text-ok">{tr(tip.gain, lang)}</p>}
+                  <div className="mt-1 flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      aria-pressed={isAdopted(tip.id)}
+                      onClick={() => toggle(tip.id)}
+                      className="inline-flex min-h-touch min-w-touch items-center gap-2 rounded-md border border-bleu px-4 font-semibold text-bleu aria-pressed:bg-bleu aria-pressed:text-blanc"
+                    >
+                      {t('tips.doIt')}
+                      <span className="sr-only">: {tr(tip.text, lang)}</span>
+                    </button>
+                    {isAdopted(tip.id) && (
+                      <span className="rounded-pill border border-ok px-3 py-1 font-semibold text-ok">
+                        ✓ {t('tips.adopted')}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </li>
             ))}

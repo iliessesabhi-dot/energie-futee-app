@@ -4,6 +4,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import i18n from '../../lib/i18n'
 import AideRoutes from '.'
+import { resetAdoptedCacheForTests } from './lib/adopted'
 import { resetFaqViewsForTests } from './lib/faqViews'
 import { faq, getFaqNode } from '../../lib/content'
 import type { FaqAnswerNode, FaqQuestionNode } from '../../types/domain'
@@ -146,5 +147,22 @@ describe('Écogestes', () => {
       expect(a.getAttribute('href')).toMatch(/^https:\/\//)
       expect(a.getAttribute('rel')).toContain('noopener')
     }
+  })
+})
+
+describe('Écogestes : gestes adoptés', () => {
+  it('une case « Je le fais » donne un badge, gardé sur le téléphone', () => {
+    storage.remove('ecoAdopted')
+    resetAdoptedCacheForTests()
+    renderAt('/ecogestes')
+    const boxes = screen.getAllByRole('button', { name: /Je le fais/ })
+    expect(screen.queryByText(/Geste adopté/)).toBeNull()
+    fireEvent.click(boxes[0])
+    expect(screen.getAllByText(/Geste adopté/)).toHaveLength(1)
+    expect(storage.getJson<string[]>('ecoAdopted', [])).toHaveLength(1)
+    fireEvent.click(boxes[0])
+    expect(screen.queryByText(/Geste adopté/)).toBeNull()
+    storage.remove('ecoAdopted')
+    resetAdoptedCacheForTests()
   })
 })
