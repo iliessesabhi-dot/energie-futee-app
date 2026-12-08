@@ -9,9 +9,9 @@ test.describe('kit (lot A)', () => {
     await page.goto('/b/mulhouse')
     await expect(page).toHaveURL(/\/$/)
 
-    await page.getByRole('button', { name: 'English' }).click()
+    await page.locator('header select').selectOption('en')
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-    await page.getByRole('button', { name: 'Français' }).click()
+    await page.locator('header select').selectOption('fr')
 
     await page.getByRole('button', { name: /T2 \/ T3/ }).click()
     expect(await lireStockage(page, 'housing')).toBe('t2_t3')

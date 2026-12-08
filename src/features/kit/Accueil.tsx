@@ -7,7 +7,7 @@ import { usePartnerPublic } from '../../lib/partner'
 import { storage } from '../../lib/storage'
 import { ROUTES } from '../../routes'
 import { HEATING_TYPES, HOUSING_SIZES, type HeatingType, type HousingSize } from '../../types/domain'
-import { Button, Header, LanguagePicker, Notice, Screen } from '../../ui'
+import { Button, Header, Notice, Screen } from '../../ui'
 import { UiIcon } from './components/icons'
 import { readHousing, resetKit, useKitProgress } from './progress'
 
@@ -58,8 +58,6 @@ export default function Accueil() {
               {t('partner', { partner })}
             </p>
           )}
-
-          <LanguagePicker />
         </div>
 
         <div className="space-y-4">
