@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vidéos de pose — Énergie Futée</title>
+    <style>
+      @font-face {
+        font-family: 'Fira Sans';
+        font-weight: 600;
+        src: url(assets/fira-sans-latin-600-normal.woff2) format('woff2');
+      }
+      html,
+      body {
+        margin: 0;
+        background: #e9e1d4;
+        font-family: 'Fira Sans', system-ui, sans-serif;
+        color: #123c5a;
+      }
+      .wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+      }
+      #stage {
+        width: 540px;
+        height: 540px;
+        max-width: 100%;
+        aspect-ratio: 1;
+        background: #f6f1ea;
+        overflow: hidden;
+      }
+      #stage svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .controls button {
+        font:
+          600 15px 'Fira Sans',
+          system-ui;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 2px solid #123c5a;
+        background: #fff;
+        color: #123c5a;
+        cursor: pointer;
+      }
+      .controls button[aria-pressed='true'] {
+        background: #123c5a;
+        color: #fff;
+      }
+      body.render {
+        background: #f6f1ea;
+      }
+      body.render .wrap {
+        padding: 0;
+      }
+      body.render .controls {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div id="stage"></div>
+      <div class="controls">
+        <button data-s="robinet">Kit robinet</button>
+        <button data-s="joint">Joint de fenêtre</button>
+        <button data-s="bas-de-porte">Bas de porte</button>
+      </div>
+    </div>
+    <script>
+      ;(() => {
+        const C = {
+          navy: '#123c5a',
+          navy2: '#1d5279',
+          orange: '#e2621b',
+          orangeD: '#c2520f',
+          orangeL: '#f2a060',
+          sky: '#cfe0ee',
+          cream: '#f6f1ea',
+          grey: '#4a5864',
+          good: '#2f9a5a',
+        }
+        const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v))
+        const lerp = (a, b, p) => a + (b - a) * p
+        const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2)
+        const eo = (p) => 1 - Math.pow(1 - p, 3)
+        const seg = (t, a, b) => ease(clamp((t - a) / (b - a)))
+        const lin = (t, a, b) => clamp((t - a) / (b - a))
+        const back = (p) => {
+          const c = 1.70158,
+            c3 = c + 1
+          return 1 + c3 * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2)
+        }
+        const f = (n) => Math.round(n * 100) / 100
+        function track(t, keys) {
+          if (t <= keys[0][0]) return keys[0].slice(1)
+          for (let i = 1; i < keys.length; i++) {
+            const a = keys[i - 1],
+              b = keys[i]
+            if (t <= b[0]) {
+              const p = ease((t - a[0]) / (b[0] - a[0]))
+              return a.slice(1).map((v, j) => lerp(v, b[j + 1], p))
+            }
+          }
+          return keys[keys.length - 1].slice(1)
+        }
+        // petit bruit déterministe
+        const rnd = (i) => {
+          const x = Math.sin(i * 127.1 + 311.7) * 43758.5453
+          return x - Math.floor(x)
+        }
+
+        /* Peaux variées d'une vidéo à l'autre (charte : personnes variées). */
+        const SKINS = {
+          medium: ['#c68a5f', '#dca47b', '#a66d45', '#f0c7a8'],
+          light: ['#e9b995', '#f6d2b5', '#c99372', '#fde6d4'],
+          deep: ['#8a5a3c', '#a7714f', '#6a4129', '#c58e6c'],
+        }
+
+        const DEFS = `<defs>
+ <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b8790"/><stop offset=".22" stop-color="#f3f6f8"/><stop offset=".42" stop-color="#c3ccd3"/><stop offset=".7" stop-color="#7d8992"/><stop offset=".9" stop-color="#dfe6eb"/><stop offset="1" stop-color="#8b969e"/></linearGradient>
+ <linearGradient id="chromeV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7b8790"/><stop offset=".25" stop-color="#f3f6f8"/><stop offset=".5" stop-color="#bfc8cf"/><stop offset=".78" stop-color="#7a868f"/><stop offset="1" stop-color="#d2dae0"/></linearGradient>
+ <linearGradient id="greenA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f7a43"/><stop offset=".3" stop-color="#4cc07a"/><stop offset=".55" stop-color="#2f9a5a"/><stop offset="1" stop-color="#1a6638"/></linearGradient>
+ <linearGradient id="oldA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f6a5f"/><stop offset=".3" stop-color="#b8b2a3"/><stop offset=".6" stop-color="#8d877a"/><stop offset="1" stop-color="#5d584f"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8edf0"/><stop offset=".08" stop-color="#c6cfd5"/><stop offset="1" stop-color="#9aa6ae"/></linearGradient>
+ <radialGradient id="bowl" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#d9e0e4"/><stop offset=".6" stop-color="#aab5bc"/><stop offset="1" stop-color="#7f8b93"/></radialGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e2c9"/><stop offset="1" stop-color="#dcc5a2"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fd0ee" stop-opacity=".75"/><stop offset=".35" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".6" stop-color="#b9e0f5" stop-opacity=".85"/><stop offset="1" stop-color="#7fbde6" stop-opacity=".75"/></linearGradient>
+ <radialGradient id="light" cx=".25" cy=".15" r="1"><stop offset="0" stop-color="#fff8ec" stop-opacity=".9"/><stop offset=".5" stop-color="#fff8ec" stop-opacity="0"/></radialGradient>
+ <radialGradient id="vign" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#3a2a1a" stop-opacity="0"/><stop offset="1" stop-color="#3a2a1a" stop-opacity=".22"/></radialGradient>
+ <pattern id="tiles" width="68" height="68" patternUnits="userSpaceOnUse"><rect width="68" height="68" fill="#e7e2da"/><rect x="2" y="2" width="64" height="64" rx="3" fill="#fbf8f3"/><rect x="2" y="2" width="64" height="18" rx="3" fill="#ffffff" opacity=".6"/></pattern>
+ <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#2b1d10" flood-opacity=".28"/></filter>
+ <filter id="shs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#2b1d10" flood-opacity=".3"/></filter>
+ <filter id="blur2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter>
+ <filter id="blur4"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="blur8"><feGaussianBlur stdDeviation="9"/></filter>
+ <linearGradient id="winter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb6d6"/><stop offset=".7" stop-color="#d8e6f1"/><stop offset="1" stop-color="#eef4f8"/></linearGradient>
+ <linearGradient id="pvc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1f3f4"/><stop offset="1" stop-color="#dde2e5"/></linearGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c68b5a"/><stop offset="1" stop-color="#deac7c"/></linearGradient>
+ <linearGradient id="doorG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e59a5e"/><stop offset=".35" stop-color="#f2b07a"/><stop offset="1" stop-color="#d98a4c"/></linearGradient>
+ <linearGradient id="foam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1ede4"/><stop offset="1" stop-color="#d6d0c3"/></linearGradient>
+</defs>`
+
+        /* Main qui serre un objet par le côté, vue de dos, arrive de la droite. Origine : centre de la prise. */
+        function gripHand(x, y, sk, { rot = 0, open = 0, scale = 1, sleeve = C.navy } = {}) {
+          const [b, h, s, n] = SKINS[sk]
+          const fo = open * 16 // doigts qui s'écartent
+          let g = `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${scale})" filter="url(#sh)">`
+          g += `<path d="M56 -40 L420 -52 L420 52 L56 40 Z" fill="${sleeve}"/>`
+          g += `<path d="M60 -40 L90 -41 L90 41 L60 40Z" fill="${C.navy2}"/>`
+          g += `<path d="M60 -46 C40 -58 6 -56 -6 -40 L-8 40 C8 54 44 54 62 42 Z" fill="${b}"/>`
+          g += `<path d="M58 -40 C40 -50 10 -50 0 -38 L0 -20 C16 -30 40 -30 58 -22Z" fill="${h}" opacity=".55"/>`
+          ;[-27, -9, 9, 27].forEach((fy, i) => {
+            const len = i === 0 || i === 3 ? 50 : 58,
+              yy = fy + (i - 1.5) * fo * 0.6,
+              x0 = 8 - len - fo
+            g += `<rect x="${f(x0)}" y="${f(yy - 9.5)}" width="${f(len + 14)}" height="19" rx="9.5" fill="${b}" stroke="${s}" stroke-width="1.6"/>`
+            g += `<path d="M${f(x0 + 6)} ${f(yy - 5)} q10 -4 22 -2" stroke="${h}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`
+            g += `<ellipse cx="${f(x0 + 7)}" cy="${f(yy + 1)}" rx="5" ry="6.5" fill="${n}" opacity=".85"/>`
+            g += `<path d="M${f(x0 + len * 0.55)} ${f(yy - 7)} q3 7 0 14" stroke="${s}" stroke-width="1.4" fill="none" opacity=".6"/>`
+          })
+          g += `<g transform="translate(20 -44) rotate(${f(-8 - open * 18)})"><rect x="-58" y="-10" width="70" height="21" rx="10.5" fill="${b}" stroke="${s}" stroke-width="1.6"/><ellipse cx="-50" cy="0" rx="6" ry="6.5" fill="${n}" opacity=".85"/><path d="M-50 -5 q16 -4 40 -2" stroke="${h}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></g>`
+          return g + `</g>`
+        }
+
+        /* Embout (aérateur) vu de côté. ph : phase des stries (rotation). */
+        function aerator(x, y, fill, ph, { w = 82, hgt = 36, ring = false, glow = 0 } = {}) {
+          let g = `<g transform="translate(${f(x)} ${f(y)})">`
+          if (glow > 0)
+            g += `<ellipse cx="0" cy="0" rx="${w * 0.9}" ry="${hgt * 1.3}" fill="#fff6c9" opacity="${f(glow * 0.8)}" filter="url(#blur8)"/>`
+          g += `<rect x="${-w / 2}" y="${-hgt / 2}" width="${w}" height="${hgt}" rx="8" fill="url(#${fill})"/>`
+          for (let i = 0; i < 9; i++) {
+            const u = (((i / 9 + ph) % 1) + 1) % 1
+            const xx = -w / 2 + 4 + (w - 8) * (0.5 - 0.5 * Math.cos(u * Math.PI))
+            const op = Math.sin(u * Math.PI)
+            g += `<line x1="${f(xx)}" y1="${-hgt / 2 + 6}" x2="${f(xx)}" y2="${hgt / 2 - 6}" stroke="#000" stroke-opacity="${f(0.25 * op)}" stroke-width="3"/>`
+          }
+          g += `<rect x="${-w / 2}" y="${-hgt / 2}" width="${w}" height="7" rx="3" fill="#fff" opacity=".35"/>`
+          g += `<rect x="${-w / 2 + 3}" y="${hgt / 2 - 5}" width="${w - 6}" height="5" rx="2" fill="#000" opacity=".18"/>`
+          if (ring)
+            g += `<ellipse cx="0" cy="${-hgt / 2}" rx="${w / 2 - 8}" ry="6" fill="none" stroke="#1b1b1b" stroke-width="6"/>`
+          return g + `</g>`
+        }
+
+        /* Puce d'étape : 3 segments, numéro en gros. done : vert. */
+        function chip(t, step, done, op) {
+          if (op <= 0) return ''
+          const col = done ? C.good : C.orange
+          let g = `<g opacity="${f(op)}" transform="translate(24 24)" filter="url(#shs)"><rect width="150" height="54" rx="27" fill="#fff"/>`
+          g += `<circle cx="27" cy="27" r="20" fill="${col}"/>`
+          g += done
+            ? `<path d="M18 27 l6 6 l12 -13" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`
+            : `<text x="27" y="35" text-anchor="middle" font-family="Fira Sans,system-ui" font-weight="600" font-size="24" fill="#fff">${step}</text>`
+          for (let i = 0; i < 3; i++) {
+            const on = done || i < step - 1,
+              cur = !done && i === step - 1
+            g += `<rect x="${58 + i * 28}" y="23" width="22" height="8" rx="4" fill="${on ? C.good : cur ? C.orange : '#e4ddd2'}"/>`
+            if (cur) {
+              g += `<rect x="${58 + i * 28}" y="23" width="${f(22 * clamp((t * 1.2) % 1))}" height="8" rx="4" fill="#fff" opacity=".35"/>`
+            }
+          }
+          return g + `</g>`
+        }
+        function motionArcs(cx, cy, r, dir, op, t) {
+          if (op <= 0) return ''
+          let g = ''
+          for (let k = 0; k < 2; k++) {
+            const a0 = (dir > 0 ? -160 : -20) + k * 14 * dir + Math.sin(t * 9 + k) * 6,
+              a1 = a0 + dir * 70
+            const p = (a) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * 0.32 * Math.sin((a * Math.PI) / 180)]
+            const [x0, y0] = p(a0),
+              [x1, y1] = p(a1)
+            g += `<path d="M${f(x0)} ${f(y0)} A${r} ${r * 0.32} 0 0 ${dir > 0 ? 1 : 0} ${f(x1)} ${f(y1)}" fill="none" stroke="#fff" stroke-width="${5 - k * 2}" stroke-linecap="round" opacity="${f(op * (0.9 - k * 0.3))}"/>`
+          }
+          return g
+        }
+        function sparkle(x, y, p, s = 16, col = '#fff') {
+          if (p <= 0 || p >= 1) return ''
+          const k = Math.sin(p * Math.PI) * s
+          return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(p * 90)})"><path d="M0 ${f(-k)} Q${f(k * 0.12)} ${f(-k * 0.12)} ${f(k)} 0 Q${f(k * 0.12)} ${f(k * 0.12)} 0 ${f(k)} Q${f(-k * 0.12)} ${f(k * 0.12)} ${f(-k)} 0 Q${f(-k * 0.12)} ${f(-k * 0.12)} 0 ${f(-k)}Z" fill="${col}"/></g>`
+        }
+
+        /* Intro : logo sur fond crème, puis ouverture circulaire sur la scène. */
+        function intro(t, scene) {
+          const pop = back(lin(t, 0.1, 0.6)),
+            wipe = eo(lin(t, 1.0, 1.6))
+          if (t > 1.6) return scene
+          const r = wipe * 420
+          return `<rect width="540" height="540" fill="${C.cream}"/>
+   <g transform="translate(270 262) scale(${f(pop)})"><circle r="128" fill="#fff" filter="url(#sh)"/><image href="assets/logo.png" x="-80" y="-95" width="160" height="191"/></g>
+   <clipPath id="wipe"><circle cx="270" cy="270" r="${f(r)}"/></clipPath>
+   <circle cx="270" cy="270" r="${f(r + 10)}" fill="${C.orange}"/>
+   <g clip-path="url(#wipe)">${scene}</g>`
+        }
+        /* Fin : carte blanche avec le logo et une grande coche. */
+        function outro(t, T, scene) {
+          const a = T - 2.4
+          if (t < a) return scene
+          const p = eo(lin(t, a, a + 0.6)),
+            q = back(lin(t, a + 0.35, a + 0.9)),
+            fade = 1 - lin(t, T - 0.45, T)
+          return `<g filter="url(#blur4)" opacity="${f(1 - p * 0.5)}">${scene}</g><rect width="540" height="540" fill="${C.cream}" opacity="${f(p * 0.75)}"/>
+   <g opacity="${f(fade)}" transform="translate(270 ${f(lerp(620, 270, p))})">
+     <rect x="-170" y="-170" width="340" height="340" rx="36" fill="#fff" filter="url(#sh)"/>
+     <image href="assets/logo.png" x="-72" y="-140" width="144" height="172"/>
+     <g transform="translate(0 92) scale(${f(q)})"><circle r="44" fill="${C.good}"/><path d="M-20 1 l13 13 l26 -28" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+   </g>`
+        }
+
+        /* ================= KIT ROBINET (18 s) ================= */
+        function robinet(t) {
+          const T = 18,
+            SK = 'medium'
+          // caméra : [t, cx, cy, zoom]
+          const cam = track(t, [
+            [1.6, 270, 265, 1.12],
+            [2.6, 270, 255, 1.0],
+            [3.0, 300, 275, 1.32],
+            [6.0, 300, 290, 1.32],
+            [7.0, 440, 400, 1.7],
+            [9.2, 440, 400, 1.7],
+            [10.2, 300, 275, 1.32],
+            [12.6, 300, 275, 1.32],
+            [13.6, 270, 255, 1.0],
+            [18, 270, 255, 1.04],
+          ])
+          const OX = 300,
+            OY = 262 // sortie du bec
+          let w = ''
+          // fond carrelage + lumière
+          w += `<rect x="-200" y="-200" width="940" height="900" fill="url(#tiles)"/>`
+          // plan de travail + évier
+          w += `<rect x="-200" y="430" width="940" height="40" fill="url(#wood)"/><rect x="-200" y="430" width="940" height="4" fill="#fff" opacity=".7"/>`
+          w += `<rect x="-200" y="466" width="940" height="300" fill="url(#steel)"/>`
+          w += `<path d="M40 480 h420 q0 160 -60 180 h-300 q-60 -20 -60 -180z" fill="url(#bowl)"/>`
+          w += `<path d="M40 480 h420" stroke="#fff" stroke-width="3" opacity=".7"/>`
+          w += `<ellipse cx="${OX}" cy="590" rx="26" ry="8" fill="#5e6a72"/><ellipse cx="${OX}" cy="588" rx="18" ry="5" fill="#46525a"/>`
+          // soucoupe avec le nouvel embout et son joint
+          w += `<ellipse cx="440" cy="438" rx="64" ry="13" fill="#000" opacity=".12" filter="url(#blur4)"/>`
+          w += `<ellipse cx="440" cy="432" rx="62" ry="14" fill="#fff"/><ellipse cx="440" cy="430" rx="44" ry="9" fill="${C.cream}"/>`
+          // robinet chromé : bec qui arrive d'en haut à gauche
+          w += `<g filter="url(#sh)"><rect x="-60" y="60" width="150" height="86" rx="16" fill="url(#chrome)"/>
+     <path d="M60 96 H${OX - 40} A40 40 0 0 1 ${OX + 40} 136 V${OY - 10} H${OX - 40} V140 A4 4 0 0 0 ${OX - 44} 136 H60Z" fill="url(#chrome)"/>
+     <rect x="${OX - 40}" y="140" width="80" height="${OY - 150}" fill="url(#chromeV)"/>
+     <rect x="${OX - 44}" y="${OY - 18}" width="88" height="14" rx="5" fill="url(#chromeV)"/></g>`
+          w += `<path d="M70 104 H${OX - 40}" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>`
+          w += `<path d="M${OX - 24} 150 V${OY - 24}" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>`
+
+          // eau
+          const oldOn = 1 - seg(t, 2.4, 2.8),
+            newOn = seg(t, 12.6, 13.1)
+          if (oldOn > 0) {
+            let g = ''
+            for (let i = -4; i <= 4; i++) {
+              const sp = i * 12 + Math.sin(t * 20 + i) * 4
+              g += `<path d="M${OX + i * 5} ${OY + 20} Q${OX + sp * 0.9} ${OY + 120} ${OX + sp * 2.2} ${OY + 215}" fill="none" stroke="#bfe3f7" stroke-width="${3 + rnd(i + 9) * 2}" stroke-linecap="round" opacity=".9"/>`
+            }
+            for (let k = 0; k < 26; k++) {
+              const ph = (t * 1.9 + rnd(k)) % 1,
+                dx = (rnd(k + 3) - 0.5) * 260
+              g += `<circle cx="${f(OX + dx * ph)}" cy="${f(OY + 215 + ph * ph * 30 - Math.sin(ph * Math.PI) * 70)}" r="${f(2 + rnd(k + 7) * 3)}" fill="#cfeafa"/>`
+            }
+            w += `<g opacity="${f(oldOn)}">${g}</g>`
+          }
+          if (newOn > 0) {
+            const L = (600 - OY - 20) * newOn
+            let g = `<rect x="${OX - 17}" y="${OY + 20}" width="34" height="${f(L)}" rx="12" fill="url(#water)"/>`
+            for (let k = 0; k < 16; k++) {
+              const ph = (t * 1.6 + rnd(k)) % 1
+              if (ph * 318 < L)
+                g += `<circle cx="${f(OX - 10 + rnd(k + 1) * 20)}" cy="${f(OY + 24 + ph * 318)}" r="${f(1.6 + rnd(k + 2) * 2.2)}" fill="#fff" opacity=".9"/>`
+            }
+            g += `<path d="M${OX - 8} ${OY + 26} V${f(OY + 20 + L - 6)}" stroke="#fff" stroke-width="4" opacity=".7" stroke-linecap="round"/>`
+            if (newOn > 0.95) {
+              for (let k = 0; k < 3; k++) {
+                const ph = (t * 1.3 + k / 3) % 1
+                g += `<ellipse cx="${OX}" cy="590" rx="${f(20 + ph * 60)}" ry="${f(6 + ph * 14)}" fill="none" stroke="#fff" stroke-width="3" opacity="${f(1 - ph)}"/>`
+              }
+            }
+            w += `<g opacity="${f(newOn)}">${g}</g>`
+          }
+
+          // ancien embout : dévissé puis emporté
+          const unscrew = lin(t, 3.5, 5.3)
+          const H1 = track(t, [
+            [2.8, 720, 420],
+            [3.4, OX + 34, OY],
+            [5.3, OX + 34, OY + 6],
+            [6.2, 720, 520],
+          ])
+          if (t < 6.3) {
+            const ax = H1[0] - 34,
+              ay = t < 3.4 ? OY : H1[1]
+            w += aerator(t < 3.4 ? OX : ax, ay, 'oldA', -unscrew * 3)
+            if (t > 2.8) w += gripHand(H1[0], H1[1], SK, { open: 1 - seg(t, 3.1, 3.45) })
+            w += motionArcs(OX, ay, 60, -1, Math.min(seg(t, 3.5, 3.7), 1 - seg(t, 5.1, 5.3)), t)
+            // tartre qui tombe
+            if (t > 4.6 && t < 6) {
+              for (let k = 0; k < 6; k++) {
+                const p = lin(t, 4.6 + k * 0.08, 5.6 + k * 0.08)
+                if (p > 0 && p < 1)
+                  w += `<circle cx="${f(OX - 30 + rnd(k) * 60)}" cy="${f(OY + 20 + p * p * 200)}" r="2.5" fill="#d7cfbe" opacity="${f(1 - p)}"/>`
+              }
+            }
+          }
+          // nouvel embout vert sur la soucoupe, joint qui tombe dedans
+          const ringDrop = t < 7.4 ? -1 : lin(t, 7.4, 8.0)
+          const H2 = track(t, [
+            [8.4, 720, 440],
+            [9.0, 474, 412],
+            [9.3, 474, 410],
+            [10.2, OX + 34, OY + 14],
+            [10.4, OX + 34, OY + 12],
+            [12.0, OX + 34, OY],
+            [12.7, 720, 380],
+          ])
+          const onSpout = t >= 10.2
+          const screw = lin(t, 10.4, 12.0)
+          let ax = 440,
+            ay = 412
+          if (t >= 9.3) {
+            ax = H2[0] - 34
+            ay = H2[1]
+          }
+          if (t >= 12.0) {
+            ax = OX
+            ay = OY
+          }
+          const glint = lin(t, 8.1, 8.8)
+          w += aerator(ax, ay, 'greenA', screw * 3, {
+            ring: (ringDrop >= 1 || t > 9) && !onSpout,
+            glow: Math.sin(glint * Math.PI),
+          })
+          if (ringDrop >= 0 && ringDrop < 1) {
+            const p = ringDrop,
+              yy = lerp(300, ay - 18, p * p) + (p > 0.85 ? Math.sin((p - 0.85) * 40) * 3 : 0)
+            w += `<ellipse cx="${ax}" cy="${f(yy)}" rx="33" ry="${f(lerp(14, 6, p))}" fill="none" stroke="#1b1b1b" stroke-width="6"/>`
+            w += `<ellipse cx="${ax}" cy="${f(yy - 3)}" rx="30" ry="${f(lerp(12, 5, p))}" fill="none" stroke="#555" stroke-width="1.5"/>`
+          }
+          w += sparkle(ax + 30, ay - 22, glint, 18)
+          w += sparkle(ax - 26, ay - 14, lin(t, 8.3, 8.9), 11)
+          if (t > 8.4 && t < 12.8)
+            w += gripHand(H2[0], H2[1], SK, { open: Math.max(1 - seg(t, 8.9, 9.25), seg(t, 12.0, 12.35)) })
+          w += motionArcs(OX, OY, 60, 1, Math.min(seg(t, 10.4, 10.6), 1 - seg(t, 11.8, 12.0)), t)
+          // gouttes économisées : petites étincelles sur le jet
+          for (let k = 0; k < 3; k++)
+            w += sparkle(OX + (k - 1) * 46, OY + 90 + k * 30, lin(t, 13.4 + k * 0.2, 14.2 + k * 0.2), 12)
+
+          const camT = `translate(270 270) scale(${f(cam[2])}) translate(${f(-cam[0])} ${f(-cam[1])})`
+          let scene = `<g transform="${camT}">${w}</g><rect width="540" height="540" fill="url(#light)"/><rect width="540" height="540" fill="url(#vign)"/>`
+          const step = t < 6.4 ? 1 : t < 10.2 ? 2 : 3,
+            done = t > 13.3
+          scene += chip(t, step, done, lin(t, 1.7, 2.1))
+          return intro(t, outro(t, T, scene))
+        }
+
+        /* Main à plat, vue de dos, doigts vers le haut (rot = 0). Origine : centre de la paume. */
+        function flatHand(x, y, sk, { rot = 0, scale = 1, sleeve = C.navy, spread = 0, tint = 0 } = {}) {
+          const [b, h, s, n] = SKINS[sk]
+          let g = `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${scale})" filter="url(#sh)">`
+          g += `<path d="M-40 40 L-52 420 L52 420 L40 40Z" fill="${sleeve}"/><path d="M-41 40 L-42 66 L42 66 L41 40Z" fill="${C.navy2}"/>`
+          const F = [
+            [-31, 58, -6],
+            [-11, 70, -2],
+            [9, 66, 2],
+            [28, 52, 7],
+          ]
+          F.forEach(([fx, len, a], i) => {
+            const ang = a * (1 + spread * 1.5)
+            g += `<g transform="translate(${fx} -26) rotate(${ang})"><rect x="-9.5" y="${-len}" width="19" height="${len + 14}" rx="9.5" fill="${b}" stroke="${s}" stroke-width="1.5"/>
+      <ellipse cx="0" cy="${-len + 9}" rx="6" ry="7.5" fill="${n}" opacity=".85"/>
+      <path d="M-5 ${f(-len * 0.45)} q5 3 10 0 M-4 ${f(-len * 0.2)} q4 2 8 0" stroke="${s}" stroke-width="1.3" fill="none" opacity=".55"/>
+      <path d="M-5 ${-len + 20} V${f(-len * 0.2)}" stroke="${h}" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>`
+          })
+          g += `<path d="M-42 -30 C-44 10 -40 38 -30 46 L30 46 C42 36 44 10 42 -30 C30 -38 -30 -38 -42 -30Z" fill="${b}"/>`
+          g += `<path d="M-34 -26 C-20 -32 20 -32 34 -26 L32 -8 C14 -14 -14 -14 -32 -8Z" fill="${h}" opacity=".5"/>`
+          g += `<g transform="translate(-40 14) rotate(${-34 - spread * 10})"><rect x="-10" y="-52" width="21" height="62" rx="10.5" fill="${b}" stroke="${s}" stroke-width="1.5"/><ellipse cx="0" cy="-42" rx="6.5" ry="8" fill="${n}" opacity=".85"/></g>`
+          if (tint > 0)
+            g += `<path d="M-42 -30 C-44 10 -40 38 -30 46 L30 46 C42 36 44 10 42 -30Z" fill="#7fc3ff" opacity="${f(tint * 0.35)}"/>`
+          return g + `</g>`
+        }
+        /* Main qui pince (pouce + index), arrive de la droite. Origine : bout des doigts. */
+        function pinchHand(x, y, sk, { rot = 0, scale = 1, sleeve = C.navy } = {}) {
+          const [b, h, s, n] = SKINS[sk]
+          let g = `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${scale})" filter="url(#sh)">`
+          g += `<path d="M110 -30 L460 -42 L460 62 L110 50Z" fill="${sleeve}"/><path d="M110 -30 L136 -31 L136 51 L110 50Z" fill="${C.navy2}"/>`
+          g += `<path d="M112 -34 C90 -44 56 -40 44 -22 L40 34 C56 52 92 56 114 48Z" fill="${b}"/>`
+          ;[6, 22, 36].forEach((yy, i) => {
+            g += `<rect x="${26 + i * 4}" y="${yy - 8}" width="40" height="17" rx="8.5" fill="${b}" stroke="${s}" stroke-width="1.4"/>`
+          })
+          g += `<g transform="rotate(-8)"><rect x="-4" y="-22" width="64" height="19" rx="9.5" fill="${b}" stroke="${s}" stroke-width="1.5"/><ellipse cx="6" cy="-12" rx="6" ry="6.5" fill="${n}" opacity=".85"/><path d="M12 -18 q18 -3 34 -1" stroke="${h}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></g>`
+          g += `<g transform="rotate(12)"><rect x="-2" y="2" width="62" height="20" rx="10" fill="${h}" stroke="${s}" stroke-width="1.5"/><ellipse cx="8" cy="12" rx="6" ry="6.5" fill="${n}" opacity=".85"/></g>`
+          g += `<path d="M60 -30 C80 -38 100 -36 110 -30" stroke="${h}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>`
+          return g + `</g>`
+        }
+        function rag(x, y, rot = 0, col = '#2f8c9a', col2 = '#4fb3c0') {
+          return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})" filter="url(#shs)"><path d="M-46 -26 Q-20 -36 6 -28 T50 -24 L46 30 Q20 38 -8 30 T-48 28Z" fill="${col}"/>
+   <path d="M-40 -18 Q-10 -26 20 -18 M-36 0 Q-6 -8 30 0 M-38 18 Q-4 12 34 18" stroke="${col2}" stroke-width="3" fill="none" opacity=".7"/></g>`
+        }
+        function stopwatch(x, y, p, op, s = 1) {
+          if (op <= 0) return ''
+          const r = 30,
+            c = 2 * Math.PI * r
+          return `<g opacity="${f(op)}" transform="translate(${f(x)} ${f(y)}) scale(${f(s * back(clamp(op)))})" filter="url(#shs)">
+  <rect x="-7" y="${-r - 20}" width="14" height="12" rx="3" fill="${C.navy}"/><circle r="${r + 9}" fill="#fff"/>
+  <circle r="${r}" fill="none" stroke="#ece5da" stroke-width="9"/>
+  <circle r="${r}" fill="none" stroke="${C.orange}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${f(c * p)} ${f(c)}" transform="rotate(-90)"/>
+  <line x1="0" y1="0" x2="${f(Math.sin(p * 2 * Math.PI) * 19)}" y2="${f(-Math.cos(p * 2 * Math.PI) * 19)}" stroke="${C.navy}" stroke-width="4" stroke-linecap="round"/><circle r="4" fill="${C.navy}"/></g>`
+        }
+        /* Ruban d'air froid : bande bleue translucide qui ondule et avance. */
+        function airRibbon(pts, t, op, w = 14, speed = 1) {
+          if (op <= 0) return ''
+          let d = `M${pts[0][0]} ${pts[0][1]}`
+          for (let i = 1; i < pts.length; i++) d += ` L${f(pts[i][0])} ${f(pts[i][1])}`
+          return `<path d="${d}" fill="none" stroke="#bfe4ff" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${f(op * 0.45)}" filter="url(#blur2)"/>
+   <path d="${d}" fill="none" stroke="#f2faff" stroke-width="${f(w * 0.4)}" stroke-linecap="round" stroke-dasharray="22 46" stroke-dashoffset="${f(-t * 90 * speed)}" opacity="${f(op)}"/>`
+        }
+        function wavePts(x0, y0, x1, y1, amp, ph, n = 18) {
+          const P = []
+          for (let i = 0; i <= n; i++) {
+            const u = i / n
+            const nx = -(y1 - y0),
+              ny = x1 - x0,
+              L = Math.hypot(nx, ny) || 1
+            const o = Math.sin(u * Math.PI * 2.2 + ph) * amp * Math.sin(u * Math.PI * 0.9 + 0.15)
+            P.push([lerp(x0, x1, u) + (nx / L) * o, lerp(y0, y1, u) + (ny / L) * o])
+          }
+          return P
+        }
+
+        /* ================= JOINT DE FENÊTRE (19 s) ================= */
+        function joint(t) {
+          const T = 19,
+            SK = 'light'
+          const fx0 = 96,
+            fy0 = 36,
+            fx1 = 444,
+            fy1 = 504,
+            fw = 34 // dormant
+          const rx0 = fx0 + fw,
+            ry0 = fy0 + fw,
+            rx1 = fx1 - fw,
+            ry1 = fy1 - fw // feuillure
+          const leakY = 190
+          const cam = track(t, [
+            [1.6, 270, 270, 1.06],
+            [2.6, 270, 270, 1.0],
+            [3.2, 410, 300, 1.55],
+            [5.2, 410, 215, 1.55],
+            [6.6, 270, 270, 1.0],
+            [7.6, 330, 270, 1.25],
+            [10.4, 330, 270, 1.25],
+            [11.2, 270, 270, 1.12],
+            [14.8, 270, 270, 1.12],
+            [15.6, 270, 270, 1.0],
+            [19, 270, 270, 1.04],
+          ])
+          let w = ''
+          // mur
+          w += `<rect x="-300" y="-300" width="1140" height="1140" fill="#efe6da"/><rect x="-300" y="-300" width="1140" height="1140" fill="url(#light)"/>`
+          // extérieur derrière la vitre : ciel d'hiver, toits enneigés, neige
+          w += `<clipPath id="glassClip"><rect x="${rx0}" y="${ry0}" width="${rx1 - rx0}" height="${ry1 - ry0}"/></clipPath><g clip-path="url(#glassClip)">
+    <rect x="${rx0}" y="${ry0}" width="${rx1 - rx0}" height="${ry1 - ry0}" fill="url(#winter)"/>
+    <path d="M${rx0} 360 L190 330 L240 352 L300 318 L360 346 L${rx1} 328 V${ry1} H${rx0}Z" fill="#b8c9d8"/>
+    <path d="M${rx0} 400 L170 384 L220 398 L250 370 L290 388 L340 376 L${rx1} 396 V${ry1} H${rx0}Z" fill="#9fb3c5"/>
+    <path d="M${rx0} 404 L170 388 L220 402 L250 374 L290 392 L340 380 L${rx1} 400 V408 L340 388 L290 400 L250 382 L220 410 L170 396 L${rx0} 412Z" fill="#fff" opacity=".9"/>`
+          for (let k = 0; k < 40; k++) {
+            const sx = rx0 + rnd(k) * (rx1 - rx0),
+              sy = ry0 + ((rnd(k + 50) * (ry1 - ry0) + t * (22 + rnd(k + 9) * 26)) % (ry1 - ry0))
+            w += `<circle cx="${f(sx + Math.sin(t * 1.5 + k) * 6)}" cy="${f(sy)}" r="${f(1.5 + rnd(k + 3) * 2.5)}" fill="#fff" opacity=".9"/>`
+          }
+          w += `</g>`
+          // chaleur dedans à la fin
+          const warm = seg(t, 15.2, 16.2)
+          // dormant blanc
+          w += `<g filter="url(#sh)"><path d="M${fx0} ${fy0} H${fx1} V${fy1} H${fx0}Z M${rx0} ${ry0} V${ry1} H${rx1} V${ry0}Z" fill-rule="evenodd" fill="url(#pvc)"/></g>`
+          w += `<path d="M${rx0} ${ry0} V${ry1} H${rx1}" stroke="#c9cfd4" stroke-width="5" fill="none"/>`
+          // feuillure : poussière puis propre
+          const per = (rx1 - rx0) * 2 + (ry1 - ry0) * 2
+          const at = (d) => {
+            d = ((d % per) + per) % per
+            const W = rx1 - rx0,
+              H = ry1 - ry0
+            if (d < W) return [rx0 + d, ry0]
+            d -= W
+            if (d < H) return [rx1, ry0 + d]
+            d -= H
+            if (d < W) return [rx1 - d, ry1]
+            d -= W
+            return [rx0, ry1 - d]
+          }
+          const wipe = lin(t, 7.7, 10.2)
+          for (let k = 0; k < 34; k++) {
+            const d = per * rnd(k + 20)
+            if (!(t > 7.7 && d < wipe * per)) {
+              const [dx, dy] = at(d)
+              const o = (rnd(k) - 0.5) * 6
+              w += `<circle cx="${f(dx + (dy === ry0 || dy === ry1 ? 0 : o))}" cy="${f(dy + (dx === rx0 || dx === rx1 ? 0 : o))}" r="${f(1.8 + rnd(k + 4) * 2.4)}" fill="#9a8a74" opacity=".8"/>`
+            }
+          }
+          // joint en mousse posé
+          const lay = lin(t, 11.4, 14.6)
+          if (lay > 0) {
+            const W = rx1 - rx0,
+              H = ry1 - ry0
+            w += `<path d="M${rx0 + 5} ${ry0 + 5} H${rx1 - 5} V${ry1 - 5} H${rx0 + 5} V${ry0 + 5}" fill="none" stroke="#d9d4c8" stroke-width="13" stroke-dasharray="${f(per * lay)} ${per + 20}"/>`
+            w += `<path d="M${rx0 + 5} ${ry0 + 5} H${rx1 - 5} V${ry1 - 5} H${rx0 + 5} V${ry0 + 5}" fill="none" stroke="#fbfaf6" stroke-width="8" stroke-dasharray="${f(per * lay)} ${per + 20}"/>`
+          }
+          // ouvrant : pivote vers nous sur la gauche
+          const open = seg(t, 6.6, 7.5) - seg(t, 14.8, 15.6)
+          const a = open * Math.PI * 0.42,
+            sx0 = rx0 + 4,
+            sx1 = rx1 - 4,
+            sw = sx1 - sx0,
+            sy0 = ry0 + 4,
+            sy1 = ry1 - 4
+          const ex = sx0 + sw * Math.cos(a),
+            ey = Math.sin(a) * 48
+          const P = (u, v) => {
+            const x = lerp(sx0, ex, u),
+              y0 = lerp(sy0, sy0 - ey, u),
+              y1 = lerp(sy1, sy1 + ey, u)
+            return [x, lerp(y0, y1, v)]
+          }
+          const poly = (u0, v0, u1, v1) =>
+            [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)].map((p) => f(p[0]) + ',' + f(p[1])).join(' ')
+          const bu = 26 / sw,
+            bv = 26 / (sy1 - sy0)
+          const gu1 = 1 - bu * Math.max(0.3, Math.cos(a))
+          w += `<g filter="url(#sh)"><path d="M${poly(0, 0, 1, 1).replace(/ /g, ' L')}Z M${poly(bu, bv, gu1, 1 - bv)
+            .split(' ')
+            .reverse()
+            .join(' L')}Z" fill="url(#pvc)" fill-rule="evenodd"/>
+    <polygon points="${poly(bu, bv, gu1, 1 - bv)}" fill="#cfe6f7" opacity="${f(0.18 + open * 0.45)}"/>
+    <polygon points="${poly(bu + 0.04, bv + 0.02, bu + 0.18, bv + 0.3)}" fill="#fff" opacity=".35"/></g>`
+          const [hx, hy] = P(1 - 28 / sw, 0.5)
+          w += `<rect x="${f(hx - 6)}" y="${f(hy - 26)}" width="12" height="52" rx="6" fill="url(#chromeV)" filter="url(#shs)"/>`
+          // air froid par le bord droit
+          const air = 1 - seg(t, 15.0, 15.8)
+          for (let i = 0; i < 3; i++)
+            w += airRibbon(
+              wavePts(rx1 - 4, leakY - 20 + i * 20, rx1 + 170, leakY - 60 + i * 50, 10, t * 3 + i * 1.7),
+              t,
+              air * (1 - i * 0.2),
+              12 - i * 2,
+              1 + i * 0.2,
+            )
+          // repère orange de la fuite
+          const ring = Math.min(seg(t, 4.2, 4.5), 1 - seg(t, 6.2, 6.6))
+          if (ring > 0) {
+            const pr = 1 + 0.1 * Math.sin(t * 9)
+            w += `<circle cx="${rx1 + 4}" cy="${leakY}" r="${f(42 * pr)}" fill="none" stroke="${C.orange}" stroke-width="6" opacity="${f(ring)}"/><circle cx="${rx1 + 4}" cy="${leakY}" r="${f(42 * pr + 12)}" fill="none" stroke="${C.orange}" stroke-width="2" opacity="${f(ring * 0.5)}"/>`
+          }
+          // mains
+          if (t > 2.8 && t < 6.6) {
+            const H = track(t, [
+              [2.8, 560, 640],
+              [3.4, rx1 + 44, 400],
+              [4.4, rx1 + 44, leakY + 20],
+              [5.6, rx1 + 44, leakY + 20],
+              [6.4, 640, 300],
+            ])
+            const sh = t > 4.3 && t < 5.6 ? Math.sin(t * 46) * 3 : 0
+            w += flatHand(H[0] + sh, H[1], SK, { rot: -12, scale: 0.92 })
+            if (t > 4.4 && t < 5.6) {
+              for (let k = 0; k < 3; k++) {
+                const p = ((t - 4.4) * 1.6 + k / 3) % 1
+                w += `<path d="M${f(rx1 + 98 + p * 20)} ${leakY - 30 + k * 24} q8 -6 0 -12" stroke="#7fc3ff" stroke-width="3" fill="none" opacity="${f(1 - p)}"/>`
+              }
+            }
+          }
+          if (t > 7.4 && t < 10.8) {
+            let x, y
+            if (t < 7.8) {
+              const q = seg(t, 7.4, 7.8)
+              ;[x, y] = [lerp(620, rx0, q), lerp(620, ry0, q)]
+            } else if (t < 10.2) {
+              ;[x, y] = at(wipe * per)
+              x += Math.sin(t * 24) * 5
+              y += Math.cos(t * 24) * 3
+            } else {
+              const q = seg(t, 10.2, 10.8)
+              ;[x, y] = [lerp(rx0, -120, q), lerp(ry0 + 60, 640, q)]
+            }
+            w += rag(x, y, -15) + flatHand(x + 10, y + 30, SK, { rot: -20, scale: 0.78 })
+            for (let k = 0; k < 8; k++) {
+              const d = (per * k) / 8
+              const [sx, sy] = at(d)
+              w += sparkle(sx, sy, lin(t, 8 + k * 0.25, 8.6 + k * 0.25), 12)
+            }
+          }
+          if (t > 10.8 && t < 15.0) {
+            let x, y
+            if (t < 11.4) {
+              const q = seg(t, 10.8, 11.4)
+              ;[x, y] = [lerp(640, rx0 + 6, q), lerp(-40, ry0 + 6, q)]
+            } else if (t < 14.6) {
+              ;[x, y] = at(lay * per)
+              x += (x >= rx1 - 1 ? -6 : 6) * 0
+            } else {
+              const q = seg(t, 14.6, 15.0)
+              ;[x, y] = [lerp(rx0 + 6, -160, q), lerp(ry0 + 6, 200, q)]
+            }
+            // film orange qui se décolle derrière
+            if (t > 11.4 && t < 14.6) {
+              const [bx, by] = at(Math.max(0, lay * per - 70))
+              w += `<path d="M${f(bx)} ${f(by)} Q${f((bx + x) / 2 + 26)} ${f((by + y) / 2 + 30)} ${f(x + 22)} ${f(y + 44)}" fill="none" stroke="${C.orangeL}" stroke-width="7" stroke-linecap="round"/>`
+            }
+            w += flatHand(x + 18, y + 40, SK, { rot: -28, scale: 0.72 })
+          }
+          if (warm > 0)
+            w += `<rect x="${rx0}" y="${ry0}" width="${rx1 - rx0}" height="${ry1 - ry0}" fill="#ffd9a0" opacity="${f(warm * 0.18)}"/>`
+          for (let k = 0; k < 3; k++)
+            w += sparkle(rx1 - 30 - k * 40, ry0 + 40 + k * 30, lin(t, 15.8 + k * 0.2, 16.5 + k * 0.2), 14)
+          const camT = `translate(270 270) scale(${f(cam[2])}) translate(${f(-cam[0])} ${f(-cam[1])})`
+          let scene = `<g transform="${camT}">${w}</g><rect width="540" height="540" fill="url(#vign)"/>`
+          if (warm > 0) scene += `<rect width="540" height="540" fill="#ffb366" opacity="${f(warm * 0.08)}"/>`
+          const step = t < 6.6 ? 1 : t < 10.8 ? 2 : 3,
+            done = t > 15.6
+          scene += chip(t, step, done, lin(t, 1.7, 2.1))
+          return intro(t, outro(t, T, scene))
+        }
+
+        /* ================= BAS DE PORTE (19 s) ================= */
+        function basDePorte(t) {
+          const T = 19,
+            SK = 'deep'
+          let ui = ''
+          const dx0 = 120,
+            dx1 = 420,
+            dyB = 404,
+            floorY = 426
+          const cam = track(t, [
+            [1.6, 270, 300, 1.06],
+            [2.6, 270, 290, 1.0],
+            [3.0, 270, 330, 1.2],
+            [4.6, 270, 330, 1.2],
+            [5.4, 380, 450, 1.5],
+            [7.2, 380, 450, 1.5],
+            [8.0, 270, 360, 1.25],
+            [11.4, 270, 360, 1.25],
+            [12.2, 270, 430, 1.3],
+            [13.2, 270, 400, 1.25],
+            [15.6, 270, 380, 1.15],
+            [16.4, 270, 300, 1.0],
+            [19, 270, 300, 1.04],
+          ])
+          let w = ''
+          // mur + plinthe
+          w += `<rect x="-300" y="-300" width="1140" height="${floorY + 300}" fill="#ece3d6"/>`
+          w += `<rect x="-300" y="${floorY - 24}" width="1140" height="24" fill="#fbf8f2"/><rect x="-300" y="${floorY - 24}" width="1140" height="3" fill="#fff"/>`
+          // parquet
+          w += `<rect x="-300" y="${floorY}" width="1140" height="400" fill="url(#floor)"/>`
+          for (let i = 0; i < 7; i++) {
+            const y = floorY + 12 + i * i * 6 + i * 14
+            w += `<line x1="-300" y1="${y}" x2="840" y2="${y}" stroke="#a9744a" stroke-width="${1 + i * 0.4}" opacity=".35"/>`
+            for (let j = 0; j < 6; j++) {
+              const x = -260 + ((j * 197 + i * 83) % 1100)
+              w += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 10 + i * 3}" stroke="#a9744a" stroke-width="1.5" opacity=".3"/>`
+            }
+          }
+          // chambranle
+          w += `<rect x="${dx0 - 30}" y="-300" width="30" height="${floorY + 300 - 24}" fill="url(#pvc)" filter="url(#shs)"/><rect x="${dx1}" y="-300" width="30" height="${floorY + 300 - 24}" fill="url(#pvc)" filter="url(#shs)"/>`
+          // jour sous la porte : lumière froide du couloir
+          w += `<rect x="${dx0}" y="${dyB}" width="${dx1 - dx0}" height="${floorY - dyB}" fill="#2b3440"/><rect x="${dx0}" y="${floorY - 8}" width="${dx1 - dx0}" height="8" fill="#a9d4f5" opacity=".7"/>`
+          // porte bois
+          w += `<rect x="${dx0}" y="-300" width="${dx1 - dx0}" height="${dyB + 300}" fill="url(#doorG)" filter="url(#sh)"/>`
+          w += `<rect x="${dx0 + 30}" y="90" width="${dx1 - dx0 - 60}" height="270" rx="4" fill="none" stroke="#c0763d" stroke-width="7"/><rect x="${dx0 + 36}" y="96" width="${dx1 - dx0 - 72}" height="258" rx="3" fill="none" stroke="#f7c393" stroke-width="2" opacity=".7"/>`
+          w += `<rect x="${dx0 + 30}" y="-260" width="${dx1 - dx0 - 60}" height="300" rx="4" fill="none" stroke="#c0763d" stroke-width="7"/>`
+          for (let k = 0; k < 9; k++) {
+            const x = dx0 + 18 + k * 33
+            w += `<path d="M${x} -300 C${x + 8} 0 ${x - 6} 200 ${x + 4} ${dyB}" stroke="#d98a4c" stroke-width="2" fill="none" opacity=".35"/>`
+          }
+          // poignée
+          w += `<g filter="url(#shs)"><rect x="${dx1 - 46}" y="20" width="20" height="74" rx="10" fill="url(#chromeV)"/><rect x="${dx1 - 80}" y="32" width="54" height="16" rx="8" fill="url(#chrome)"/></g>`
+          // saleté en bas de porte
+          const wipeP = lin(t, 8.6, 10.6)
+          const wipeX = dx0 + 20 + (0.5 - 0.5 * Math.cos(wipeP * Math.PI * 3)) * (dx1 - dx0 - 40)
+          for (let k = 0; k < 16; k++) {
+            const x = dx0 + 12 + rnd(k + 70) * (dx1 - dx0 - 24),
+              y = dyB - 6 - rnd(k + 90) * 16
+            const gone = t > 10.6 || (t > 8.6 && k / 16 < wipeP * 1.05 && Math.abs(x - wipeX) < 200)
+            if (!gone)
+              w += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(1.8 + rnd(k) * 2.2)}" fill="#7a5a3c" opacity=".55"/>`
+          }
+          if (t > 10.4)
+            for (let k = 0; k < 6; k++)
+              w += sparkle(dx0 + 30 + k * 48, dyB - 12, lin(t, 10.4 + k * 0.1, 11.0 + k * 0.1), 12)
+          // air froid sous la porte
+          const air = 1 - seg(t, 14.6, 15.4)
+          for (let i = 0; i < 3; i++) {
+            const sx = dx0 + 60 + i * 90,
+              dir = i - 1
+            w += airRibbon(
+              wavePts(sx, floorY - 4, sx + dir * 70, floorY + 110, 7, t * 3 + i),
+              t,
+              air * (0.95 - i * 0.1),
+              13,
+              1.1,
+            )
+          }
+          // ÉTAPE 1 : mètre ruban
+          if (t > 2.6 && t < 5.2) {
+            const op = Math.min(lin(t, 2.6, 2.9), 1 - lin(t, 4.9, 5.2)),
+              ext = seg(t, 3.0, 4.0) - seg(t, 4.6, 5.0)
+            const x1 = dx0 + (dx1 - dx0) * ext
+            w += `<g opacity="${f(op)}"><rect x="${dx0}" y="${dyB - 30}" width="${f(x1 - dx0)}" height="16" fill="#f6cf45" stroke="#b58e14" stroke-width="1.5"/>`
+            for (let k = 1; k < 30; k++) {
+              const x = dx0 + k * 10
+              if (x < x1)
+                w += `<line x1="${x}" y1="${dyB - 30}" x2="${x}" y2="${dyB - 30 + (k % 5 ? 5 : 10)}" stroke="#333" stroke-width="1.4"/>`
+            }
+            w += `<rect x="${f(x1 - 2)}" y="${dyB - 34}" width="6" height="24" rx="1" fill="#8a96a0"/>`
+            w += `<g filter="url(#shs)"><rect x="${dx0 - 58}" y="${dyB - 52}" width="62" height="58" rx="14" fill="${C.orange}"/><circle cx="${dx0 - 27}" cy="${dyB - 23}" r="15" fill="#fff" opacity=".9"/><circle cx="${dx0 - 27}" cy="${dyB - 23}" r="6" fill="${C.navy}"/></g>`
+            w += flatHand(dx0 - 34, dyB + 40, SK, { rot: 20, scale: 0.6 })
+            if (ext > 0.98)
+              w += `<circle cx="${dx1}" cy="${dyB - 22}" r="${f(16 + Math.sin(t * 10) * 2)}" fill="none" stroke="${C.orange}" stroke-width="4"/>`
+            w += `</g>`
+          }
+          // bande de mousse au sol, coupée à la largeur, puis collée
+          const bandX0 = dx0,
+            bandLen = dx1 - dx0,
+            extra = 80
+          const lift = seg(t, 12.2, 13.1)
+          const by = lerp(470, dyB + 3, lift),
+            bx = bandX0
+          const peel = lin(t, 11.4, 12.2)
+          if (t > 4.4) {
+            const op = lin(t, 4.4, 4.8)
+            const cut = t > 6.4
+            w += `<g opacity="${f(op)}">`
+            if (lift < 1)
+              w += `<ellipse cx="${f(bx + bandLen / 2)}" cy="${f(by + 24)}" rx="${bandLen / 2 + 10}" ry="6" fill="#000" opacity="${f(0.15 * (1 - lift))}" filter="url(#blur4)"/>`
+            w += `<rect x="${f(bx)}" y="${f(by)}" width="${bandLen}" height="22" rx="5" fill="url(#foam)"/>`
+            for (let k = 0; k < 14; k++)
+              w += `<circle cx="${f(bx + 10 + k * 21)}" cy="${f(by + 12)}" r="1.6" fill="#c8c2b6"/>`
+            if (peel < 1)
+              w += `<rect x="${f(bx + bandLen * peel)}" y="${f(by - 3)}" width="${f(bandLen * (1 - peel) + (cut ? 0 : extra))}" height="6" rx="2" fill="${C.orangeL}"/>`
+            if (!cut)
+              w += `<rect x="${f(bx + bandLen)}" y="${f(by)}" width="${extra}" height="22" rx="5" fill="url(#foam)"/>`
+            // chute qui tombe
+            if (cut && t < 7.6) {
+              const p = seg(t, 6.4, 7.4)
+              w += `<g opacity="${f(1 - lin(t, 7.0, 7.6))}" transform="translate(${f(bx + bandLen + 8 + p * 40)} ${f(by + p * 40)}) rotate(${f(p * 20)})"><rect width="${extra}" height="22" rx="5" fill="url(#foam)"/><rect y="-3" width="${extra}" height="6" rx="2" fill="${C.orangeL}"/></g>`
+            }
+            if (!cut) {
+              const dash = lin(t, 4.8, 5.2)
+              w += `<line x1="${dx1}" y1="${dyB + 4}" x2="${dx1}" y2="${f(lerp(dyB + 4, by + 40, dash))}" stroke="${C.orange}" stroke-width="3" stroke-dasharray="6 6"/>`
+            }
+            w += `</g>`
+          }
+          // ciseaux
+          if (t > 5.0 && t < 7.2) {
+            const op = Math.min(lin(t, 5.0, 5.3), 1 - lin(t, 6.8, 7.2))
+            const cx = dx1,
+              cy = 481
+            const ang = t > 5.7 && t < 6.5 ? Math.abs(Math.cos((t - 5.7) * Math.PI * 2.5)) * 30 : 30
+            const ox = lerp(110, 0, seg(t, 5.0, 5.6))
+            w += `<g opacity="${f(op)}" transform="translate(${f(cx + ox)} ${cy}) rotate(-90)" filter="url(#sh)">
+      <g transform="rotate(${f(-ang / 2)})"><path d="M0 -4 L-92 -1 Q-96 0 -92 3 L0 5Z" fill="url(#chrome)"/><path d="M6 -4 Q30 -14 36 -30" stroke="${C.orange}" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="44" cy="-40" rx="18" ry="14" fill="none" stroke="${C.orange}" stroke-width="9"/></g>
+      <g transform="rotate(${f(ang / 2)})"><path d="M0 -5 L-92 -3 Q-96 0 -92 1 L0 4Z" fill="url(#chrome)"/><path d="M6 4 Q30 14 36 30" stroke="${C.orangeD}" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="44" cy="40" rx="18" ry="14" fill="none" stroke="${C.orangeD}" stroke-width="9"/></g>
+      <circle r="6" fill="#5c6770"/></g>`
+            if (t > 6.3 && t < 6.6) w += sparkle(cx, cy, lin(t, 6.3, 6.6), 18, C.orange)
+          }
+          // ÉTAPE 2 : flacon, chiffon, essuyage, séchage
+          if (t > 7.6 && t < 11.4) {
+            const bop = Math.min(lin(t, 7.6, 7.9), 1 - lin(t, 8.5, 8.8))
+            const tilt = seg(t, 7.9, 8.2) - seg(t, 8.4, 8.6)
+            w += `<g opacity="${f(bop)}" transform="translate(470 ${dyB - 40}) rotate(${f(-tilt * 70)})" filter="url(#sh)">
+      <rect x="-22" y="-44" width="44" height="80" rx="12" fill="#fff"/><rect x="-22" y="-44" width="12" height="80" rx="6" fill="#fff" opacity=".6"/>
+      <rect x="-9" y="-62" width="18" height="20" rx="4" fill="${C.navy}"/><path d="M0 -14 q-13 16 0 26 q13 -10 0 -26z" fill="#5aa9d6"/></g>`
+            const dp = lin(t, 8.15, 8.45)
+            if (dp > 0 && dp < 1)
+              w += `<path d="M${f(420)} ${f(dyB - 60 + dp * 50)} q-6 9 0 13 q6 -4 0 -13z" fill="#5aa9d6"/>`
+            let x, y
+            if (t < 8.6) {
+              const q = seg(t, 7.6, 8.0)
+              x = lerp(620, 420, q)
+              y = lerp(620, dyB - 4, q)
+            } else if (t < 10.6) {
+              x = wipeX
+              y = dyB - 12
+            } else {
+              const q = seg(t, 10.6, 11.2)
+              x = lerp(wipeX, 640, q)
+              y = lerp(dyB - 12, 640, q)
+            }
+            w += rag(x, y, 8) + flatHand(x + 14, y + 34, SK, { rot: -14, scale: 0.7 })
+            ui += stopwatch(468, 112, lin(t, 10.6, 11.3), Math.min(lin(t, 10.5, 10.7), 1 - lin(t, 11.2, 11.4)), 0.9)
+          }
+          // ÉTAPE 3 : on retire le film, on colle, on appuie 30 s
+          if (t > 11.2 && t < 15.6) {
+            if (t < 12.2) {
+              const px = bx + bandLen * peel
+              w += `<path d="M${f(px)} ${f(by)} q-24 -34 -${f(40 + 60 * peel)} -46" fill="none" stroke="${C.orangeL}" stroke-width="7" stroke-linecap="round"/>`
+              w += pinchHand(px - 40 - 60 * peel, by - 46, SK, { rot: -10, scale: 0.7 })
+            } else if (t < 13.2) {
+              const q = seg(t, 12.2, 13.1)
+              w += flatHand(dx0 + bandLen / 2, lerp(by + 60, dyB + 70, q), SK, { scale: 0.8 })
+            } else {
+              const px = dx0 + 50 + (0.5 - 0.5 * Math.cos((t - 13.2) * Math.PI * 1.1)) * (bandLen - 100),
+                py = dyB + 62
+              const out = seg(t, 15.0, 15.6)
+              w += flatHand(lerp(px, px + 300, out), lerp(py, py + 300, out), SK, { scale: 0.8 })
+            }
+            ui += stopwatch(468, 112, lin(t, 13.3, 15.0), Math.min(lin(t, 13.2, 13.4), 1 - lin(t, 15.0, 15.3)), 0.9)
+          }
+          const warm = seg(t, 15.2, 16.0)
+          for (let k = 0; k < 4; k++)
+            w += sparkle(dx0 + 40 + k * 80, dyB + 12, lin(t, 15.4 + k * 0.15, 16.1 + k * 0.15), 14)
+          const camT = `translate(270 270) scale(${f(cam[2])}) translate(${f(-cam[0])} ${f(-cam[1])})`
+          let scene = `<g transform="${camT}">${w}</g><rect width="540" height="540" fill="url(#light)"/><rect width="540" height="540" fill="url(#vign)"/>`
+          if (warm > 0) scene += `<rect width="540" height="540" fill="#ffb366" opacity="${f(warm * 0.08)}"/>`
+          const step = t < 7.6 ? 1 : t < 11.2 ? 2 : 3,
+            done = t > 15.4
+          scene += ui + chip(t, step, done, lin(t, 1.7, 2.1))
+          return intro(t, outro(t, T, scene))
+        }
+
+        const SCENES = { robinet: [robinet, 18], joint: [joint, 19], 'bas-de-porte': [basDePorte, 19] }
+        const params = new URLSearchParams(location.search)
+        let scene = params.get('scene') || 'robinet'
+        const stage = document.getElementById('stage')
+        function draw(t) {
+          stage.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 540" role="img" aria-label="Vidéo de pose, sans son">${DEFS}${SCENES[scene][0](t)}</svg>`
+        }
+        window.__draw = draw
+        window.__DUR = () => SCENES[scene][1]
+        if (params.has('render')) {
+          document.body.classList.add('render')
+          draw(0)
+          return
+        }
+        let t0 = performance.now()
+        document.querySelectorAll('.controls button').forEach((b) => {
+          b.setAttribute('aria-pressed', b.dataset.s === scene)
+          b.onclick = () => {
+            scene = b.dataset.s
+            t0 = performance.now()
+            document.querySelectorAll('.controls button').forEach((x) => x.setAttribute('aria-pressed', x === b))
+          }
+        })
+        ;(function loop(now) {
+          draw(((now - t0) / 1000) % SCENES[scene][1])
+          requestAnimationFrame(loop)
+        })(performance.now())
+      })()
+    </script>
+  </body>
+</html>
