@@ -59,6 +59,7 @@
         "tr": "Aynı ışık, çok daha az elektrik."
       },
       "image": "/img/ampoule.webp",
+      "video": "/video/ampoule.mp4",
       "imageAlt": {
         "fr": "Ampoule LED filament",
         "en": "LED filament bulb",
@@ -134,6 +135,7 @@
         "tr": "Kapalı cihazlar gece hiç elektrik harcamaz."
       },
       "image": "/img/coupe-veille.webp",
+      "video": "/video/coupe-veille.mp4",
       "imageAlt": {
         "fr": "Bloc 4 prises coupe-veille",
         "en": "4-socket power strip",
@@ -435,6 +437,7 @@
         "tr": "19 °C: konfor ve sağlık için doğru ölçü."
       },
       "image": "/img/thermometre.webp",
+      "video": "/video/thermometre.mp4",
       "imageAlt": {
         "fr": "Thermomètre intérieur",
         "en": "Room thermometer",
@@ -501,6 +504,7 @@
         "tr": "Daha az sıcak su, daha az enerji."
       },
       "image": "/img/sablier.webp",
+      "video": "/video/sablier.mp4",
       "imageAlt": {
         "fr": "Sablier de douche avec ventouse",
         "en": "Shower timer with suction cup",

@@ -298,23 +298,20 @@ describe('fiche : contenus du lot A', () => {
   })
 
   it('la vidéo ne se charge qu’au clic', () => {
-    const e = getEquipment('ampoule')!
-    e.video = '/video/ampoule.mp4'
-    try {
-      const { container } = renderAt('/kit/ampoule')
-      expect(container.querySelector('video')).toBeNull()
-      fireEvent.click(screen.getByRole('button', { name: 'Voir la vidéo' }))
-      const video = container.querySelector('video')!
-      expect(video.getAttribute('src')).toBe('/video/ampoule.mp4')
-      expect(video.getAttribute('preload')).toBe('none')
-      expect(video.getAttribute('aria-label')).toBe('Vidéo de pose, sans son')
-    } finally {
-      delete e.video
-    }
+    expect(getEquipment('ampoule')!.video).toBe('/video/ampoule.mp4')
+    const { container } = renderAt('/kit/ampoule')
+    expect(container.querySelector('video')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Voir la vidéo' }))
+    const video = container.querySelector('video')!
+    expect(video.getAttribute('src')).toBe('/video/ampoule.mp4')
+    expect(video.getAttribute('preload')).toBe('none')
+    expect(video.getAttribute('aria-label')).toBe('Vidéo de pose, sans son')
   })
 
   it('la vidéo « comment ça marche » a son propre bouton', () => {
     const e = getEquipment('ampoule')!
+    const saved = e.video
+    delete e.video
     e.videoHow = '/video/ampoule-explication.mp4'
     try {
       const { container } = renderAt('/kit/ampoule')
@@ -325,12 +322,20 @@ describe('fiche : contenus du lot A', () => {
       expect(video.getAttribute('aria-label')).toBe('Vidéo « comment ça marche », sans son')
     } finally {
       delete e.videoHow
+      e.video = saved
     }
   })
 
   it('pas de bouton vidéo quand aucune vidéo n’existe', () => {
-    renderAt('/kit/ampoule')
-    expect(screen.queryByRole('button', { name: 'Voir la vidéo' })).toBeNull()
+    const e = getEquipment('ampoule')!
+    const saved = e.video
+    delete e.video
+    try {
+      renderAt('/kit/ampoule')
+      expect(screen.queryByRole('button', { name: 'Voir la vidéo' })).toBeNull()
+    } finally {
+      e.video = saved
+    }
   })
 })
 
