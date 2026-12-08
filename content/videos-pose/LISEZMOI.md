@@ -6,7 +6,7 @@ Aucune image prise sur le net.
 
 ## Version en ligne : 3D (décembre 2026)
 
-`3d/<id>/` : films three.js (dont `3d/mousseur/` → `mousseur-explication.mp4`, vidéo « comment ça marche » de la fiche robinet) faits avec le plugin Motion Reel (style pub produit, pièces qui bougent seules, sans main).
+`3d/<id>/` : films three.js (les 7 équipements ; `lib/ui.js` = pastille, coche, fin logo communes) (dont `3d/mousseur/` → `mousseur-explication.mp4`, vidéo « comment ça marche » de la fiche robinet) faits avec le plugin Motion Reel (style pub produit, pièces qui bougent seules, sans main).
 Chaque film est une fonction pure du temps (`window.seek(t)`). 16 s, 1080 × 1080.
 
 - `film.js` : le film ; `lib/` : moteur (springs, three.js) ; `docs/critique.md` : tours de critique.
